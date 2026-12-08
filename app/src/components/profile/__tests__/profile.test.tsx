@@ -46,6 +46,7 @@ const USER: User = {
   streak_freezes: 1,
   practiced_today: false,
   placement_done: true,
+  is_superuser: false,
 };
 
 const ACHIEVEMENTS: Achievements = {

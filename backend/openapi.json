@@ -1864,6 +1864,10 @@
             "title": "Id",
             "type": "string"
           },
+          "is_superuser": {
+            "title": "Is Superuser",
+            "type": "boolean"
+          },
           "league_tier": {
             "title": "League Tier",
             "type": "integer"
@@ -1931,7 +1935,8 @@
           "coins",
           "streak_freezes",
           "practiced_today",
-          "placement_done"
+          "placement_done",
+          "is_superuser"
         ],
         "title": "UserRead",
         "type": "object"

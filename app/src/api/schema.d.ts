@@ -1176,6 +1176,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Is Superuser */
+            is_superuser: boolean;
             /** League Tier */
             league_tier: number;
             /** League Tier Id */

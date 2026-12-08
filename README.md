@@ -15,7 +15,7 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Diagramas y pasos en cálculos | Hecho: `diagrama` y `pasos` en ejercicios numéricos ([formato](contenido/README.md)) |
 | Onboarding en la app | Hecho: bienvenida con Volti, "sé poco / algo / mucho" y test de nivel (`/bienvenida`) |
 | Temario en tres secciones con diagramas | Hecho: 16 unidades y 31 lecciones (CD básica, CD análisis, RC/RL y CA), diagrama y pasos en cada cálculo ([camino](contenido/camino.yaml)) |
-| Superusuario de demo | Pendiente |
+| Superusuario de demo | Hecho: `uv run python -m app.seed_superuser` crea una cuenta con todo el camino desbloqueado y energía infinita (datos en `backend/.env`) |
 | Retroalimentación paso a paso | Pendiente |
 
 ## Organización del repo
@@ -203,6 +203,15 @@ Los pasos 3 a 5 funcionan cuando ya existan `backend/pyproject.toml`, `app/packa
    Presiona `w` para abrir en el navegador o escanea el QR con Expo Go. El teléfono y la computadora deben estar en la misma red Wi-Fi.
 
 5. Todo con Docker (alternativa al paso 3): `docker compose up -d`
+
+6. Demo con todo desbloqueado: llena `SUPERUSER_EMAIL` y `SUPERUSER_PASSWORD` en `backend/.env` (nunca en el repo) y, con la base migrada, ejecuta en `backend/`:
+
+   ```
+   uv run python -m app.content_import
+   uv run python -m app.seed_superuser
+   ```
+
+   Inicia sesión con ese correo: el camino completo está disponible, la energía no baja y no pide el test de nivel. El comando se puede repetir; si cambias la contraseña en `.env`, la actualiza.
 
 ### 6. Verificación
 

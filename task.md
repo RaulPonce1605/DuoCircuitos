@@ -137,7 +137,7 @@ para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisione
 - [x] **Alex** — Diagramas y pasos de solución en ejercicios numéricos (formato del temario y backend)
 - [x] **Alex** — Onboarding en la app: bienvenida, "sé poco / algo / mucho" y test de nivel
 - [x] **Alex** — Temario nuevo: CD básica, CD análisis, RC/RL y CA, con diagramas en cada cálculo
-- [ ] **Alex** — Superusuario de demo: desbloquea todo el camino y no gasta energía
+- [x] **Alex** — Superusuario de demo: desbloquea todo el camino y no gasta energía
 - [ ] **Alex** — Retroalimentación paso a paso, robots que reaccionan y personajes en los ejercicios
 
 ## El proyecto está terminado cuando

@@ -36,7 +36,11 @@ class _PlacedNode:
 
 async def get_path(db: AsyncSession, user: User) -> PathRead:
     stages = await _load_stages(db)
-    statuses = _compute_statuses(_ordered_nodes(stages), await _completed_node_ids(db, user.id))
+    statuses = _compute_statuses(
+        _ordered_nodes(stages),
+        await _completed_node_ids(db, user.id),
+        unlock_all=bool(user.is_superuser),
+    )
     current = next(
         (
             node_id
@@ -86,7 +90,11 @@ async def get_unlocked_node(db: AsyncSession, user: User, node_key: str) -> Node
     if node is None or (node.lesson is not None and node.lesson.archived):
         raise NotFound
     stages = await _load_stages(db)
-    statuses = _compute_statuses(_ordered_nodes(stages), await _completed_node_ids(db, user.id))
+    statuses = _compute_statuses(
+        _ordered_nodes(stages),
+        await _completed_node_ids(db, user.id),
+        unlock_all=bool(user.is_superuser),
+    )
     placed = statuses.get(node.id)
     if placed is None or placed.status == "locked":
         raise NodeLocked
@@ -143,13 +151,16 @@ async def _completed_node_ids(db: AsyncSession, user_id: uuid.UUID) -> set[int]:
     )
 
 
-def _compute_statuses(nodes: list[Node], completed: set[int]) -> dict[int, _PlacedNode]:
+def _compute_statuses(
+    nodes: list[Node], completed: set[int], *, unlock_all: bool = False
+) -> dict[int, _PlacedNode]:
+    """`unlock_all` (superusuario de demo) deja todo disponible, sin bloquear nada."""
     statuses: dict[int, _PlacedNode] = {}
     blocked = False  # ¿hay algún nodo obligatorio anterior sin completar?
     for node in nodes:
         if node.id in completed:
             status: NodeStatus = "completed"
-        elif blocked:
+        elif blocked and not unlock_all:
             status = "locked"
         else:
             status = "available"

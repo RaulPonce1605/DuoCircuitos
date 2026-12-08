@@ -139,3 +139,19 @@ Formato de cada entrada:
   unidades ya no siguen el orden del camino (está anotado en `camino.yaml`).
 - **Nota:** la app dibuja solo el subconjunto de LaTeX de `contenido/README.md`; funciones como
   cos, sen o arctan se escriben con `\text{...}`.
+
+## 2026-12-08 · Superusuario de demo con una columna y un comando
+
+- **Decisión:** la tabla `users` gana `is_superuser` (migración `3a7c5e9b1d24`, falso por defecto).
+  El comando `uv run python -m app.seed_superuser` crea o actualiza la cuenta con
+  `SUPERUSER_EMAIL` y `SUPERUSER_PASSWORD` del `.env` y le marca el test de nivel como hecho. Para
+  esa cuenta el camino calcula todos los nodos como disponibles (sin tocar el progreso guardado) y
+  la energía nunca se gasta. `GET /me` expone `is_superuser` para que la app lo sepa.
+- **Alternativas:** marcar todos los nodos como completados en la base de datos; un correo fijo
+  en el código; una ruta de administración para promover cuentas; desactivar la energía con una
+  variable global.
+- **Por qué:** completar nodos a mano inventaría EXP, rachas y cofres que no se ganaron, y al
+  agregar lecciones habría que repetirlo; con la bandera, lo nuevo aparece desbloqueado solo. Las
+  credenciales en `.env` cumplen la regla de secretos y cada integrante tiene la suya. Sin ruta de
+  administración no hay forma de volverse superusuario desde la API. La energía se salta solo para
+  esa cuenta, así la demo no cambia cómo juegan los demás.
