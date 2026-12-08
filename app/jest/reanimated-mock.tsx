@@ -1,5 +1,5 @@
 // Mock mínimo de react-native-reanimated para Jest (ver jest.setup.ts).
-import type { ComponentProps } from "react";
+import { type ComponentProps, useRef } from "react";
 import { ScrollView, Text, View } from "react-native";
 
 type Style = ComponentProps<typeof View>["style"];
@@ -28,7 +28,7 @@ const Animated = {
 };
 
 export default Animated;
-export const useSharedValue = <T,>(initial: T) => ({ value: initial });
+export const useSharedValue = <T,>(initial: T) => useRef({ value: initial }).current;
 export const useAnimatedStyle = (fn: () => Style) => fn();
 export const useDerivedValue = <T,>(fn: () => T) => ({ value: fn() });
 export const useReducedMotion = () => false;

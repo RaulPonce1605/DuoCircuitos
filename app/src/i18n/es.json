@@ -410,5 +410,8 @@
       "sad": "{{name}} está triste",
       "celebrating": "{{name}} está celebrando"
     }
+  },
+  "formula": {
+    "over": "entre"
   }
 }

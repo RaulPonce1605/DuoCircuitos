@@ -8,7 +8,7 @@ import { ExerciseRenderer } from "@/components/exercises/registry";
 import { EnergyCounter } from "@/components/gamification/energy-counter";
 import { FeedbackPanel } from "@/components/lesson/feedback-panel";
 import { TutorPanel } from "@/components/lesson/tutor-panel";
-import { AppText, Button, ProgressBar, Screen } from "@/components/ui";
+import { Appear, AppText, Button, ProgressBar, Screen } from "@/components/ui";
 import { useLessonSession } from "@/hooks/use-lesson-session";
 import { useTheme } from "@/hooks/use-theme";
 import { errorMessage } from "@/i18n/error-message";
@@ -79,7 +79,9 @@ export function LessonView({ lessonSlug }: { lessonSlug: string }) {
 
   const footer = feedback ? (
     <View style={{ gap: theme.spacing.md }}>
-      <FeedbackPanel result={feedback} />
+      <Appear kind="pop">
+        <FeedbackPanel result={feedback} />
+      </Appear>
       <Button
         label={t("lesson.continue")}
         variant={feedback.correct ? "success" : "danger"}
@@ -107,13 +109,14 @@ export function LessonView({ lessonSlug }: { lessonSlug: string }) {
     <Screen scroll footer={footer}>
       {header}
       {/* La key reinicia el componente en cada ejercicio (y en cada reintento). */}
-      <ExerciseRenderer
-        key={exercise.instance_id}
-        type={exercise.exercise.type}
-        exercise={exercise.exercise}
-        onAnswerChange={session.setAnswer}
-        disabled={feedback !== null}
-      />
+      <Appear key={exercise.instance_id}>
+        <ExerciseRenderer
+          type={exercise.exercise.type}
+          exercise={exercise.exercise}
+          onAnswerChange={session.setAnswer}
+          disabled={feedback !== null}
+        />
+      </Appear>
       {feedback ? null : helpFor === exercise.instance_id ? (
         <TutorPanel key={`tutor-${exercise.instance_id}`} instanceId={exercise.instance_id} onClose={() => setHelpFor(null)} />
       ) : (

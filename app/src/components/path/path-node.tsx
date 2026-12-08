@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
-import { AppText } from "@/components/ui";
+import { AppText, Pulse } from "@/components/ui";
 import { useTheme } from "@/hooks/use-theme";
 import type { PathNode as PathNodeData } from "@/services/path-service";
 import type { ColorTokens } from "@/theme";
@@ -60,20 +60,22 @@ export function PathNode({ node, onOpenNode }: Props) {
         opacity: pressed ? 0.8 : 1,
       })}
     >
-      <View
-        style={{
-          width: NODE_SIZE,
-          height: NODE_SIZE,
-          borderRadius: theme.radii.pill,
-          backgroundColor: theme.colors[fill],
-          borderWidth: node.is_current ? theme.borders.thick * 2 : theme.borders.thick,
-          borderColor: node.is_current ? theme.colors.accent : theme.colors.border,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Ionicons name={icon} size={theme.sizes.iconLg} color={theme.colors[iconColor]} />
-      </View>
+      <Pulse active={node.is_current}>
+        <View
+          style={{
+            width: NODE_SIZE,
+            height: NODE_SIZE,
+            borderRadius: theme.radii.pill,
+            backgroundColor: theme.colors[fill],
+            borderWidth: node.is_current ? theme.borders.thick * 2 : theme.borders.thick,
+            borderColor: node.is_current ? theme.colors.accent : theme.colors.border,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Ionicons name={icon} size={theme.sizes.iconLg} color={theme.colors[iconColor]} />
+        </View>
+      </Pulse>
       <View style={{ flex: 1, gap: theme.spacing.xxs }}>
         <AppText variant="bodyStrong" color={node.status === "locked" ? "textMuted" : "text"}>
           {title}

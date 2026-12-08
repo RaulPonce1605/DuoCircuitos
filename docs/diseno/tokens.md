@@ -56,6 +56,14 @@ Estados de ánimo: `happy` (respira suave), `thinking` (ladea la cabeza, mira ha
 | `body` · `bodyStrong` | Sistema | 16 / 23 |
 | `caption` | Sistema | 13 / 18 |
 
+## Fórmulas
+
+`math`: Space Grotesk SemiBold 18/24. Las fórmulas se dibujan con `Formula` y `RichText` (`app/src/components/formula/`): fracciones apiladas con raya, subíndices y superíndices más chicos, raíz con barra, símbolos (Ω, µ, τ, ·) y unidades. La notación es un subconjunto de LaTeX y se documenta en `contenido/README.md`.
+
+## Movimiento
+
+Duraciones en `theme.motion`: `fast 160 · normal 260 · slow 420` ms. Piezas en `app/src/components/ui/motion.tsx`: `Appear` (sube y aparece, o crece con rebote), `Pulse` (late: el nodo actual del camino) y `Shake` (sacudida corta al fallar). La barra de progreso avanza suave. Todo se apaga si el sistema pide reducir movimiento.
+
 ## Espaciado, radios y tamaños
 
 - **Espaciado** en escala de 4: `xxs 2 · xs 4 · sm 8 · md 16 · lg 24 · xl 32 · xxl 48`.

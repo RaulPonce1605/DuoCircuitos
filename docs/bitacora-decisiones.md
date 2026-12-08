@@ -53,3 +53,25 @@ Formato de cada entrada:
   distinguen por silueta y no solo por color (accesibilidad).
 - **Nota técnica:** Reanimated 4 necesita el motor nativo de worklets; en Jest se usa un mock
   mínimo propio (`app/jest/reanimated-mock.tsx`) porque el oficial también lo carga.
+
+## 2026-12-08 · Fórmulas con un subconjunto de LaTeX dibujado con vistas nativas
+
+- **Decisión:** las fórmulas del temario se escriben entre `$...$` con un subconjunto pequeño de
+  LaTeX (`\frac`, `_`, `^`, `\sqrt`, símbolos griegos, `\text`) y la app las dibuja con su propio
+  parser y vistas de React Native: fracciones apiladas, subíndices y unidades con la tipografía
+  del tema.
+- **Alternativas:** KaTeX/MathJax en un WebView; imágenes PNG de cada fórmula; texto plano
+  (`R_T = (R1·R2)/(R1+R2)`).
+- **Por qué:** un WebView es pesado, lento al hacer scroll y se ve distinto en web y móvil; las
+  imágenes no siguen el tema oscuro ni se pueden corregir sin herramientas. El parser es corto, se
+  prueba con Jest, no agrega dependencias y un comando desconocido se muestra tal cual en lugar de
+  romper la pantalla. La sintaxis es la que el equipo ya usaba en `docs/material/`.
+
+## 2026-12-08 · Animaciones cortas con Reanimated y respeto a "reducir movimiento"
+
+- **Decisión:** entradas de 260 ms para ejercicios y retroalimentación, pulso en el nodo actual,
+  barra de progreso que avanza suave y sacudida al fallar. Duraciones en `theme.motion`.
+- **Alternativas:** `Animated` de React Native; Lottie; sin animaciones.
+- **Por qué:** Reanimated ya venía con Expo y corre en el hilo de UI, así que no traba la lección.
+  Duraciones cortas acompañan sin hacer esperar. Con "reducir movimiento" todo aparece sin
+  animación (accesibilidad).
