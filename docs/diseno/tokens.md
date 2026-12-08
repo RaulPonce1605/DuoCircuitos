@@ -1,25 +1,45 @@
 # Tokens de diseño
 
-Identidad visual **propia** de Circuitos (CLAUDE.md 1.7): nada de la paleta, tipografía, mascota ni ilustraciones de las apps de referencia. Los valores viven en `app/src/theme/` y los componentes solo los usan por nombre (`theme.colors.primary`), nunca con valores sueltos (`app/CLAUDE.md` 4.4).
+Identidad visual **propia** de DuoCircuitos (CLAUDE.md 1.7): nada de la paleta, tipografía, mascota ni ilustraciones de las apps de referencia. Los valores viven en `app/src/theme/` y los componentes solo los usan por nombre (`theme.colors.primary`), nunca con valores sueltos (`app/CLAUDE.md` 4.4).
 
 ## Idea
 
-Una placa de circuito: **verde azulado** (la placa) como color principal y **cobre** (las pistas) como acento, sobre un fondo cálido de papel. Para títulos, **Space Grotesk**, una tipografía geométrica de aire técnico; el cuerpo usa la fuente del sistema, que es la más legible en cada plataforma.
+Una chispa eléctrica: **violeta eléctrico** como color principal y **ámbar de LED** como acento, sobre superficies frías y limpias. Un tono decorativo (`spark`, amarillo chispa) se usa solo en destellos, nunca en texto. Para títulos, **Space Grotesk**, una tipografía geométrica de aire técnico; el cuerpo usa la fuente del sistema, que es la más legible en cada plataforma.
+
+## Logo
+
+`app/src/components/brand/logo.tsx`: un cuadro redondeado violeta con una "D" hecha de pista de circuito que se cierra con un resistor en zigzag color chispa y dos nodos de soldadura. `LogoMark` es solo el ícono; `Logo` le agrega el nombre.
+
+## Personajes
+
+Robots vintage propios, en `app/src/components/mascot/robot.tsx` (SVG) con colores en `app/src/theme/characters.ts`:
+
+| Personaje | Cabeza | Antenas | Papel |
+|---|---|---|---|
+| Volti | cuadrada | 2 | Mascota: acompaña al alumno y reacciona a cada respuesta |
+| Ohmi | redonda | 1 | Hace preguntas en los ejercicios |
+| Capi | alta | 2 | Hace preguntas en los ejercicios |
+| Indu | ancha | 1 | Hace preguntas en los ejercicios |
+| Faradia | redonda | 2 | Hace preguntas en los ejercicios |
+
+Estados de ánimo: `happy` (respira suave), `thinking` (ladea la cabeza, mira hacia arriba), `sad` (antenas caídas, se mece) y `celebrating` (brazos arriba, salta, destellos). Las animaciones usan Reanimated y se apagan si el sistema pide reducir movimiento. Se distinguen por la forma de la cabeza y no solo por el color.
 
 ## Colores
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `primary` | `#0B6E77` | `#45C3CD` | Botón principal, nodo actual, progreso |
-| `primarySoft` | `#D5ECEE` | `#123A3E` | Opción seleccionada, fondos suaves |
-| `accent` | `#B85C22` | `#F0965A` | Cobre: detalles y énfasis |
-| `success` / `successSoft` | `#24793A` / `#DDF0E1` | `#5CC97A` / `#173823` | Respuesta correcta |
-| `error` / `errorSoft` | `#B3261E` / `#F9DEDC` | `#F2827A` / `#47201D` | Respuesta incorrecta |
-| `xp` | `#8A5A00` | `#F2C14E` | EXP |
-| `streak` | `#C2491D` | `#FF8A57` | Racha |
-| `energy` | `#2F5FB3` | `#82AEF5` | Energía |
-| `coins` | `#7A5C00` | `#E8C547` | Monedas |
-| `locked` | `#A39C92` | `#5E676D` | Nodos bloqueados |
+| `primary` | `#4A3FD1` | `#A39BFF` | Botón principal, nodo actual, progreso |
+| `primarySoft` | `#E5E3FB` | `#2C2959` | Opción seleccionada, fondos suaves |
+| `accent` / `accentSoft` | `#A84A08` / `#FDEBD7` | `#FFA45C` / `#45291A` | Ámbar: detalles y énfasis |
+| `spark` | `#FFC53D` | `#FFD166` | Solo decorativo: destellos |
+| `success` / `successSoft` | `#137550` / `#DAF3E8` | `#4FD69C` / `#12392A` | Respuesta correcta |
+| `error` / `errorSoft` | `#BC2440` / `#FBE1E6` | `#FF8A9B` / `#4A1D27` | Respuesta incorrecta |
+| `successPressed` · `errorPressed` · `primaryPressed` | | | Botones presionados |
+| `xp` | `#8F5A00` | `#F7C64F` | EXP |
+| `streak` | `#C2410C` | `#FF8A57` | Racha |
+| `energy` | `#1F6FB2` | `#7DB8F5` | Energía |
+| `coins` | `#7A5C00` | `#EBC94B` | Monedas |
+| `locked` | `#9CA1BA` | `#5D6283` | Nodos bloqueados |
 | `background` · `surface` · `surfaceMuted` · `border` | | | Superficies |
 | `text` · `textMuted` · `textOnPrimary` | | | Texto |
 
@@ -45,4 +65,4 @@ Una placa de circuito: **verde azulado** (la placa) como color principal y **cob
 
 ## Pendiente
 
-Los íconos de la app y la imagen del splash todavía son los genéricos de Expo. El color de fondo del splash ya usa la paleta.
+Los íconos de la app y la imagen del splash todavía son los genéricos de Expo; el color de fondo del splash ya usa la paleta. El logo SVG está listo para exportarse a PNG cuando se cambien.

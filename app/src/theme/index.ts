@@ -75,3 +75,5 @@ export const lightTheme: Theme = { dark: false, colors: lightColors, ...shared }
 export const darkTheme: Theme = { dark: true, colors: darkColors, ...shared };
 
 export type { ColorTokens };
+export { characters, QUESTION_CHARACTERS } from "./characters";
+export type { Character, CharacterColors, CharacterId, CharacterShape } from "./characters";

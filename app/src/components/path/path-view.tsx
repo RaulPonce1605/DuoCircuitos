@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 
+import { LogoMark } from "@/components/brand/logo";
 import { EnergyCounter } from "@/components/gamification/energy-counter";
 import { UnitCard } from "@/components/path/unit-card";
 import { AppText, Button, Counter } from "@/components/ui";
@@ -26,9 +27,12 @@ export function PathView() {
   return (
     <View style={{ gap: theme.spacing.lg }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <AppText variant="title" accessibilityRole="header">
-          {t("home.title")}
-        </AppText>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.sm }}>
+          <LogoMark size={36} />
+          <AppText variant="title" accessibilityRole="header">
+            {t("home.title")}
+          </AppText>
+        </View>
         {me.data ? (
           <View style={{ flexDirection: "row", gap: theme.spacing.md }}>
             <Counter

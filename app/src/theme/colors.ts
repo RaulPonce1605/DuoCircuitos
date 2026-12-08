@@ -1,5 +1,6 @@
-// Paleta propia de Circuitos: verde azulado de placa de circuito + cobre de las pistas.
-// Documentada en docs/diseno/tokens.md. Para cambiar la identidad se editan SOLO estos valores.
+// Paleta propia de DuoCircuitos: violeta eléctrico (el arco de una chispa) + ámbar de un LED
+// encendido, sobre superficies frías y limpias. Documentada en docs/diseno/tokens.md.
+// Para cambiar la identidad se editan SOLO estos valores.
 
 export type ColorTokens = {
   // Superficies
@@ -17,10 +18,14 @@ export type ColorTokens = {
   primarySoft: string;
   accent: string;
   accentSoft: string;
+  /** Chispa: solo decorativo (destellos, confeti). Nunca para texto. */
+  spark: string;
   // Estados de una respuesta
   success: string;
+  successPressed: string;
   successSoft: string;
   error: string;
+  errorPressed: string;
   errorSoft: string;
   warning: string;
   // Gamificación
@@ -32,51 +37,57 @@ export type ColorTokens = {
 };
 
 export const lightColors: ColorTokens = {
-  background: "#F6F4F0",
+  background: "#F4F5FB",
   surface: "#FFFFFF",
-  surfaceMuted: "#ECE8E2",
-  border: "#D7D0C6",
-  text: "#1B2327",
-  textMuted: "#56626A",
+  surfaceMuted: "#E8EAF5",
+  border: "#D2D6E8",
+  text: "#1A1D33",
+  textMuted: "#535A78",
   textOnPrimary: "#FFFFFF",
-  primary: "#0B6E77",
-  primaryPressed: "#08555C",
-  primarySoft: "#D5ECEE",
-  accent: "#B85C22",
-  accentSoft: "#F5E3D6",
-  success: "#24793A",
-  successSoft: "#DDF0E1",
-  error: "#B3261E",
-  errorSoft: "#F9DEDC",
-  warning: "#9A6B00",
-  xp: "#8A5A00",
-  streak: "#C2491D",
-  energy: "#2F5FB3",
+  primary: "#4A3FD1",
+  primaryPressed: "#3A30AD",
+  primarySoft: "#E5E3FB",
+  accent: "#A84A08",
+  accentSoft: "#FDEBD7",
+  spark: "#FFC53D",
+  success: "#137550",
+  successPressed: "#0E5C3E",
+  successSoft: "#DAF3E8",
+  error: "#BC2440",
+  errorPressed: "#981C33",
+  errorSoft: "#FBE1E6",
+  warning: "#8C6200",
+  xp: "#8F5A00",
+  streak: "#C2410C",
+  energy: "#1F6FB2",
   coins: "#7A5C00",
-  locked: "#A39C92",
+  locked: "#9CA1BA",
 };
 
 export const darkColors: ColorTokens = {
-  background: "#101517",
-  surface: "#192125",
-  surfaceMuted: "#232D32",
-  border: "#33414A",
-  text: "#ECEFF1",
-  textMuted: "#A6B0B6",
-  textOnPrimary: "#04191B",
-  primary: "#45C3CD",
-  primaryPressed: "#2EA6B0",
-  primarySoft: "#123A3E",
-  accent: "#F0965A",
-  accentSoft: "#43281A",
-  success: "#5CC97A",
-  successSoft: "#173823",
-  error: "#F2827A",
-  errorSoft: "#47201D",
-  warning: "#F2C14E",
-  xp: "#F2C14E",
+  background: "#11121E",
+  surface: "#1B1D2E",
+  surfaceMuted: "#262940",
+  border: "#363A57",
+  text: "#EEF0FA",
+  textMuted: "#A9AECB",
+  textOnPrimary: "#14122E",
+  primary: "#A39BFF",
+  primaryPressed: "#8A80F2",
+  primarySoft: "#2C2959",
+  accent: "#FFA45C",
+  accentSoft: "#45291A",
+  spark: "#FFD166",
+  success: "#4FD69C",
+  successPressed: "#38BB84",
+  successSoft: "#12392A",
+  error: "#FF8A9B",
+  errorPressed: "#F06D80",
+  errorSoft: "#4A1D27",
+  warning: "#F7C64F",
+  xp: "#F7C64F",
   streak: "#FF8A57",
-  energy: "#82AEF5",
-  coins: "#E8C547",
-  locked: "#5E676D",
+  energy: "#7DB8F5",
+  coins: "#EBC94B",
+  locked: "#5D6283",
 };

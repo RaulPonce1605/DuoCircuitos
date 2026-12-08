@@ -9,7 +9,7 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Parte | Estado |
 |---|---|
 | Bitácora de decisiones y tareas en `task.md` | Hecho |
-| Identidad: nombre, logo, paleta y mascota | Pendiente |
+| Identidad: nombre, logo, paleta y mascota | Hecho: logo SVG, paleta violeta y ámbar, robot Volti y 4 personajes ([tokens](docs/diseno/tokens.md)) |
 | Fórmulas y animaciones | Pendiente |
 | Test de nivel y onboarding | Pendiente |
 | Temario en tres secciones con diagramas | Pendiente |

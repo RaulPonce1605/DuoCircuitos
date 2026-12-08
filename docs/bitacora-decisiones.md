@@ -35,3 +35,21 @@ Formato de cada entrada:
 - **Por qué:** cambiar un `id` publicado borra el progreso de los alumnos (contenido/CLAUDE.md
   2.1). El importador ya archiva lo que desaparece y mueve unidades entre secciones sin perder
   datos, así que reacomodar es seguro.
+
+## 2026-12-08 · Identidad: paleta, logo y mascota robot
+
+- **Decisión:** paleta violeta eléctrico (`#4A3FD1`) con ámbar de LED como acento y un amarillo
+  "chispa" solo decorativo. Logo SVG propio: una "D" de pista de circuito cerrada por un resistor.
+  Mascota: Volti, un robot vintage de cabeza cuadrada y dos antenas, con cuatro estados de ánimo;
+  cuatro robots secundarios (Ohmi, Capi, Indu, Faradia) con otra forma de cabeza y otro color.
+  Todo dibujado en código con `react-native-svg` y animado con Reanimated.
+- **Alternativas:** mantener la paleta verde azulado y cobre anterior; ilustraciones en PNG o
+  Lottie; una mascota animal.
+- **Por qué:** la paleta anterior era sobria y se sentía apagada para una app de juego; el violeta
+  y el ámbar no se parecen a la marca de referencia (CLAUDE.md 1.7) y pasan las pruebas de
+  contraste AA en los dos temas. El SVG escala en cualquier pantalla, sigue el tema claro/oscuro,
+  no agrega dependencias y deja cambiar el estado de ánimo con una prop. Un robot encaja con
+  circuitos y evita cualquier parecido con mascotas animales conocidas. Los personajes se
+  distinguen por silueta y no solo por color (accesibilidad).
+- **Nota técnica:** Reanimated 4 necesita el motor nativo de worklets; en Jest se usa un mock
+  mínimo propio (`app/jest/reanimated-mock.tsx`) porque el oficial también lo carga.

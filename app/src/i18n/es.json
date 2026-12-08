@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Circuitos",
-    "tagline": "Aprende circuitos eléctricos paso a paso"
+    "name": "DuoCircuitos",
+    "tagline": "Aprende circuitos eléctricos paso a paso, con Volti"
   },
   "tabs": {
     "home": "Inicio",
@@ -396,5 +396,19 @@
     "startBody": "Una lección corta hoy y empiezas una racha.",
     "challengesTitle": "Desafíos nuevos",
     "challengesBody": "Ya tienes los desafíos de hoy. ¿Cuántos completas?"
+  },
+  "characters": {
+    "volti": "Volti",
+    "ohmi": "Ohmi",
+    "capi": "Capi",
+    "indu": "Indu",
+    "faradia": "Faradia",
+    "mascotLabel": "{{name}}, la mascota de DuoCircuitos",
+    "moods": {
+      "happy": "{{name}} está feliz",
+      "thinking": "{{name}} está pensando",
+      "sad": "{{name}} está triste",
+      "celebrating": "{{name}} está celebrando"
+    }
   }
 }
