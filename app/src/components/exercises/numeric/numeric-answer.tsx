@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
+import { CircuitDrawing } from "@/components/exercises/circuit_diagram/circuit-drawing";
 import type { ExerciseComponentProps } from "@/components/exercises/types";
+import { RichText } from "@/components/formula/formula";
 import { AppText, TextField } from "@/components/ui";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -29,7 +31,11 @@ export function NumericAnswer({
 
   return (
     <View style={{ gap: theme.spacing.md }}>
-      <AppText variant="subtitle">{exercise.prompt}</AppText>
+      <RichText text={exercise.prompt} variant="subtitle" />
+      {/* El circuito del problema, con los valores sorteados en las etiquetas (solo se ve). */}
+      {exercise.diagram ? (
+        <CircuitDrawing testID="numeric-diagram" elements={exercise.diagram.elements} nodes={exercise.diagram.nodes} />
+      ) : null}
       <TextField
         label={t("exercise.numericLabel")}
         hint={t("exercise.numericHint")}

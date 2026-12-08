@@ -104,6 +104,34 @@ describe("LessonView", () => {
     expect(screen.getByText(es.lesson.willRepeat)).toBeOnTheScreen();
   });
 
+  it("al fallar muestra la solución paso a paso, a Volti triste y una frase de ánimo", async () => {
+    mockCheck.mockResolvedValue(
+      result({
+        correct: false,
+        steps: [String.raw`Ley de Ohm: $I = \frac{V}{R}$`, "Resultado: 22.7 mA"],
+        progress: { completed: 0, total: 2 },
+      }),
+    );
+    await renderLesson();
+
+    await fireEvent.press(screen.getByRole("radio", { name: "Volt" }));
+    await fireEvent.press(screen.getByRole("button", { name: es.lesson.check }));
+
+    expect(await screen.findByTestId("feedback-steps")).toBeOnTheScreen();
+    expect(screen.getByText(es.lesson.steps)).toBeOnTheScreen();
+    expect(screen.getByText("Resultado: 22.7 mA")).toBeOnTheScreen();
+    expect(screen.getByLabelText("Volti está triste")).toBeOnTheScreen();
+    const cheers = Object.entries(es.lesson.cheer)
+      .filter(([key]) => key.startsWith("incorrect"))
+      .map(([, text]) => text);
+    expect(cheers).toContain(screen.getByTestId("feedback-cheer").props.children);
+  });
+
+  it("cada ejercicio lo pregunta uno de los robots secundarios", async () => {
+    await renderLesson();
+    expect(screen.getByText("Ohmi pregunta")).toBeOnTheScreen();
+  });
+
   it("Continuar pasa al siguiente ejercicio con la respuesta en blanco", async () => {
     mockCheck.mockResolvedValue(result({}));
     await renderLesson();

@@ -106,3 +106,27 @@ describe("NumericAnswer", () => {
     expect(onAnswerChange).toHaveBeenLastCalledWith(null);
   });
 });
+
+describe("NumericAnswer con diagrama", () => {
+  it("dibuja el circuito del problema cuando el backend lo manda", async () => {
+    const exercise = {
+      ...NUM,
+      diagram: {
+        elements: [
+          { id: "v1", kind: "voltage_source" as const, start: { x: 0, y: 2 }, end: { x: 0, y: 0 }, label: "5 V" },
+          { id: "w1", kind: "wire" as const, start: { x: 0, y: 0 }, end: { x: 2, y: 0 }, label: null },
+          { id: "e1", kind: "dependent_voltage_source" as const, start: { x: 2, y: 0 }, end: { x: 2, y: 2 }, label: "2 · Vx" },
+          { id: "w2", kind: "wire" as const, start: { x: 2, y: 2 }, end: { x: 0, y: 2 }, label: null },
+        ],
+        nodes: [],
+      },
+    };
+    await renderWith(<NumericAnswer exercise={exercise} onAnswerChange={jest.fn()} disabled={false} />);
+    expect(screen.getByTestId("numeric-diagram", { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it("sin diagrama no dibuja nada extra", async () => {
+    await renderWith(<NumericAnswer exercise={NUM} onAnswerChange={jest.fn()} disabled={false} />);
+    expect(screen.queryByTestId("numeric-diagram", { includeHiddenElements: true })).toBeNull();
+  });
+});

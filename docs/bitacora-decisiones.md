@@ -155,3 +155,19 @@ Formato de cada entrada:
   credenciales en `.env` cumplen la regla de secretos y cada integrante tiene la suya. Sin ruta de
   administración no hay forma de volverse superusuario desde la API. La energía se salta solo para
   esa cuenta, así la demo no cambia cómo juegan los demás.
+
+## 2026-12-08 · Retroalimentación con pasos, robots y diagrama compartido
+
+- **Decisión:** el panel de Comprobar muestra un mensaje de ánimo, la explicación y la lista
+  "Paso a paso" con fórmulas (`RichText`), y a Volti feliz o triste según el resultado; si fue
+  incorrecto, el panel tiembla. Cada ejercicio lo "pregunta" uno de los personajes, que va rotando
+  y reacciona igual. El dibujo del circuito pasó a `CircuitDrawing`, que usan tanto el ejercicio de
+  diagrama (con zonas tocables encima) como los numéricos (solo lectura). Las fuentes dependientes
+  se dibujan con rombo.
+- **Alternativas:** abrir los pasos en otra pantalla o en un modal; mensajes de ánimo al azar;
+  copiar el dibujo del diagrama dentro del componente numérico.
+- **Por qué:** los pasos sirven justo cuando se acaba de fallar, así que van en el mismo panel
+  sin un toque extra. El mensaje se elige con una suma sobre el id de la instancia: cambia entre
+  ejercicios pero es estable en cada uno, y las pruebas no dependen del azar. Un solo dibujo evita
+  que los dos tipos de ejercicio se vean distinto. La app solo muestra lo que el backend devuelve
+  después de Comprobar; los pasos nunca llegan antes.

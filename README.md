@@ -16,7 +16,7 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Onboarding en la app | Hecho: bienvenida con Volti, "sé poco / algo / mucho" y test de nivel (`/bienvenida`) |
 | Temario en tres secciones con diagramas | Hecho: 16 unidades y 31 lecciones (CD básica, CD análisis, RC/RL y CA), diagrama y pasos en cada cálculo ([camino](contenido/camino.yaml)) |
 | Superusuario de demo | Hecho: `uv run python -m app.seed_superuser` crea una cuenta con todo el camino desbloqueado y energía infinita (datos en `backend/.env`) |
-| Retroalimentación paso a paso | Pendiente |
+| Retroalimentación paso a paso | Hecho: al Comprobar se ven los pasos con fórmulas, Volti celebra o se pone triste, mensajes de ánimo y el diagrama del circuito en cada cálculo |
 
 ## Organización del repo
 

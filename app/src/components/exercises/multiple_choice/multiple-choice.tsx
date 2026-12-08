@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 
 import type { ExerciseComponentProps } from "@/components/exercises/types";
-import { AppText } from "@/components/ui";
+import { RichText } from "@/components/formula/formula";
 import { useTheme } from "@/hooks/use-theme";
 
 export function MultipleChoice({
@@ -20,7 +20,7 @@ export function MultipleChoice({
 
   return (
     <View style={{ gap: theme.spacing.md }}>
-      <AppText variant="subtitle">{exercise.prompt}</AppText>
+      <RichText text={exercise.prompt} variant="subtitle" />
       <View accessibilityRole="radiogroup" style={{ gap: theme.spacing.sm }}>
         {exercise.options.map((option, index) => {
           const isSelected = selected === index;
@@ -47,9 +47,7 @@ export function MultipleChoice({
                     : theme.colors.surface,
               })}
             >
-              <AppText color={isSelected ? "primary" : "text"} variant={isSelected ? "bodyStrong" : "body"}>
-                {option}
-              </AppText>
+              <RichText text={option} color={isSelected ? "primary" : "text"} variant={isSelected ? "bodyStrong" : "body"} />
             </Pressable>
           );
         })}

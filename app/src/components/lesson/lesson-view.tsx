@@ -8,10 +8,12 @@ import { ExerciseRenderer } from "@/components/exercises/registry";
 import { EnergyCounter } from "@/components/gamification/energy-counter";
 import { FeedbackPanel } from "@/components/lesson/feedback-panel";
 import { TutorPanel } from "@/components/lesson/tutor-panel";
+import { Robot } from "@/components/mascot/robot";
 import { Appear, AppText, Button, ProgressBar, Screen } from "@/components/ui";
 import { useLessonSession } from "@/hooks/use-lesson-session";
 import { useTheme } from "@/hooks/use-theme";
 import { errorMessage } from "@/i18n/error-message";
+import { QUESTION_CHARACTERS } from "@/theme/characters";
 
 export function LessonView({ lessonSlug }: { lessonSlug: string }) {
   const { t } = useTranslation();
@@ -80,7 +82,7 @@ export function LessonView({ lessonSlug }: { lessonSlug: string }) {
   const footer = feedback ? (
     <View style={{ gap: theme.spacing.md }}>
       <Appear kind="pop">
-        <FeedbackPanel result={feedback} />
+        <FeedbackPanel result={feedback} seed={exercise?.instance_id ?? ""} />
       </Appear>
       <Button
         label={t("lesson.continue")}
@@ -105,11 +107,27 @@ export function LessonView({ lessonSlug }: { lessonSlug: string }) {
     </View>
   );
 
+  // Cada ejercicio lo "pregunta" uno de los robots secundarios, por turnos.
+  const asker = QUESTION_CHARACTERS[(progress?.completed ?? 0) % QUESTION_CHARACTERS.length];
+  const askerName = t(`characters.${asker}`);
+
   return (
     <Screen scroll footer={footer}>
       {header}
       {/* La key reinicia el componente en cada ejercicio (y en cada reintento). */}
       <Appear key={exercise.instance_id}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.sm, marginBottom: theme.spacing.sm }}>
+          <Robot
+            character={asker}
+            mood={feedback ? (feedback.correct ? "celebrating" : "sad") : "thinking"}
+            size={48}
+            testID="lesson-asker"
+            accessibilityLabel={t("lesson.askedBy", { name: askerName })}
+          />
+          <AppText variant="caption" color="textMuted">
+            {t("lesson.askedBy", { name: askerName })}
+          </AppText>
+        </View>
         <ExerciseRenderer
           type={exercise.exercise.type}
           exercise={exercise.exercise}
