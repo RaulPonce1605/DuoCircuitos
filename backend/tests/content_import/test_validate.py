@@ -131,6 +131,41 @@ def test_cli_returns_zero_for_valid_and_one_for_invalid(syllabus: Path) -> None:
         (LESSON, '    explicacion: "I = V / R."\n', "", "explicacion"),
         (
             LESSON,
+            '    explicacion: "I = V / R."\n',
+            '    explicacion: "I = V / R."\n    pasos: ["I = [[= V / X | A]]"]\n',
+            "usa 'X', que no está",
+        ),
+        (
+            LESSON,
+            '    explicacion: "I = V / R."\n',
+            '    explicacion: "I = V / R."\n    pasos: ["I = [[= V / (R - 100)]]"]\n',
+            "con ",
+        ),
+        (
+            LESSON,
+            '    explicacion: "I = V / R."\n',
+            '    explicacion: "I = V / R."\n'
+            "    diagrama:\n"
+            "      elementos:\n"
+            "        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0],"
+            ' etiqueta: "[[W]]" }\n'
+            "        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }\n",
+            "'[[W]]' no está en 'parametros'",
+        ),
+        (
+            LESSON,
+            '    explicacion: "La Ley de Ohm es V = I · R."\n',
+            '    explicacion: "La Ley de Ohm es V = I · R."\n    pasos: ["[[R]]"]\n',
+            "solo los 'numeric' usan [[...]]",
+        ),
+        (
+            LESSON,
+            '    explicacion: "I = V / R."\n',
+            '    explicacion: "I = \\frac{V}{R}."\n',
+            "carácter de control",
+        ),
+        (
+            LESSON,
             "Escribe I en función de V y R.",
             "Se reduce a la mitad.",
             "contiene la respuesta",

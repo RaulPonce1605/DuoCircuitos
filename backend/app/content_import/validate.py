@@ -31,6 +31,7 @@ from app.content_import.schema import (
     NumericExercise,
 )
 from app.services.exercises.formula import Formula, FormulaError
+from app.services.exercises.templating import TEMPLATE, render, template_errors
 
 DEFAULT_SYLLABUS_DIR = Path(__file__).resolve().parents[3] / "contenido"
 PATH_FILE = "camino.yaml"
@@ -140,9 +141,30 @@ def _add_validation_errors(report: ValidationReport, where: str, exc: Validation
 # --- Reglas de una lección -------------------------------------------------------------------
 
 
+_CONTROL = re.compile(r"[\x00-\x09\x0b-\x1f]")  # todo menos el salto de línea
+
+
+def _control_characters(value: object) -> bool:
+    """¿Algún texto trae caracteres de control? Pasa cuando una fórmula con `\\frac` o
+    `\\tau` va entre comillas dobles en el YAML (`\\f` y `\\t` son escapes)."""
+    if isinstance(value, str):
+        return _CONTROL.search(value) is not None
+    if isinstance(value, dict):
+        return any(_control_characters(v) for v in value.values())
+    if isinstance(value, list | tuple):
+        return any(_control_characters(v) for v in value)
+    return False
+
+
 def _check_lesson(lesson: Lesson, where: str, report: ValidationReport) -> None:
     if not lesson.theory:
         report.add(where, "falta la teoría en el cuerpo de la lección")
+    for exercise in lesson.frontmatter.exercises:
+        if _control_characters(exercise.model_dump()):
+            report.add(
+                f"{where} [{exercise.id}]",
+                "hay un carácter de control: escribe las fórmulas con \\ entre comillas simples",
+            )
     duplicated = _duplicates(exercise.id for exercise in lesson.frontmatter.exercises)
     for exercise_id in duplicated:
         report.add(where, f"id de ejercicio repetido: {exercise_id}")
@@ -151,6 +173,9 @@ def _check_lesson(lesson: Lesson, where: str, report: ValidationReport) -> None:
         if isinstance(exercise, NumericExercise):
             _check_numeric(exercise, exercise_where, report)
         else:
+            for number, step in enumerate(exercise.steps, start=1):
+                if TEMPLATE.search(step) or "[[" in step:
+                    report.add(exercise_where, f"paso {number}: solo los 'numeric' usan [[...]]")
             if _PLACEHOLDER.search(exercise.prompt):
                 report.add(exercise_where, "solo los ejercicios 'numeric' usan {parametros}")
             if isinstance(exercise, MultipleChoiceExercise):
@@ -204,12 +229,27 @@ def _check_numeric(exercise: NumericExercise, where: str, report: ValidationRepo
         report.add(where, f"el enunciado usa {{{name}}}, que no está en 'parametros'")
     for name in sorted(params - placeholders):
         report.add(where, f"el parámetro '{name}' no aparece en el enunciado como {{{name}}}")
-    if formula.variables - params:
+    templated = [(f"paso {n}", step) for n, step in enumerate(exercise.steps, start=1)]
+    if exercise.diagram is not None:
+        templated += [
+            (f"diagrama '{element.id}'", element.label)
+            for element in exercise.diagram.elements
+            if element.label is not None
+        ]
+        templated += [("diagrama (nodo)", node.label) for node in exercise.diagram.nodes]
+    template_problems = False
+    for label, text in templated:
+        for problem in template_errors(text, params):
+            report.add(where, f"{label}: {problem}")
+            template_problems = True
+    if formula.variables - params or template_problems:
         return
 
     for values in _parameter_samples(exercise):
         try:
             formula.evaluate(values)
+            for _label, text in templated:
+                render(text, values)
         except FormulaError as exc:
             shown = ", ".join(f"{k}={v:g}" for k, v in values.items())
             report.add(where, f"con {shown}: {exc}")

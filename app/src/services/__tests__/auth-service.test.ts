@@ -36,6 +36,7 @@ const USER: User = {
   coins: 120,
   streak_freezes: 1,
   practiced_today: false,
+  placement_done: true,
 };
 
 function auth(access: string, refresh: string | null = `refresh-${access}`) {

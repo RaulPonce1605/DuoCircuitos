@@ -75,3 +75,34 @@ Formato de cada entrada:
 - **Por qué:** Reanimated ya venía con Expo y corre en el hilo de UI, así que no traba la lección.
   Duraciones cortas acompañan sin hacer esperar. Con "reducir movimiento" todo aparece sin
   animación (accesibilidad).
+
+## 2026-12-08 · Test de nivel: preguntas del temario y ubicación en el backend
+
+- **Decisión:** el alumno elige "sé poco / algo / mucho". Con "algo" o "mucho" contesta 4 o 5
+  preguntas de opción múltiple, una por unidad, repartidas entre las unidades de su nivel. Queda
+  en la primera unidad que falló y lo anterior se marca completado. Las preguntas son la primera
+  de opción múltiple de cada unidad; el orden de las opciones se baraja con una semilla fija por
+  alumno, así que no hay tabla nueva para el test. Detalle en `docs/diseno/onboarding.md`.
+- **Alternativas:** un archivo aparte de preguntas de diagnóstico en `contenido/`; calificar en
+  la app; un test adaptativo que sube o baja de dificultad.
+- **Por qué:** reutilizar ejercicios del temario mantiene una sola fuente (CLAUDE.md 5.3) y el
+  test se actualiza solo cuando cambia el camino. Calificar en el backend evita que se manipule la
+  ubicación (5.4). Un test adaptativo era más preciso pero más largo de construir y de probar; con
+  una pregunta por unidad y "primer fallo" la regla se explica en una frase. "Mucho" deja fuera la
+  última sección para que nadie quede sin nada que aprender.
+
+## 2026-12-08 · Diagrama y pasos de solución en los ejercicios de cálculo
+
+- **Decisión:** un ejercicio `numeric` puede llevar `diagrama` (mismo formato que
+  `circuit_diagram`, solo para mostrar) y cualquier ejercicio puede llevar `pasos`, la solución
+  paso a paso con fórmulas. Los valores sorteados se insertan con `[[R1 | Ω]]` y
+  `[[= V / R | A]]`, que el backend calcula con el mismo evaluador seguro de `solucion`. Los pasos
+  viajan solo en la respuesta de Comprobar. Se agregan fuentes dependientes (rombo) al diagrama.
+- **Alternativas:** imágenes PNG de cada circuito; dibujar el circuito en la app a partir de una
+  lista de conexiones; calcular los pasos en la app.
+- **Por qué:** el formato de cuadrícula ya existía, se valida y se dibuja en SVG; reutilizarlo
+  no agrega un segundo sistema. Las imágenes no muestran los valores sorteados y no se pueden
+  revisar en un PR. Calcular en la app enviaría la fórmula al cliente (CLAUDE.md 5.4). Se usan
+  `[[...]]` y no `{...}` porque las llaves ya son de las fórmulas (`\frac{V}{R}`).
+- **Nota:** en YAML, `"\frac"` entre comillas dobles se convierte en un salto de página. El
+  validador ahora rechaza caracteres de control y el formato pide comillas simples.

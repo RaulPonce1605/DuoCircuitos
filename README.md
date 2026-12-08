@@ -11,7 +11,9 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Bitácora de decisiones y tareas en `task.md` | Hecho |
 | Identidad: nombre, logo, paleta y mascota | Hecho: logo SVG, paleta violeta y ámbar, robot Volti y 4 personajes ([tokens](docs/diseno/tokens.md)) |
 | Fórmulas y animaciones | Hecho: `Formula` y `RichText` (fracciones apiladas, subíndices, unidades) y entradas, pulso y barra de progreso animados |
-| Test de nivel y onboarding | Pendiente |
+| Test de nivel (backend) | Hecho: `GET/POST /placement` ubica al alumno ([diseño](docs/diseno/onboarding.md)) |
+| Diagramas y pasos en cálculos | Hecho: `diagrama` y `pasos` en ejercicios numéricos ([formato](contenido/README.md)) |
+| Onboarding en la app | Pendiente |
 | Temario en tres secciones con diagramas | Pendiente |
 | Superusuario de demo | Pendiente |
 | Retroalimentación paso a paso | Pendiente |

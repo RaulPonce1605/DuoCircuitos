@@ -205,6 +205,7 @@ async def check_answer(
         correct=outcome.correct,
         correct_answer=outcome.correct_answer,
         explanation=exercise.explanation,
+        steps=validator.solution_steps(validator.parse_spec(exercise.spec), instance.state),
         progress=progress,
         next_exercise=(
             _instance_read(next_instance, next_instance.exercise) if next_instance else None

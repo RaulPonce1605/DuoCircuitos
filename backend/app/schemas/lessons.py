@@ -51,6 +51,8 @@ class CheckResultRead(BaseModel):
     # Se muestran DESPUÉS de Comprobar, nunca antes (CLAUDE.md 5.4).
     correct_answer: str
     explanation: str
+    # Solución paso a paso (fórmulas entre `$...$`), con los valores de esta instancia.
+    steps: list[str]
     progress: LessonProgressRead
     # El siguiente ejercicio de la cola; null si la lección terminó.
     next_exercise: ExerciseInstanceRead | None

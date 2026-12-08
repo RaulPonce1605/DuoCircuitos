@@ -37,6 +37,8 @@ class UserRead(BaseModel):
     streak_freezes: int
     # Si ya terminó una lección hoy (día local): la app no le recuerda la racha hoy.
     practiced_today: bool
+    # Si ya hizo el test de nivel; si no, la app le muestra el onboarding.
+    placement_done: bool
 
 
 class UserUpdate(BaseModel):

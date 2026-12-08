@@ -24,14 +24,6 @@ class FillPatternPublic(BaseModel):
     prompt: str
 
 
-class NumericPublic(BaseModel):
-    type: Literal["numeric"]
-    # Enunciado con los valores sorteados ya sustituidos.
-    prompt: str
-    # Unidad SI base del resultado (A, V, Ω...). El alumno puede responder con prefijo (mA, kΩ).
-    unit: str
-
-
 DiagramElementKind = Literal[
     "wire",
     "resistor",
@@ -43,6 +35,8 @@ DiagramElementKind = Literal[
     "voltmeter",
     "switch",
     "lamp",
+    "dependent_voltage_source",
+    "dependent_current_source",
 ]
 
 
@@ -67,6 +61,23 @@ class DiagramElementPublic(BaseModel):
 class DiagramNodePublic(BaseModel):
     point: GridPoint
     label: str
+
+
+class DiagramPublic(BaseModel):
+    """Un circuito para mostrar (en los ejercicios de cálculo)."""
+
+    elements: list[DiagramElementPublic]
+    nodes: list[DiagramNodePublic]
+
+
+class NumericPublic(BaseModel):
+    type: Literal["numeric"]
+    # Enunciado con los valores sorteados ya sustituidos.
+    prompt: str
+    # Unidad SI base del resultado (A, V, Ω...). El alumno puede responder con prefijo (mA, kΩ).
+    unit: str
+    # El circuito del problema con los valores sorteados en las etiquetas; null si no lleva.
+    diagram: DiagramPublic | None = None
 
 
 class CircuitDiagramPublic(BaseModel):

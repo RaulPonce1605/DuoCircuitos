@@ -152,7 +152,9 @@
       "ammeter": "amperímetro",
       "voltmeter": "voltímetro",
       "switch": "interruptor",
-      "lamp": "foco"
+      "lamp": "foco",
+      "dependent_voltage_source": "fuente de voltaje dependiente",
+      "dependent_current_source": "fuente de corriente dependiente"
     }
   },
   "challenges": {
@@ -265,7 +267,8 @@
     "not_enough_coins": "No te alcanzan las monedas.",
     "energy_already_full": "Tu energía ya está llena.",
     "streak_freeze_limit": "Ya tienes el máximo de protectores de racha.",
-    "cannot_follow_self": "No puedes seguirte a ti mismo."
+    "cannot_follow_self": "No puedes seguirte a ti mismo.",
+    "placement_already_done": "Ya hiciste el test de nivel."
   },
   "achievements": {
     "title": "Logros",

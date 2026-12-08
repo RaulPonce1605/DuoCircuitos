@@ -160,6 +160,10 @@ class Settings(BaseSettings):
     shop_streak_freeze_price: int = Field(default=150, ge=1)
     # Cuántos protectores de racha puede tener guardados a la vez.
     streak_freeze_max: int = Field(default=2, ge=1)
+    # Test de nivel del onboarding (docs/diseno/onboarding.md): cuántas preguntas tiene según lo
+    # que el alumno dice saber ("algo" o "mucho").
+    placement_questions_some: int = Field(default=4, ge=1)
+    placement_questions_lots: int = Field(default=5, ge=1)
     # Logros y sus medallas. Se pueden cambiar con ACHIEVEMENTS (JSON).
     achievements: list[AchievementDefinition] = Field(
         default_factory=lambda: list(DEFAULT_ACHIEVEMENTS)

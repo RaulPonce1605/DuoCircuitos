@@ -5,16 +5,18 @@ El alumno toca uno o varios elementos del diagrama; es correcto si tocó exactam
 son los correctos.
 """
 
+from collections.abc import Callable
 from random import Random
 from typing import Any
 
-from app.content_import.schema import CircuitDiagramExercise, DiagramKind
+from app.content_import.schema import CircuitDiagramExercise, Diagram, DiagramKind
 from app.schemas.exercises import (
     CircuitDiagramAnswer,
     CircuitDiagramPublic,
     DiagramElementKind,
     DiagramElementPublic,
     DiagramNodePublic,
+    DiagramPublic,
     ExerciseAnswer,
     GridPoint,
 )
@@ -40,7 +42,31 @@ KIND_IN_API: dict[DiagramKind, DiagramElementKind] = {
     "voltimetro": "voltmeter",
     "interruptor": "switch",
     "foco": "lamp",
+    "fuente_voltaje_dependiente": "dependent_voltage_source",
+    "fuente_corriente_dependiente": "dependent_current_source",
 }
+
+
+def diagram_public(
+    diagram: Diagram, label: Callable[[str], str] = lambda text: text
+) -> DiagramPublic:
+    """El diagrama como lo ve la app. `label` transforma cada etiqueta (valores sorteados)."""
+    return DiagramPublic(
+        elements=[
+            DiagramElementPublic(
+                id=element.id,
+                kind=KIND_IN_API[element.kind],
+                start=_point(element.start),
+                end=_point(element.end),
+                label=label(element.label) if element.label is not None else None,
+            )
+            for element in diagram.elements
+        ],
+        nodes=[
+            DiagramNodePublic(point=_point(node.point), label=label(node.label))
+            for node in diagram.nodes
+        ],
+    )
 
 
 @register("circuit_diagram")
@@ -53,23 +79,12 @@ class CircuitDiagramValidator(ExerciseValidator[CircuitDiagramExercise]):
     def public_view(
         self, spec: CircuitDiagramExercise, state: dict[str, Any]
     ) -> CircuitDiagramPublic:
+        drawing = diagram_public(spec.diagram)
         return CircuitDiagramPublic(
             type="circuit_diagram",
             prompt=spec.prompt,
-            elements=[
-                DiagramElementPublic(
-                    id=element.id,
-                    kind=KIND_IN_API[element.kind],
-                    start=_point(element.start),
-                    end=_point(element.end),
-                    label=element.label,
-                )
-                for element in spec.diagram.elements
-            ],
-            nodes=[
-                DiagramNodePublic(point=_point(node.point), label=node.label)
-                for node in spec.diagram.nodes
-            ],
+            elements=drawing.elements,
+            nodes=drawing.nodes,
         )
 
     def check(

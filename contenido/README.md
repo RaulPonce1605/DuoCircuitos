@@ -65,6 +65,7 @@ Comunes a todos los tipos:
 | `enunciado` | sí | Texto de la pregunta. En `numeric` usa `{param}` para insertar valores. |
 | `explicacion` | sí | Se muestra después de Comprobar. |
 | `pistas` | sí | Mínimo 2, de general a concreta. Nunca contienen la respuesta. |
+| `pasos` | no | Solución paso a paso con fórmulas (ver 2.3). Se muestra solo después de Comprobar, junto con la explicación. |
 
 Por tipo:
 
@@ -72,7 +73,7 @@ Por tipo:
 |---|---|
 | `multiple_choice` | `opciones` (lista), `correcta` (índice desde 0) |
 | `fill_pattern` | `respuestas_aceptadas` (lista; se comparan sin distinguir mayúsculas ni espacios) |
-| `numeric` | `parametros`, `solucion`, `unidad`, `tolerancia` |
+| `numeric` | `parametros`, `solucion`, `unidad`, `tolerancia`; opcional `diagrama` (el circuito del problema) |
 | `circuit_diagram` | `diagrama` (elementos y nodos), `correctos` (ids de los elementos que hay que tocar) |
 
 Detalle de `numeric`:
@@ -102,12 +103,62 @@ El alumno ve un diagrama y toca uno o varios elementos. Es correcto si tocó **e
 ```
 
 - **Cuadrícula:** `desde` y `hasta` son puntos `[x, y]` con x a la derecha, y hacia abajo y valores de 0 a 12. Cada elemento va **horizontal o vertical**. Los elementos se conectan cuando comparten un punto, y la app dibuja un punto de unión donde se juntan 3 o más.
-- **`tipo` de elemento:** `cable`, `resistor`, `capacitor`, `inductor`, `fuente_voltaje`, `fuente_corriente`, `amperimetro`, `voltimetro`, `interruptor`, `foco`.
+- **`tipo` de elemento:** `cable`, `resistor`, `capacitor`, `inductor`, `fuente_voltaje`, `fuente_corriente`, `fuente_voltaje_dependiente`, `fuente_corriente_dependiente` (rombo), `amperimetro`, `voltimetro`, `interruptor`, `foco`.
 - **`etiqueta`:** obligatoria en todo lo que no sea cable ("R1", "V1"). No se repite. Los cables no llevan etiqueta y no se pueden tocar.
 - **`correctos`:** ids de elementos que existen y no son cables. Ni el enunciado ni las pistas pueden decir sus etiquetas: el validador lo revisa.
 - Para que el elemento se vea completo, dale una longitud de 2 en la cuadrícula. Uno de longitud 1 también se dibuja, pero queda más chico.
 
-### 2.3 Cuerpo
+Diagrama en un ejercicio `numeric`:
+
+Un ejercicio de cálculo puede llevar `diagrama` con el **mismo formato** de arriba (`elementos` y `nodos`). Aquí solo se muestra: no se toca ni lleva `correctos`. Las etiquetas pueden mostrar los valores sorteados con `[[...]]` (ver abajo). **Todo ejercicio de cálculo sobre un circuito debe llevar su diagrama.**
+
+```yaml
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[V | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+```
+
+### 2.3 Fórmulas, pasos y valores sorteados
+
+**Fórmulas.** En `enunciado`, `explicacion`, `pasos`, opciones y teoría, una fórmula va entre `$...$` (en la línea) o `$$...$$` (sola y centrada). La app la dibuja con fracciones apiladas y subíndices. Notación permitida (un subconjunto de LaTeX):
+
+| Escribe | Se ve |
+|---|---|
+| `\frac{V}{R}` | fracción V sobre R |
+| `R_1`, `R_{eq}` | subíndice |
+| `x^2`, `e^{-t/\tau}` | superíndice |
+| `\sqrt{x}` | raíz |
+| `\Omega \mu \tau \pi \omega \theta \phi \Delta \rho` | Ω µ τ π ω θ φ Δ ρ |
+| `\cdot \times \approx \angle \parallel \to \pm` | · × ≈ ∠ ∥ → ± |
+| `\text{ mA}` | texto normal dentro de la fórmula |
+
+Un comando que no esté en la tabla se muestra tal cual: revisa la lección en la app.
+
+**Pasos.** `pasos` es una lista; cada paso es un renglón corto de la solución, de preferencia con su fórmula:
+
+```yaml
+    pasos:
+      - 'Suma las resistencias en serie: $R_T = R_1 + R_2 = [[= R1 + R2 | Ω]]$'
+      - 'Aplica la Ley de Ohm: $I = \frac{V}{R_T} = \frac{[[V]]}{[[= R1 + R2]]} = [[= V / (R1 + R2) | A]]$'
+```
+
+> **Comillas simples para las fórmulas.** En YAML, dentro de comillas dobles `\f`, `\t` o `\b` son caracteres especiales: `"\frac"` se rompe. Escribe todo texto con `\` entre comillas **simples** (`'...'`; un apóstrofo se escribe `''`). El validador avisa si se coló un carácter de control.
+
+**Valores sorteados** (solo en `numeric`, dentro de `pasos` y de las etiquetas del `diagrama`):
+
+| Escribe | Se ve (con V = 12, R = 2200) |
+|---|---|
+| `[[R]]` | `2200` |
+| `[[R \| Ω]]` | `2.2 kΩ` (con el prefijo SI que mejor queda) |
+| `[[= V / R]]` | `0.005455` (cualquier expresión de `solucion`) |
+| `[[= V / R \| A]]` | `5.45 mA` |
+
+Se usan corchetes dobles porque las llaves ya son de las fórmulas. El validador revisa que cada `[[...]]` use solo `parametros` y que se pueda calcular en todo el rango. Como los pasos muestran el resultado, nunca se usan en `enunciado` ni en `pistas`.
+
+### 2.4 Cuerpo
 
 Debajo del frontmatter va la **teoría** de la lección en Markdown. Es lo que el tutor usa como fuente y lo que puede mostrarse como introducción. Debe cubrir todos los `conceptos`.
 

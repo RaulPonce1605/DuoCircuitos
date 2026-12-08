@@ -35,6 +35,7 @@ STATUS_BY_ERROR: dict[type[errors.DomainError], int] = {
     errors.EnergyAlreadyFull: 409,
     errors.StreakFreezeLimit: 409,
     errors.TutorExerciseLimit: 429,
+    errors.PlacementAlreadyDone: 409,
 }
 
 

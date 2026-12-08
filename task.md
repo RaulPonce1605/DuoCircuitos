@@ -133,8 +133,8 @@ para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisione
 - [x] **Alex** — Bitácora de decisiones y tareas del rediseño en `task.md`
 - [x] **Alex** — Identidad DuoCircuitos: nombre, logo SVG, paleta más viva y mascota robot con estados
 - [x] **Alex** — Componente de fórmulas (fracciones apiladas, subíndices, unidades) y animaciones suaves
-- [ ] **Alex** — Backend del test de nivel: preguntas del temario y ubicación del alumno en el camino
-- [ ] **Alex** — Diagramas y pasos de solución en ejercicios numéricos (formato del temario y backend)
+- [x] **Alex** — Backend del test de nivel: preguntas del temario y ubicación del alumno en el camino
+- [x] **Alex** — Diagramas y pasos de solución en ejercicios numéricos (formato del temario y backend)
 - [ ] **Alex** — Onboarding en la app: bienvenida, "sé poco / algo / mucho" y test de nivel
 - [ ] **Alex** — Temario nuevo: CD básica, CD análisis, RC/RL y CA, con diagramas en cada cálculo
 - [ ] **Alex** — Superusuario de demo: desbloquea todo el camino y no gasta energía

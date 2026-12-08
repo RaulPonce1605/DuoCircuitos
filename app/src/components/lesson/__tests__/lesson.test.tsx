@@ -43,6 +43,7 @@ function result(overrides: Partial<CheckResult>): CheckResult {
     correct: true,
     correct_answer: "Ohm",
     explanation: "La resistencia se mide en ohms.",
+    steps: [],
     progress: { completed: 1, total: 2 },
     next_exercise: NUM,
     attempt_completed: false,

@@ -93,6 +93,21 @@ async def get_unlocked_node(db: AsyncSession, user: User, node_key: str) -> Node
     return node
 
 
+async def ordered_sections(db: AsyncSession) -> list[list[Unit]]:
+    """Las unidades activas agrupadas por sección, en el orden del camino (con sus nodos)."""
+    return [
+        _active(section.units)
+        for stage in await _load_stages(db)
+        for section in _active(stage.sections)
+        if _active(section.units)
+    ]
+
+
+async def ordered_units(db: AsyncSession) -> list[Unit]:
+    """Todas las unidades activas en el orden del camino."""
+    return [unit for section in await ordered_sections(db) for unit in section]
+
+
 async def _load_stages(db: AsyncSession) -> list[Stage]:
     result = await db.scalars(
         select(Stage)

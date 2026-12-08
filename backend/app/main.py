@@ -9,6 +9,7 @@ from app.api import (
     leagues,
     lessons,
     path,
+    placement,
     shop,
     social,
     tutor,
@@ -33,6 +34,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(users.router)
     app.include_router(path.router)
+    app.include_router(placement.router)
     app.include_router(lessons.router)
     app.include_router(tutor.router)
     app.include_router(chests.router)

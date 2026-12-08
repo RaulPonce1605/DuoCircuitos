@@ -64,6 +64,9 @@ class ExerciseBase(SyllabusModel):
     prompt: NonEmptyStr = Field(alias="enunciado")
     explanation: NonEmptyStr = Field(alias="explicacion")
     hints: list[NonEmptyStr] = Field(alias="pistas", min_length=2)
+    # Solución paso a paso con fórmulas (`$...$`). Se muestra solo DESPUÉS de Comprobar, como la
+    # explicación. En `numeric` puede usar `[[param]]` y `[[= expr | unidad]]`.
+    steps: list[NonEmptyStr] = Field(default_factory=list, alias="pasos")
 
 
 class MultipleChoiceExercise(ExerciseBase):
@@ -117,6 +120,9 @@ class NumericExercise(ExerciseBase):
     solution: NonEmptyStr = Field(alias="solucion")
     unit: NonEmptyStr = Field(alias="unidad")
     tolerance: Tolerance = Field(alias="tolerancia")
+    # Dibujo del circuito del problema (solo se muestra; no se toca). Las etiquetas pueden usar
+    # `[[param | unidad]]` para mostrar los valores sorteados.
+    diagram: "Diagram | None" = Field(default=None, alias="diagrama")
 
     @field_validator("parameters")
     @classmethod
@@ -139,6 +145,8 @@ DiagramKind = Literal[
     "voltimetro",
     "interruptor",
     "foco",
+    "fuente_voltaje_dependiente",
+    "fuente_corriente_dependiente",
 ]
 DIAGRAM_MAX_COORD = 12
 ELEMENT_ID_PATTERN = r"^[a-z][a-z0-9]*$"
@@ -222,6 +230,9 @@ class CircuitDiagramExercise(ExerciseBase):
         """Las etiquetas de los elementos correctos, en el orden del diagrama."""
         chosen = set(self.correct)
         return [e.label for e in self.diagram.elements if e.id in chosen and e.label]
+
+
+NumericExercise.model_rebuild()
 
 
 Exercise = Annotated[

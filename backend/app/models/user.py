@@ -50,3 +50,6 @@ class User(CreatedAtMixin, Base):
     # Tienda (docs/diseno/tienda.md).
     coins: Mapped[int] = mapped_column(default=0, server_default="0")
     streak_freezes: Mapped[int] = mapped_column(default=0, server_default="0")
+
+    # Cuándo terminó el test de nivel del onboarding; null = aún no lo hace.
+    placement_completed_at: Mapped[datetime | None]

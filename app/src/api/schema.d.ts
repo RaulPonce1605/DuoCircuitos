@@ -336,6 +336,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/placement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Placement Quiz
+         * @description Las preguntas del test de nivel para lo que el alumno dice saber (sin las respuestas).
+         */
+        get: operations["getPlacementQuiz"];
+        put?: never;
+        /**
+         * Submit Placement
+         * @description Califica el test y ubica al alumno en el camino. Con "sé poco" se manda sin respuestas.
+         */
+        post: operations["submitPlacement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/shop": {
         parameters: {
             query?: never;
@@ -546,6 +570,8 @@ export interface components {
             explanation: string;
             next_exercise: components["schemas"]["ExerciseInstanceRead"] | null;
             progress: components["schemas"]["LessonProgressRead"];
+            /** Steps */
+            steps: string[];
         };
         /** ChestRead */
         ChestRead: {
@@ -606,7 +632,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "wire" | "resistor" | "capacitor" | "inductor" | "voltage_source" | "current_source" | "ammeter" | "voltmeter" | "switch" | "lamp";
+            kind: "wire" | "resistor" | "capacitor" | "inductor" | "voltage_source" | "current_source" | "ammeter" | "voltmeter" | "switch" | "lamp" | "dependent_voltage_source" | "dependent_current_source";
             /** Label */
             label: string | null;
             start: components["schemas"]["GridPoint"];
@@ -616,6 +642,16 @@ export interface components {
             /** Label */
             label: string;
             point: components["schemas"]["GridPoint"];
+        };
+        /**
+         * DiagramPublic
+         * @description Un circuito para mostrar (en los ejercicios de cálculo).
+         */
+        DiagramPublic: {
+            /** Elements */
+            elements: components["schemas"]["DiagramElementPublic"][];
+            /** Nodes */
+            nodes: components["schemas"]["DiagramNodePublic"][];
         };
         /** EnergyRead */
         EnergyRead: {
@@ -905,6 +941,7 @@ export interface components {
         };
         /** NumericPublic */
         NumericPublic: {
+            diagram?: components["schemas"]["DiagramPublic"] | null;
             /** Prompt */
             prompt: string;
             /**
@@ -919,6 +956,63 @@ export interface components {
         PathRead: {
             /** Stages */
             stages: components["schemas"]["StageRead"][];
+        };
+        /** PlacementAnswer */
+        PlacementAnswer: {
+            /** Option */
+            option: number;
+            /** Question Id */
+            question_id: string;
+        };
+        /** PlacementQuestionRead */
+        PlacementQuestionRead: {
+            exercise: components["schemas"]["MultipleChoicePublic"];
+            /** Question Id */
+            question_id: string;
+            /** Unit Title */
+            unit_title: string;
+        };
+        /** PlacementQuizRead */
+        PlacementQuizRead: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "little" | "some" | "lots";
+            /** Questions */
+            questions: components["schemas"]["PlacementQuestionRead"][];
+        };
+        /** PlacementResultRead */
+        PlacementResultRead: {
+            /** Correct */
+            correct: number;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "little" | "some" | "lots";
+            placed_unit: components["schemas"]["PlacementUnitRead"];
+            /** Skipped Units */
+            skipped_units: number;
+            /** Total */
+            total: number;
+        };
+        /** PlacementSubmit */
+        PlacementSubmit: {
+            /** Answers */
+            answers: components["schemas"]["PlacementAnswer"][];
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "little" | "some" | "lots";
+        };
+        /** PlacementUnitRead */
+        PlacementUnitRead: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
         };
         /**
          * RefreshRequest
@@ -1090,6 +1184,8 @@ export interface components {
             notify_challenges: boolean;
             /** Notify Streak Reminder */
             notify_streak_reminder: boolean;
+            /** Placement Done */
+            placement_done: boolean;
             /** Practiced Today */
             practiced_today: boolean;
             /** Profile Public */
@@ -1985,6 +2081,106 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+        };
+    };
+    getPlacementQuiz: {
+        parameters: {
+            query: {
+                level: "little" | "some" | "lots";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementQuizRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description placement_already_done */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
+    submitPlacement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlacementSubmit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementResultRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description placement_already_done */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error, invalid_answer */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
                 };
             };
         };

@@ -90,9 +90,10 @@ async def test_numeric_prompt_has_values_but_not_the_result(
         await answer_for(db, first["instance_id"], correct=True),
     )
     numeric = result["next_exercise"]
-    # Solo viajan el enunciado ya resuelto y la unidad: ni fórmula, ni parámetros, ni resultado.
+    # Solo viajan el enunciado ya resuelto, la unidad y (si lo hay) el dibujo del circuito: ni
+    # fórmula, ni parámetros, ni resultado.
     assert set(numeric) == {"instance_id", "exercise"}
-    assert set(numeric["exercise"]) == {"type", "prompt", "unit"}
+    assert set(numeric["exercise"]) == {"type", "prompt", "unit", "diagram"}
     assert numeric["exercise"]["type"] == "numeric"
     assert numeric["exercise"]["unit"] == "A"
     assert "{" not in numeric["exercise"]["prompt"]
@@ -138,6 +139,7 @@ async def test_correct_answer_advances(
     assert result["correct"] is True
     assert result["correct_answer"] == "Ohm"
     assert result["explanation"]
+    assert isinstance(result["steps"], list)
     assert result["progress"] == {"completed": 1, "total": 5}
     assert result["attempt_completed"] is False
     assert result["next_exercise"]["instance_id"] != instance_id

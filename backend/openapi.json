@@ -324,12 +324,20 @@
           },
           "progress": {
             "$ref": "#/components/schemas/LessonProgressRead"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
           }
         },
         "required": [
           "correct",
           "correct_answer",
           "explanation",
+          "steps",
           "progress",
           "next_exercise",
           "attempt_completed",
@@ -486,7 +494,9 @@
               "ammeter",
               "voltmeter",
               "switch",
-              "lamp"
+              "lamp",
+              "dependent_voltage_source",
+              "dependent_current_source"
             ],
             "title": "Kind",
             "type": "string"
@@ -531,6 +541,31 @@
           "label"
         ],
         "title": "DiagramNodePublic",
+        "type": "object"
+      },
+      "DiagramPublic": {
+        "description": "Un circuito para mostrar (en los ejercicios de cálculo).",
+        "properties": {
+          "elements": {
+            "items": {
+              "$ref": "#/components/schemas/DiagramElementPublic"
+            },
+            "title": "Elements",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/DiagramNodePublic"
+            },
+            "title": "Nodes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "elements",
+          "nodes"
+        ],
+        "title": "DiagramPublic",
         "type": "object"
       },
       "EnergyRead": {
@@ -1259,6 +1294,16 @@
       },
       "NumericPublic": {
         "properties": {
+          "diagram": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagramPublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "prompt": {
             "title": "Prompt",
             "type": "string"
@@ -1295,6 +1340,157 @@
           "stages"
         ],
         "title": "PathRead",
+        "type": "object"
+      },
+      "PlacementAnswer": {
+        "properties": {
+          "option": {
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Option",
+            "type": "integer"
+          },
+          "question_id": {
+            "maxLength": 200,
+            "title": "Question Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "option"
+        ],
+        "title": "PlacementAnswer",
+        "type": "object"
+      },
+      "PlacementQuestionRead": {
+        "properties": {
+          "exercise": {
+            "$ref": "#/components/schemas/MultipleChoicePublic"
+          },
+          "question_id": {
+            "title": "Question Id",
+            "type": "string"
+          },
+          "unit_title": {
+            "title": "Unit Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "unit_title",
+          "exercise"
+        ],
+        "title": "PlacementQuestionRead",
+        "type": "object"
+      },
+      "PlacementQuizRead": {
+        "properties": {
+          "level": {
+            "enum": [
+              "little",
+              "some",
+              "lots"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/PlacementQuestionRead"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "level",
+          "questions"
+        ],
+        "title": "PlacementQuizRead",
+        "type": "object"
+      },
+      "PlacementResultRead": {
+        "properties": {
+          "correct": {
+            "title": "Correct",
+            "type": "integer"
+          },
+          "level": {
+            "enum": [
+              "little",
+              "some",
+              "lots"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "placed_unit": {
+            "$ref": "#/components/schemas/PlacementUnitRead"
+          },
+          "skipped_units": {
+            "title": "Skipped Units",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "level",
+          "correct",
+          "total",
+          "placed_unit",
+          "skipped_units"
+        ],
+        "title": "PlacementResultRead",
+        "type": "object"
+      },
+      "PlacementSubmit": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/PlacementAnswer"
+            },
+            "maxItems": 20,
+            "title": "Answers",
+            "type": "array"
+          },
+          "level": {
+            "enum": [
+              "little",
+              "some",
+              "lots"
+            ],
+            "title": "Level",
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "answers"
+        ],
+        "title": "PlacementSubmit",
+        "type": "object"
+      },
+      "PlacementUnitRead": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title"
+        ],
+        "title": "PlacementUnitRead",
         "type": "object"
       },
       "RefreshRequest": {
@@ -1684,6 +1880,10 @@
             "title": "Notify Streak Reminder",
             "type": "boolean"
           },
+          "placement_done": {
+            "title": "Placement Done",
+            "type": "boolean"
+          },
           "practiced_today": {
             "title": "Practiced Today",
             "type": "boolean"
@@ -1730,7 +1930,8 @@
           "league_tier_id",
           "coins",
           "streak_freezes",
-          "practiced_today"
+          "practiced_today",
+          "placement_done"
         ],
         "title": "UserRead",
         "type": "object"
@@ -2953,6 +3154,144 @@
         "summary": "Get Path",
         "tags": [
           "path"
+        ]
+      }
+    },
+    "/placement": {
+      "get": {
+        "description": "Las preguntas del test de nivel para lo que el alumno dice saber (sin las respuestas).",
+        "operationId": "getPlacementQuiz",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "level",
+            "required": true,
+            "schema": {
+              "enum": [
+                "little",
+                "some",
+                "lots"
+              ],
+              "title": "Level",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementQuizRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "placement_already_done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Placement Quiz",
+        "tags": [
+          "placement"
+        ]
+      },
+      "post": {
+        "description": "Califica el test y ubica al alumno en el camino. Con \"sé poco\" se manda sin respuestas.",
+        "operationId": "submitPlacement",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlacementSubmit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementResultRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "placement_already_done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error, invalid_answer"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Placement",
+        "tags": [
+          "placement"
         ]
       }
     },

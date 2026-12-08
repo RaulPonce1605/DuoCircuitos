@@ -14,8 +14,10 @@ from app.content_import.schema import NumericExercise
 from app.schemas.exercises import ExerciseAnswer, NumericAnswer, NumericPublic
 from app.services.errors import InvalidAnswer
 from app.services.exercises.base import CheckOutcome, ExerciseValidator
+from app.services.exercises.circuit_diagram import diagram_public
 from app.services.exercises.formula import Formula
 from app.services.exercises.registry import register
+from app.services.exercises.templating import render
 from app.services.exercises.text_match import quantity_spans
 from app.services.exercises.units import (
     InvalidQuantity,
@@ -57,7 +59,17 @@ class NumericValidator(ExerciseValidator[NumericExercise]):
     def public_view(self, spec: NumericExercise, state: dict[str, Any]) -> NumericPublic:
         params = params_of(spec, state)
         prompt = _PLACEHOLDER.sub(lambda m: format_number(params[m.group(1)]), spec.prompt)
-        return NumericPublic(type="numeric", prompt=prompt, unit=spec.unit)
+        diagram = (
+            diagram_public(spec.diagram, lambda label: render(label, params))
+            if spec.diagram is not None
+            else None
+        )
+        return NumericPublic(type="numeric", prompt=prompt, unit=spec.unit, diagram=diagram)
+
+    def solution_steps(self, spec: NumericExercise, state: dict[str, Any]) -> list[str]:
+        """Los pasos con los valores de esta instancia (y los resultados intermedios)."""
+        params = params_of(spec, state)
+        return [render(step, params) for step in spec.steps]
 
     def check(
         self, spec: NumericExercise, state: dict[str, Any], answer: ExerciseAnswer
