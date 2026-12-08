@@ -14,7 +14,7 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Test de nivel (backend) | Hecho: `GET/POST /placement` ubica al alumno ([diseño](docs/diseno/onboarding.md)) |
 | Diagramas y pasos en cálculos | Hecho: `diagrama` y `pasos` en ejercicios numéricos ([formato](contenido/README.md)) |
 | Onboarding en la app | Hecho: bienvenida con Volti, "sé poco / algo / mucho" y test de nivel (`/bienvenida`) |
-| Temario en tres secciones con diagramas | Pendiente |
+| Temario en tres secciones con diagramas | Hecho: 16 unidades y 31 lecciones (CD básica, CD análisis, RC/RL y CA), diagrama y pasos en cada cálculo ([camino](contenido/camino.yaml)) |
 | Superusuario de demo | Pendiente |
 | Retroalimentación paso a paso | Pendiente |
 

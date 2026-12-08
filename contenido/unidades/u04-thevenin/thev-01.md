@@ -20,6 +20,21 @@ ejercicios:
       R1: { min: 1, max: 20, paso: 1 }
       R2: { min: 1, max: 20, paso: 1 }
     solucion: "Vs * R2 / (R1 + R2)"
+    pasos:
+      - 'Sin carga entre a y b, R1 y R2 forman un divisor de voltaje.'
+      - '$V_{th} = V_s \frac{R_2}{R_1 + R_2} = [[Vs]] \cdot \frac{[[R2]]}{[[R1]] + [[R2]]} = [[= Vs * R2 / (R1 + R2) | V]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Vs | V]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [5, 0] }
+        - { id: w3, tipo: cable, desde: [3, 2], hasta: [5, 2] }
+        - { id: w4, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [5, 0], etiqueta: "a" }
+        - { punto: [5, 2], etiqueta: "b" }
     unidad: V
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "Vth es el voltaje entre a y b sin carga. Como no sale corriente por las terminales, R1 y R2 forman un divisor de voltaje: Vth = Vs · R2 / (R1 + R2)."
@@ -35,6 +50,21 @@ ejercicios:
       R1: { min: 1, max: 20, paso: 1 }
       R2: { min: 1, max: 20, paso: 1 }
     solucion: "R1 * R2 / (R1 + R2)"
+    pasos:
+      - 'Apaga la fuente de voltaje: se reemplaza por un corto.'
+      - 'Vistos desde a y b, R1 y R2 quedan en paralelo: $R_{th} = \frac{R_1 R_2}{R_1 + R_2} = [[= R1 * R2 / (R1 + R2) | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Vs | V]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [5, 0] }
+        - { id: w3, tipo: cable, desde: [3, 2], hasta: [5, 2] }
+        - { id: w4, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [5, 0], etiqueta: "a" }
+        - { punto: [5, 2], etiqueta: "b" }
     unidad: Ω
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "Para Rth se apaga la fuente de voltaje (se reemplaza por un corto). Desde a y b, R1 queda conectado entre los mismos dos puntos que R2, así que están en paralelo: Rth = R1 · R2 / (R1 + R2). El valor de la fuente no importa."
@@ -50,6 +80,15 @@ ejercicios:
       Rth: { min: 1, max: 50, paso: 1 }
       RL: { min: 5, max: 100, paso: 5 }
     solucion: "Vth / (Rth + RL)"
+    pasos:
+      - 'La carga queda en serie con Rth: $R_{th} + R_L = [[= Rth + RL | Ω]]$'
+      - '$I_L = \frac{V_{th}}{R_{th} + R_L} = \frac{[[Vth]]}{[[= Rth + RL]]} = [[= Vth / (Rth + RL) | A]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "Vth = [[Vth | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "Rth = [[Rth | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "RL = [[RL | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 2], hasta: [0, 2] }
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "Con el equivalente, el circuito es solo una malla: la fuente Vth en serie con Rth y la carga RL. Por la Ley de Ohm, I = Vth / (Rth + RL)."

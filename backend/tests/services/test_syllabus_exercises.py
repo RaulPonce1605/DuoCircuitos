@@ -37,7 +37,7 @@ SEEDS = range(15)
 
 def test_syllabus_is_valid_and_complete() -> None:
     assert _REPORT.ok
-    assert len(EXERCISES) == 55
+    assert len(EXERCISES) == 162
 
 
 @pytest.mark.parametrize("exercise", EXERCISES, ids=lambda e: e.id)

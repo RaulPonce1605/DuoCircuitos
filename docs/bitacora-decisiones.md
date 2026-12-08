@@ -118,3 +118,24 @@ Formato de cada entrada:
 - **Por qué:** una ruta propia se puede probar sola y no se mezcla con la navegación de
   pestañas. Preguntar en el registro alargaba un formulario que ya tiene 3 campos. Sin
   corrección por pregunta el test es más rápido y se siente como diagnóstico, no como examen.
+
+## 2026-12-08 · Temario en tres secciones sin cambiar ids
+
+- **Decisión:** el camino queda en tres secciones: **CD básica** (magnitudes y resistencia →
+  serie → paralelo → mixtos → conversiones → Ley de Ohm y corrientes → potencia), **CD análisis**
+  (Kirchhoff → nodos → mallas → superposición y transformación de fuentes → estrella-delta →
+  Thévenin y Norton, con fuentes dependientes en nodos, mallas y Thévenin) y **RC, RL y CA**
+  (RC → RL → fasores e impedancia → potencia en CA). Son 16 unidades, una por semana. Las lecciones
+  que ya existían conservan su id y se movieron de unidad cuando el orden lo pedía (`ohm-02` pasa a
+  Potencia y `sp-02` a Ley de Ohm y corrientes). Todo cálculo lleva `diagrama`, `pasos`,
+  explicación y dos o más pistas; cada unidad tiene al menos una opción múltiple para el test de
+  nivel.
+- **Alternativas:** renumerar las unidades (u01 a u16 en orden) y renombrar lecciones; dejar la
+  Ley de Ohm al principio como estaba; escribir el temario nuevo en otra carpeta.
+- **Por qué:** el progreso de los alumnos se liga a los ids (contenido/CLAUDE.md 2.1), así que
+  renombrar habría borrado avances; el orden vive solo en `camino.yaml` y el importador mueve las
+  lecciones de unidad sin perder nada. La Ley de Ohm se movió después de conversiones porque los
+  cálculos de corriente necesitan pasar kΩ y mA a la unidad base. Por eso los números de las
+  unidades ya no siguen el orden del camino (está anotado en `camino.yaml`).
+- **Nota:** la app dibuja solo el subconjunto de LaTeX de `contenido/README.md`; funciones como
+  cos, sen o arctan se escriben con `\text{...}`.

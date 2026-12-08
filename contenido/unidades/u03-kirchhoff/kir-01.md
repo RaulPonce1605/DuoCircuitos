@@ -20,6 +20,15 @@ ejercicios:
       I2: { min: 2, max: 10, paso: 1 }
       I3: { min: 0.5, max: 3.5, paso: 0.5 }
     solucion: "I1 + I2 - I3"
+    pasos:
+      - 'LCK: lo que entra al nodo es igual a lo que sale: $I_1 + I_2 = I_3 + I_4$'
+      - '$I_4 = [[I1]] + [[I2]] - [[I3]] = [[= I1 + I2 - I3 | A]]$'
+    diagrama:
+      elementos:
+        - { id: a1, tipo: amperimetro, desde: [0, 2], hasta: [2, 2], etiqueta: "entra [[I1 | A]]" }
+        - { id: a2, tipo: amperimetro, desde: [2, 4], hasta: [2, 2], etiqueta: "entra [[I2 | A]]" }
+        - { id: a3, tipo: amperimetro, desde: [2, 2], hasta: [4, 2], etiqueta: "sale [[I3 | A]]" }
+        - { id: a4, tipo: amperimetro, desde: [2, 2], hasta: [2, 0], etiqueta: "sale ?" }
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.01 }
     explicacion: "Por LCK, lo que entra al nodo es igual a lo que sale: I1 + I2 = I3 + I. Despejando, I = I1 + I2 − I3."
@@ -35,6 +44,15 @@ ejercicios:
       V1: { min: 2, max: 8, paso: 1 }
       V2: { min: 2, max: 8, paso: 1 }
     solucion: "Vs - V1 - V2"
+    pasos:
+      - 'LVK: la fuente es igual a la suma de las caídas: $V_s = V_1 + V_2 + V_3$'
+      - '$V_3 = [[Vs]] - [[V1]] - [[V2]] = [[= Vs - V1 - V2 | V]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Vs | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1: [[V1 | V]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2: [[V2 | V]]" }
+        - { id: r3, tipo: resistor, desde: [2, 2], hasta: [0, 2], etiqueta: "R3: ?" }
     unidad: V
     tolerancia: { tipo: relativa, valor: 0.01 }
     explicacion: "Por LVK, al recorrer la malla la suma de voltajes es cero: Vs − V1 − V2 − V3 = 0. Despejando, V3 = Vs − V1 − V2."
@@ -51,6 +69,16 @@ ejercicios:
       R1: { min: 1, max: 10, paso: 1 }
       R2: { min: 1, max: 10, paso: 1 }
     solucion: "(V1 - V2) / (R1 + R2)"
+    pasos:
+      - 'Las fuentes se oponen: el voltaje neto es $V_1 - V_2 = [[= V1 - V2 | V]]$'
+      - 'En serie las resistencias se suman: $R_1 + R_2 = [[= R1 + R2 | Ω]]$'
+      - '$I = \frac{V_1 - V_2}{R_1 + R_2} = [[= (V1 - V2) / (R1 + R2) | A]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1 = [[V1 | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: v2, tipo: fuente_voltaje, desde: [2, 2], hasta: [2, 0], etiqueta: "V2 = [[V2 | V]]" }
+        - { id: r2, tipo: resistor, desde: [2, 2], hasta: [0, 2], etiqueta: "R2 = [[R2 | Ω]]" }
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "LVK en el sentido de la fuente mayor: V1 − I · R1 − V2 − I · R2 = 0. Entonces I = (V1 − V2) / (R1 + R2), y circula en el sentido que impone la fuente mayor."

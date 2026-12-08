@@ -1,6 +1,6 @@
 ---
 id: ohm-02
-unidad: u01-ley-de-ohm
+unidad: u09-potencia
 titulo: Ley de Ohm y potencia
 objetivos:
   - Aplicar la Ley de Ohm para calcular corriente, voltaje o resistencia.
@@ -18,6 +18,14 @@ ejercicios:
       V: { min: 3, max: 24, paso: 1 }
       R: { min: 100, max: 2200, paso: 100 }
     solucion: "V / R"
+    pasos:
+      - 'Ley de Ohm: $I = \frac{V}{R} = \frac{[[V | V]]}{[[R | Ω]]} = [[= V / R | A]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[V | V]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
+        - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "[[R | Ω]]" }
+        - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "De la Ley de Ohm, V = I · R, se despeja I = V / R: se divide el voltaje entre la resistencia. El resultado suele quedar en miliamperes (1 mA = 0.001 A)."
@@ -32,6 +40,15 @@ ejercicios:
       P: { min: 20, max: 100, paso: 5 }
       V: { min: 100, max: 130, paso: 10 }
     solucion: "V^2 / P"
+    pasos:
+      - 'De $P = \frac{V^2}{R}$ se despeja $R = \frac{V^2}{P}$'
+      - '$R = \frac{([[V]])^2}{[[P]]} = [[= V^2 / P | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[V | V]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
+        - { id: f1, tipo: foco, desde: [2, 0], hasta: [2, 2], etiqueta: "[[P | W]]" }
+        - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
     unidad: Ω
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "La forma de la potencia que no usa la corriente es P = V² / R. Despejando, R = V² / P: se eleva el voltaje al cuadrado y se divide entre la potencia."
@@ -60,6 +77,15 @@ ejercicios:
       R: { min: 1, max: 10, paso: 1 }
       I: { min: 1, max: 20, paso: 1 }
     solucion: "(I / 1000)^2 * (R * 1000)"
+    pasos:
+      - 'Pasa a unidades base: $I = [[= I / 1000]] \text{ A}$ y $R = [[= R * 1000]] \text{ }\Omega$'
+      - '$P = I^2 R = ([[= I / 1000]])^2 \cdot [[= R * 1000]] = [[= (I / 1000)^2 * (R * 1000) | W]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_corriente, desde: [0, 2], hasta: [0, 0], etiqueta: "[[= I / 1000 | A]]" }
+        - { id: w0, tipo: cable, desde: [0, 0], hasta: [2, 0] }
+        - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "[[= R * 1000 | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 2], hasta: [0, 2] }
     unidad: W
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "Se convierten los datos a unidades base (mA → A dividiendo entre 1000, kΩ → Ω multiplicando por 1000) y se usa P = I² · R."

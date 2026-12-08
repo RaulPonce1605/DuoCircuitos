@@ -34,6 +34,9 @@ ejercicios:
       Q: { min: 30, max: 600, paso: 30 }
       t: { min: 1, max: 10, paso: 1 }
     solucion: "Q / (t * 60)"
+    pasos:
+      - 'Pasa el tiempo a segundos: $t = [[t]] \cdot 60 = [[= t * 60 | s]]$'
+      - 'La corriente es la carga que pasa por segundo: $I = \frac{Q}{t} = \frac{[[Q]]}{[[= t * 60]]} = [[= Q / (t * 60) | A]]$'
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "La corriente es la carga que pasa por segundo: I = Q / t. Primero se convierte el tiempo a segundos (1 min = 60 s) y después se divide la carga entre ese tiempo."
@@ -62,6 +65,18 @@ ejercicios:
       L: { min: 10, max: 200, paso: 10 }
       A: { min: 0.5, max: 4, paso: 0.5 }
     solucion: "1.72e-8 * L / (A * 1e-6)"
+    pasos:
+      - 'Pasa la sección a metros cuadrados: $A = [[A]] \times 10^{-6} \text{ m}^2$'
+      - 'Aplica $R = \frac{\rho L}{A} = \frac{1.72 \times 10^{-8} \cdot [[L]]}{[[A]] \times 10^{-6}}$'
+      - 'Resultado: $R = [[= 1.72e-8 * L / (A * 1e-6) | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "[[L]] m de cobre" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [4, 0], etiqueta: "b" }
     unidad: Ω
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "La resistencia de un conductor es R = ρ · L / A. El área se convierte a metros cuadrados (1 mm² = 1 × 10⁻⁶ m²) antes de sustituir."

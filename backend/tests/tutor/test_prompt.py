@@ -59,7 +59,7 @@ def _build(lesson: Lesson, exercise: Exercise, spec: dict[str, Any], state: dict
 
 def test_every_exercise_is_covered() -> None:
     assert _REPORT.ok
-    assert len(CASES) == 55
+    assert len(CASES) == 162
 
 
 @pytest.mark.parametrize(("lesson", "exercise"), CASES, ids=lambda case: getattr(case, "id", ""))
@@ -78,7 +78,8 @@ def test_prompt_never_contains_the_solution(lesson: Lesson, exercise: Exercise, 
 
     if isinstance(exercise, NumericExercise):
         result = format_quantity(correct_value(exercise, state), exercise.unit)
-        assert result not in text
+        # Como número suelto: "6 Ω" no debe contar dentro de un parámetro como "36 Ω".
+        assert not re.search(r"(?<![\d.,])" + re.escape(result), text)
     elif isinstance(exercise, MultipleChoiceExercise):
         # Ninguna opción va en el prompt, así que tampoco la correcta.
         assert fold(exercise.options[exercise.correct]) not in folded

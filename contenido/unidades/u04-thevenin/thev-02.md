@@ -18,6 +18,18 @@ ejercicios:
       Vth: { min: 2, max: 24, paso: 1 }
       Rth: { min: 1, max: 50, paso: 1 }
     solucion: "Vth / Rth"
+    pasos:
+      - 'IN es la corriente con a y b en corto.'
+      - '$I_N = \frac{V_{th}}{R_{th}} = \frac{[[Vth]]}{[[Rth]]} = [[= Vth / Rth | A]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "Vth = [[Vth | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "Rth = [[Rth | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 0], hasta: [2, 2] }
+        - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [2, 0], etiqueta: "a" }
+        - { punto: [2, 2], etiqueta: "b" }
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "La corriente de Norton es la corriente en corto circuito entre a y b. Si se ponen en corto las terminales del equivalente de Thévenin, solo queda Rth: IN = Vth / Rth."
@@ -32,6 +44,15 @@ ejercicios:
       Vth: { min: 5, max: 24, paso: 1 }
       Rth: { min: 2, max: 50, paso: 2 }
     solucion: "Vth^2 / (4 * Rth)"
+    pasos:
+      - 'La potencia es máxima cuando $R_L = R_{th} = [[Rth | Ω]]$'
+      - '$P_{max} = \frac{V_{th}^2}{4 R_{th}} = \frac{([[Vth]])^2}{4 \cdot [[Rth]]} = [[= Vth^2 / (4 * Rth) | W]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "Vth = [[Vth | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "Rth = [[Rth | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "RL" }
+        - { id: w1, tipo: cable, desde: [2, 2], hasta: [0, 2] }
     unidad: W
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "La potencia es máxima cuando RL = Rth. Entonces la corriente es Vth / (2 · Rth) y la potencia en la carga es P = I² · RL = Vth² / (4 · Rth)."
@@ -47,6 +68,20 @@ ejercicios:
       R1: { min: 2, max: 40, paso: 2 }
       R2: { min: 1, max: 30, paso: 1 }
     solucion: "R1 + R2"
+    pasos:
+      - 'Apaga la fuente de corriente: se reemplaza por un circuito abierto.'
+      - 'Desde a y b, R1 queda en serie con R2: $R_{th} = R_1 + R_2 = [[R1]] + [[R2]] = [[= R1 + R2 | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Is | A]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
+        - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [2, 2], hasta: [4, 2] }
+        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [4, 0], etiqueta: "a" }
+        - { punto: [4, 2], etiqueta: "b" }
     unidad: Ω
     tolerancia: { tipo: relativa, valor: 0.01 }
     explicacion: "Para Rth se apaga la fuente de corriente, que se convierte en un circuito abierto. Desde a y b solo quedan R1 y R2 en un único camino: Rth = R1 + R2. El valor de la fuente no importa."

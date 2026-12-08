@@ -36,12 +36,12 @@ async def test_imports_real_syllabus(db: AsyncSession) -> None:
     summary = await import_syllabus(db, DEFAULT_SYLLABUS_DIR)
 
     assert await _count(db, Stage) == 2
-    assert await _count(db, Section) == 4
-    assert await _count(db, Unit) == 5
-    assert await _count(db, Lesson) == 10
-    assert await _count(db, Node) == 25
-    assert await _count(db, Exercise) == 55
-    assert summary.created["exercises"] == 55
+    assert await _count(db, Section) == 3
+    assert await _count(db, Unit) == 16
+    assert await _count(db, Lesson) == 31
+    assert await _count(db, Node) == 79
+    assert await _count(db, Exercise) == 162
+    assert summary.created["exercises"] == 162
     assert not summary.updated and not summary.archived
 
 
@@ -55,7 +55,7 @@ async def test_node_keys_order_and_types(db: AsyncSession) -> None:
     ).all()
     assert [(n.key, n.type) for n in nodes] == [
         ("ohm-01", "lesson"),
-        ("ohm-02", "lesson"),
+        ("res-01", "lesson"),
         ("u01-ley-de-ohm:review:1", "review"),
         ("u01-ley-de-ohm:chest:1", "chest"),
         ("u01-ley-de-ohm:assessment:1", "assessment"),

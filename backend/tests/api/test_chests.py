@@ -115,7 +115,7 @@ async def test_the_path_chest_opens_once_and_completes_the_node(
 ) -> None:
     key = "u01-ley-de-ohm:chest:1"
     locked = await client.post(f"/nodes/{key}/chest", headers=auth_headers)
-    for node in ["ohm-01", "ohm-02", "u01-ley-de-ohm:review:1"]:
+    for node in ["ohm-01", "res-01", "u01-ley-de-ohm:review:1"]:
         await _finish(client, db, auth_headers, node)
 
     first = await client.post(f"/nodes/{key}/chest", headers=auth_headers)

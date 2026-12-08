@@ -21,6 +21,21 @@ ejercicios:
       R2: { min: 1, max: 12, paso: 1 }
       R3: { min: 1, max: 12, paso: 1 }
     solucion: "Vs * (R2 * R3 / (R2 + R3)) / (R1 + R2 * R3 / (R2 + R3))"
+    pasos:
+      - 'R2 y R3 están en paralelo: $R_2 \parallel R_3 = [[= R2 * R3 / (R2 + R3) | Ω]]$'
+      - 'Divisor de voltaje: $V_A = V_s \frac{R_2 \parallel R_3}{R_1 + R_2 \parallel R_3}$'
+      - '$V_A = [[= Vs * (R2 * R3 / (R2 + R3)) / (R1 + R2 * R3 / (R2 + R3)) | V]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Vs | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 0], hasta: [4, 0] }
+        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
+        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [2, 0], etiqueta: "A" }
     unidad: V
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "LCK en A: la corriente que llega por R1 sale por R2 y R3, así que (VA − Vs) / R1 + VA / R2 + VA / R3 = 0. Al despejar VA queda un divisor de voltaje entre R1 y el paralelo de R2 y R3."
@@ -37,6 +52,22 @@ ejercicios:
       R2: { min: 1, max: 10, paso: 1 }
       R3: { min: 1, max: 10, paso: 1 }
     solucion: "Is * R1 * (R2 + R3) / (R1 + R2 + R3)"
+    pasos:
+      - 'Desde A hay dos caminos a tierra: R1 y la serie $R_2 + R_3 = [[= R2 + R3 | Ω]]$'
+      - 'Resistencia vista desde A: $R_A = R_1 \parallel (R_2 + R_3) = [[= R1 * (R2 + R3) / (R1 + R2 + R3) | Ω]]$'
+      - '$V_A = I_s R_A = [[= Is * R1 * (R2 + R3) / (R1 + R2 + R3) | V]]$'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Is | A]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
+        - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
+        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [2, 0], etiqueta: "A" }
+        - { punto: [4, 0], etiqueta: "B" }
     unidad: V
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "Nodo B: (VA − VB) / R2 = VB / R3. Nodo A: Is = VA / R1 + (VA − VB) / R2. Al resolver el sistema, la fuente ve a R1 en paralelo con (R2 + R3), así que VA = Is · R1 · (R2 + R3) / (R1 + R2 + R3)."
@@ -53,6 +84,19 @@ ejercicios:
       R2: { min: 1, max: 10, paso: 1 }
       R3: { min: 1, max: 10, paso: 1 }
     solucion: "V * R3 / (R1 * (R2 + R3) + R2 * R3)"
+    pasos:
+      - 'Malla 1: $V = I_1 (R_1 + R_2) - I_2 R_2$'
+      - 'Malla 2: $0 = I_2 (R_2 + R_3) - I_1 R_2$'
+      - 'Por R2 pasa $I_1 - I_2 = \frac{V R_3}{R_1 (R_2 + R_3) + R_2 R_3} = [[= V * R3 / (R1 * (R2 + R3) + R2 * R3) | A]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[V | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 0], hasta: [4, 0] }
+        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
+        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
     unidad: A
     tolerancia: { tipo: relativa, valor: 0.02 }
     explicacion: "Con I1 e I2 en sentido horario: malla 1, V = R1 · I1 + R2 · (I1 − I2); malla 2, 0 = R2 · (I2 − I1) + R3 · I2. Al resolver, la corriente en R2 es I1 − I2 = V · R3 / (R1 · (R2 + R3) + R2 · R3)."
