@@ -416,5 +416,39 @@
   },
   "formula": {
     "over": "entre"
+  },
+  "onboarding": {
+    "welcomeTitle": "¡Hola! Soy {{name}}",
+    "welcomeBody": "Te voy a acompañar a entender los circuitos eléctricos, de lo más básico a la corriente alterna, con lecciones cortas y muchos cálculos.",
+    "start": "Empezar",
+    "levelTitle": "¿Cuánto sabes de circuitos?",
+    "levelBody": "Así te pongo donde más te sirve. Si eliges \"algo\" o \"mucho\" te haré unas preguntas rápidas.",
+    "levels": {
+      "little": {
+        "title": "Sé poco",
+        "body": "Empiezo desde cero: qué es una resistencia."
+      },
+      "some": {
+        "title": "Sé algo",
+        "body": "Conozco la Ley de Ohm y serie y paralelo."
+      },
+      "lots": {
+        "title": "Sé mucho",
+        "body": "Ya resuelvo mallas, nodos o Thévenin."
+      }
+    },
+    "loading": "Preparando tus preguntas…",
+    "placing": "Buscando tu lugar en el camino…",
+    "progress": "Avance del test de nivel",
+    "questionOf": "Pregunta {{current}} de {{total}} · {{topic}}",
+    "askedBy": "{{name}} te pregunta:",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "resultTitle": "¡Listo! Ya tienes tu lugar",
+    "resultScore": "Acertaste {{correct}} de {{total}}.",
+    "startsAt": "Empiezas en",
+    "skipped_one": "Saltaste {{count}} unidad que ya dominas.",
+    "skipped_other": "Saltaste {{count}} unidades que ya dominas.",
+    "goToPath": "Ir a mi camino"
   }
 }

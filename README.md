@@ -13,7 +13,7 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Fórmulas y animaciones | Hecho: `Formula` y `RichText` (fracciones apiladas, subíndices, unidades) y entradas, pulso y barra de progreso animados |
 | Test de nivel (backend) | Hecho: `GET/POST /placement` ubica al alumno ([diseño](docs/diseno/onboarding.md)) |
 | Diagramas y pasos en cálculos | Hecho: `diagrama` y `pasos` en ejercicios numéricos ([formato](contenido/README.md)) |
-| Onboarding en la app | Pendiente |
+| Onboarding en la app | Hecho: bienvenida con Volti, "sé poco / algo / mucho" y test de nivel (`/bienvenida`) |
 | Temario en tres secciones con diagramas | Pendiente |
 | Superusuario de demo | Pendiente |
 | Retroalimentación paso a paso | Pendiente |

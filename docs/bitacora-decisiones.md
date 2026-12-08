@@ -106,3 +106,15 @@ Formato de cada entrada:
   `[[...]]` y no `{...}` porque las llaves ya son de las fórmulas (`\frac{V}{R}`).
 - **Nota:** en YAML, `"\frac"` entre comillas dobles se convierte en un salto de página. El
   validador ahora rechaza caracteres de control y el formato pide comillas simples.
+
+## 2026-12-08 · Onboarding como pantalla propia antes de las pestañas
+
+- **Decisión:** la ruta `/bienvenida` muestra el onboarding en cuatro pasos (bienvenida,
+  "¿cuánto sabes?", test y resultado). Las pestañas redirigen ahí mientras `/me` diga
+  `placement_done: false`. El test no muestra si cada respuesta fue correcta: solo el resultado
+  final y dónde empieza. Cada pregunta la "hace" uno de los robots secundarios.
+- **Alternativas:** un modal encima del camino; preguntar el nivel en el registro; corregir cada
+  pregunta como en una lección.
+- **Por qué:** una ruta propia se puede probar sola y no se mezcla con la navegación de
+  pestañas. Preguntar en el registro alargaba un formulario que ya tiene 3 campos. Sin
+  corrección por pregunta el test es más rápido y se siente como diagnóstico, no como examen.
