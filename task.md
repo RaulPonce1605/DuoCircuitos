@@ -124,6 +124,22 @@ Esta fase es para que todo lo hecho funcione sin fallas, no para empezar funcion
 - [ ] **R** — README final: cómo levantar el proyecto y cómo agregar una lección
 - [ ] **Todos** — Guion de la demo y presentación; ensayarla al menos 2 veces
 
+## Rediseño DuoCircuitos
+
+Identidad propia, onboarding con test de nivel, temario nuevo en tres secciones y superusuario
+para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisiones quedan en
+[`docs/bitacora-decisiones.md`](docs/bitacora-decisiones.md).
+
+- [x] **Alex** — Bitácora de decisiones y tareas del rediseño en `task.md`
+- [ ] **Alex** — Identidad DuoCircuitos: nombre, logo SVG, paleta más viva y mascota robot con estados
+- [ ] **Alex** — Componente de fórmulas (fracciones apiladas, subíndices, unidades) y animaciones suaves
+- [ ] **Alex** — Backend del test de nivel: preguntas del temario y ubicación del alumno en el camino
+- [ ] **Alex** — Diagramas y pasos de solución en ejercicios numéricos (formato del temario y backend)
+- [ ] **Alex** — Onboarding en la app: bienvenida, "sé poco / algo / mucho" y test de nivel
+- [ ] **Alex** — Temario nuevo: CD básica, CD análisis, RC/RL y CA, con diagramas en cada cálculo
+- [ ] **Alex** — Superusuario de demo: desbloquea todo el camino y no gasta energía
+- [ ] **Alex** — Retroalimentación paso a paso, robots que reaccionan y personajes en los ejercicios
+
 ## El proyecto está terminado cuando
 
 - Un alumno nuevo se registra y completa al menos 3 unidades en web y en el celular.

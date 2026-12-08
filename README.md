@@ -1,8 +1,20 @@
-# Circuitos
+# DuoCircuitos
 
 App de aprendizaje gamificado de circuitos eléctricos para web, iOS y Android: un camino de lecciones cortas con ejercicios teóricos y de cálculo, tutor con IA, EXP, rachas y ligas.
 
-> Proyecto en preparación: los frameworks aún no están inicializados. La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLAUDE.md).
+La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLAUDE.md). Las decisiones de diseño, con sus alternativas, están en [`docs/bitacora-decisiones.md`](docs/bitacora-decisiones.md).
+
+## Rediseño DuoCircuitos (en curso)
+
+| Parte | Estado |
+|---|---|
+| Bitácora de decisiones y tareas en `task.md` | Hecho |
+| Identidad: nombre, logo, paleta y mascota | Pendiente |
+| Fórmulas y animaciones | Pendiente |
+| Test de nivel y onboarding | Pendiente |
+| Temario en tres secciones con diagramas | Pendiente |
+| Superusuario de demo | Pendiente |
+| Retroalimentación paso a paso | Pendiente |
 
 ## Organización del repo
 
