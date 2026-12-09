@@ -299,6 +299,7 @@ recorridos:
 | `diagrama` | No | El nuevo dibujo desde este paso (reducción, transformación, fuente apagada). Si no se da, sigue el anterior. |
 | `resaltar` | No | Elementos del dibujo vigente que se iluminan. El validador revisa que existan. |
 | `estado` | No | Por `nombre`, los valores que se descubren. Un valor nuevo reemplaza al anterior y lo no mencionado se conserva. En la app, lo nuevo del paso se marca. |
+| `nota` (dentro de `estado`) | No | Un dato que no es R, V, I ni P, como la constante de tiempo, la carga, la energía o el factor de potencia. Se muestra debajo del nombre. |
 | `limpiar` | No | Empieza la tabla de cero (por ejemplo, al pasar de delta a estrella). |
 | `grafica` | No | Barras con `titulo`, `unidad` y `barras` (`etiqueta`, `valor`). |
 

@@ -1,0 +1,99 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u16-potencia-ca
+recorridos:
+  - id: u16-triangulo-de-potencias
+    titulo: El triángulo de potencias
+    descripcion: 'Una carga R = 40 Ω en serie con X_L = 30 Ω conectada a 100 V rms. Calculamos S, P, Q y el factor de potencia.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V = 100 V rms" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "R = 40 Ω" }
+        - { id: l1, tipo: inductor, desde: [4, 0], hasta: [4, 3], etiqueta: "XL = 30 Ω" }
+        - { id: w1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Primero la impedancia: $Z = 40 + j30 = 50 \angle 36.87° \text{ Ω}$, y la corriente rms: $I = \frac{100}{50} = 2 \text{ A}$, desfasada 36.87°.'
+        resaltar: [r1, l1]
+        estado:
+          - { nombre: Fuente, voltaje: 100 V, corriente: 2 A }
+          - { nombre: Z, resistencia: 50∠36.87° Ω }
+      - texto: 'Potencia aparente, la que deben aguantar cables y fuente: $S = V I = 100 \cdot 2 = 200 \text{ VA}$.'
+        resaltar: [v1]
+        estado:
+          - { nombre: Fuente, potencia: S = 200 VA }
+      - texto: 'Potencia real, solo la disipa el resistor: $P = V I \text{cos} \theta = 200 \cdot 0.8 = 160 \text{ W}$. Igual a $I^2 R = 4 \cdot 40$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R, potencia: P = 160 W }
+      - texto: 'Potencia reactiva, la que va y viene con el inductor: $Q = V I \text{sen} \theta = 200 \cdot 0.6 = 120 \text{ var}$. Igual a $I^2 X_L = 4 \cdot 30$.'
+        resaltar: [l1]
+        estado:
+          - { nombre: L, potencia: Q = 120 var }
+        grafica:
+          titulo: Potencias
+          unidad: W, var, VA
+          barras:
+            - { etiqueta: P (real), valor: 160 }
+            - { etiqueta: Q (reactiva), valor: 120 }
+            - { etiqueta: S (aparente), valor: 200 }
+      - texto: 'Triángulo: $160^2 + 120^2 = 200^2$. Factor de potencia $FP = \frac{P}{S} = 0.8$ en atraso (carga inductiva).'
+        resaltar: [r1, l1]
+        estado:
+          - { nombre: Fuente, nota: FP = 0.8 en atraso }
+
+  - id: u16-corregir-factor-de-potencia
+    titulo: Corregir el factor de potencia
+    descripcion: 'La misma carga (P = 160 W, Q = 120 var a 100 V rms, ω = 1000 rad/s). Agregamos un capacitor en paralelo para llevar el FP a 1.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 4], hasta: [0, 0], etiqueta: "V = 100 V rms" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R = 40 Ω" }
+        - { id: l1, tipo: inductor, desde: [3, 2], hasta: [3, 4], etiqueta: "XL = 30 Ω" }
+        - { id: w2, tipo: cable, desde: [3, 4], hasta: [0, 4] }
+    pasos:
+      - texto: 'Sin corrección, la línea lleva 2 A aunque solo 160 W hacen trabajo útil. Los 120 var inductivos obligan a mover corriente de más.'
+        resaltar: [w1, w2]
+        estado:
+          - { nombre: Línea, corriente: 2 A, potencia: S = 200 VA }
+          - { nombre: Carga, potencia: P = 160 W, nota: FP = 0.8 }
+      - texto: 'Un capacitor en paralelo aporta reactiva de signo contrario. Para FP = 1 necesitamos $Q_C = 120 \text{ var}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 4], hasta: [0, 0], etiqueta: "V = 100 V rms" }
+            - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R = 40 Ω" }
+            - { id: l1, tipo: inductor, desde: [3, 2], hasta: [3, 4], etiqueta: "XL = 30 Ω" }
+            - { id: w2, tipo: cable, desde: [3, 4], hasta: [0, 4] }
+            - { id: w3, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: c1, tipo: capacitor, desde: [6, 0], hasta: [6, 4], etiqueta: "C = ?" }
+            - { id: w4, tipo: cable, desde: [6, 4], hasta: [3, 4] }
+        resaltar: [c1]
+      - texto: 'El capacitor tiene los 100 V completos: $X_C = \frac{V^2}{Q_C} = \frac{10000}{120} = 83.3 \text{ Ω}$, y $C = \frac{1}{\omega X_C} = \frac{1}{1000 \cdot 83.3} = 12 \text{ µF}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 4], hasta: [0, 0], etiqueta: "V = 100 V rms" }
+            - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R = 40 Ω" }
+            - { id: l1, tipo: inductor, desde: [3, 2], hasta: [3, 4], etiqueta: "XL = 30 Ω" }
+            - { id: w2, tipo: cable, desde: [3, 4], hasta: [0, 4] }
+            - { id: w3, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: c1, tipo: capacitor, desde: [6, 0], hasta: [6, 4], etiqueta: "C = 12 µF" }
+            - { id: w4, tipo: cable, desde: [6, 4], hasta: [3, 4] }
+        resaltar: [c1]
+        estado:
+          - { nombre: Capacitor, resistencia: XC = 83.3 Ω, voltaje: 100 V, corriente: 1.2 A, potencia: Q = −120 var }
+      - texto: 'La carga sigue igual (2 A, 160 W, 120 var). Pero ahora la reactiva total es $120 - 120 = 0$, así que $S = P = 160 \text{ VA}$ y la línea lleva $\frac{160}{100} = 1.6 \text{ A}$.'
+        resaltar: [w1, w2]
+        estado:
+          - { nombre: Línea, corriente: 1.6 A, potencia: S = 160 VA }
+          - { nombre: Carga, corriente: 2 A }
+        grafica:
+          titulo: Corriente de la línea
+          unidad: A
+          barras:
+            - { etiqueta: Sin capacitor, valor: 2 }
+            - { etiqueta: Con capacitor, valor: 1.6 }
+      - texto: 'Comprobación con fasores: la carga toma $2 \angle -36.87° = 1.6 - j1.2 \text{ A}$ y el capacitor $+j1.2 \text{ A}$. Suman $1.6 \text{ A}$ en fase con el voltaje: FP = 1.'
+        resaltar: [r1, l1, c1]
+        estado:
+          - { nombre: Línea, nota: FP = 1 }

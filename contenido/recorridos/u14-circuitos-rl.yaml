@@ -1,0 +1,145 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u14-circuitos-rl
+recorridos:
+  - id: u14-corriente-del-inductor
+    titulo: La corriente de un inductor sube poco a poco
+    descripcion: 'Una fuente de 12 V con R = 4 Ω y un inductor de 2 H. Avanza en el tiempo y mira cómo crece la corriente.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 12 V" }
+        - { id: s1, tipo: interruptor, desde: [0, 0], hasta: [3, 0], etiqueta: "S" }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R = 4 Ω" }
+        - { id: l1, tipo: inductor, desde: [6, 0], hasta: [6, 3], etiqueta: "L = 2 H" }
+        - { id: w1, tipo: cable, desde: [6, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Constante de tiempo de un RL: $\tau = \frac{L}{R} = \frac{2}{4} = 0.5 \text{ s}$. La corriente final será $\frac{12}{4} = 3 \text{ A}$.'
+        resaltar: [r1, l1]
+        estado:
+          - { nombre: Vs, voltaje: 12 V }
+          - { nombre: R, resistencia: 4 Ω }
+          - { nombre: τ, nota: 0.5 s }
+      - texto: 'En $t = 0$ se cierra el interruptor. La corriente del inductor no puede saltar: empieza en 0 A. Sin corriente, R no tiene voltaje y todo el voltaje queda en el inductor: $v_L = 12 \text{ V}$.'
+        resaltar: [s1, l1]
+        estado:
+          - { nombre: L, voltaje: 12 V, corriente: 0 A }
+          - { nombre: R, voltaje: 0 V, corriente: 0 A }
+        grafica:
+          titulo: Corriente del inductor
+          unidad: A
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+      - texto: 'En $t = \tau = 0.5 \text{ s}$: $i = 3(1 - e^{-1}) = 1.90 \text{ A}$ (63 %). En R caen $1.90 \cdot 4 = 7.59 \text{ V}$ y al inductor le quedan 4.41 V.'
+        resaltar: [l1, r1]
+        estado:
+          - { nombre: L, voltaje: 4.41 V, corriente: 1.90 A }
+          - { nombre: R, voltaje: 7.59 V, corriente: 1.90 A }
+        grafica:
+          titulo: Corriente del inductor
+          unidad: A
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 1.90 }
+      - texto: 'En $t = 2\tau$: $i = 2.59 \text{ A}$; en $3\tau$: 2.85 A. El voltaje del inductor sigue bajando.'
+        resaltar: [l1]
+        estado:
+          - { nombre: L, voltaje: 0.60 V, corriente: 2.85 A }
+          - { nombre: R, voltaje: 11.40 V, corriente: 2.85 A }
+        grafica:
+          titulo: Corriente del inductor
+          unidad: A
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 1.90 }
+            - { etiqueta: t = 2τ, valor: 2.59 }
+            - { etiqueta: t = 3τ, valor: 2.85 }
+      - texto: 'En $t = 5\tau = 2.5 \text{ s}$: $i = 2.98 \text{ A}$, prácticamente los 3 A finales. El inductor ya se comporta como un cable: 0 V.'
+        resaltar: [l1]
+        estado:
+          - { nombre: L, voltaje: 0 V, corriente: 3 A }
+          - { nombre: R, voltaje: 12 V, corriente: 3 A }
+        grafica:
+          titulo: Corriente del inductor
+          unidad: A
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 1.90 }
+            - { etiqueta: t = 2τ, valor: 2.59 }
+            - { etiqueta: t = 3τ, valor: 2.85 }
+            - { etiqueta: t = 5τ, valor: 2.98 }
+      - texto: 'Energía guardada en el campo magnético: $E = \frac{1}{2} L I^2 = \frac{1}{2} \cdot 2 \cdot 3^2 = 9 \text{ J}$.'
+        resaltar: [l1]
+        estado:
+          - { nombre: L, nota: guarda 9 J }
+
+  - id: u14-antes-y-despues
+    titulo: El inductor al inicio y al final
+    descripcion: 'Una fuente de 12 V con R1 = 2 Ω en serie y luego R2 = 6 Ω en paralelo con un inductor de 3 H. Comparamos el instante inicial con el final.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: l1, tipo: inductor, desde: [6, 0], hasta: [6, 3], etiqueta: "L = 3 H" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'La fuente se conecta en $t = 0$ con el inductor sin corriente. Dos instantes son fáciles de resolver: el inicio y el final.'
+        resaltar: [l1]
+        estado:
+          - { nombre: Vs, voltaje: 12 V }
+          - { nombre: R1, resistencia: 2 Ω }
+          - { nombre: R2, resistencia: 6 Ω }
+      - texto: 'Al inicio la corriente del inductor sigue en 0 A, así que se comporta como un circuito abierto. Lo quitamos del dibujo.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: L (inicio), corriente: 0 A }
+      - texto: 'Queda un circuito en serie: $I = \frac{12}{2 + 6} = 1.5 \text{ A}$. R2 tiene $1.5 \cdot 6 = 9 \text{ V}$, y ese es el voltaje del inductor en ese instante.'
+        resaltar: [r2]
+        estado:
+          - { nombre: R1 (inicio), voltaje: 3 V, corriente: 1.5 A }
+          - { nombre: R2 (inicio), voltaje: 9 V, corriente: 1.5 A }
+          - { nombre: L (inicio), voltaje: 9 V }
+      - texto: 'Al final, en CD, el inductor se comporta como un cable y pone en corto a R2: por R2 ya no pasa nada.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: lc, tipo: cable, desde: [6, 0], hasta: [6, 3] }
+            - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [lc]
+      - texto: 'Toda la corriente pasa por R1 y el inductor: $I = \frac{12}{2} = 6 \text{ A}$. R2 tiene 0 V.'
+        resaltar: [r1, lc]
+        estado:
+          - { nombre: R1 (final), voltaje: 12 V, corriente: 6 A }
+          - { nombre: R2 (final), voltaje: 0 V, corriente: 0 A }
+          - { nombre: L (final), voltaje: 0 V, corriente: 6 A }
+        grafica:
+          titulo: Corriente del inductor
+          unidad: A
+          barras:
+            - { etiqueta: Inicio, valor: 0 }
+            - { etiqueta: Final, valor: 6 }
+      - texto: '¿Qué tan rápido va de 0 a 6 A? Con la fuente apagada, el inductor ve R1 y R2 en paralelo: $R_{th} = \frac{2 \cdot 6}{8} = 1.5 \text{ Ω}$, y $\tau = \frac{3}{1.5} = 2 \text{ s}$. En unos 10 s llega al final, con $E = \frac{1}{2} \cdot 3 \cdot 6^2 = 54 \text{ J}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: l1, tipo: inductor, desde: [6, 0], hasta: [6, 3], etiqueta: "L = 3 H" }
+            - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r1, r2, l1]
+        estado:
+          - { nombre: τ, nota: 2 s }
+          - { nombre: L (final), nota: guarda 54 J }

@@ -1,0 +1,205 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u06-circuitos-mixtos
+recorridos:
+  - id: u06-serie-con-paralelo
+    titulo: Un resistor en serie con un paralelo
+    descripcion: 'Una fuente de 22 V con R1 = 5 Ω en serie con R2 = 12 Ω y R3 = 12 Ω en paralelo. Reducimos y luego regresamos para conocer cada resistor.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 22 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 5 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+        - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3 = 12 Ω" }
+        - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Primero buscamos un grupo claro. R2 y R3 se conectan a los mismos dos nodos: están en paralelo. R1 va antes, por él pasa toda la corriente.'
+        resaltar: [r2, r3]
+        estado:
+          - { nombre: V1, voltaje: 22 V }
+          - { nombre: R1, resistencia: 5 Ω }
+          - { nombre: R2, resistencia: 12 Ω }
+          - { nombre: R3, resistencia: 12 Ω }
+      - texto: 'Reducimos el paralelo: $R_p = \frac{12 \cdot 12}{12 + 12} = 6 \text{ Ω}$. Dos resistores iguales en paralelo dan la mitad.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 22 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 5 Ω" }
+            - { id: rp, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rp = 6 Ω" }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [rp]
+        estado:
+          - { nombre: Rp, resistencia: 6 Ω }
+      - texto: 'Ahora R1 y Rp están en serie: $R_{eq} = 5 + 6 = 11 \text{ Ω}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 22 V" }
+            - { id: c4, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: req, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Req = 11 Ω" }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [req]
+        estado:
+          - { nombre: Req, resistencia: 11 Ω }
+      - texto: 'Corriente de la fuente: $I_T = \frac{22}{11} = 2 \text{ A}$.'
+        resaltar: [req, v1]
+        estado:
+          - { nombre: Req, corriente: 2 A, voltaje: 22 V }
+          - { nombre: V1, corriente: 2 A }
+      - texto: 'Regresamos un paso. Los 2 A pasan por R1 y por Rp: $V_{R1} = 2 \cdot 5 = 10 \text{ V}$ y $V_{p} = 2 \cdot 6 = 12 \text{ V}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 22 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 5 Ω" }
+            - { id: rp, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rp = 6 Ω" }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r1, rp]
+        estado:
+          - { nombre: R1, corriente: 2 A, voltaje: 10 V }
+          - { nombre: Rp, corriente: 2 A, voltaje: 12 V }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: V1, valor: 22 }
+            - { etiqueta: R1, valor: 10 }
+            - { etiqueta: Rp, valor: 12 }
+      - texto: 'Regresamos al original. R2 y R3 tienen los 12 V del paralelo: $I_2 = I_3 = \frac{12}{12} = 1 \text{ A}$. Comprobación: $1 + 1 = 2 \text{ A}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 22 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 5 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3 = 12 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r2, r3]
+        estado:
+          - { nombre: R2, voltaje: 12 V, corriente: 1 A }
+          - { nombre: R3, voltaje: 12 V, corriente: 1 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: R1, valor: 2 }
+            - { etiqueta: R2, valor: 1 }
+            - { etiqueta: R3, valor: 1 }
+      - texto: 'Balance de potencia: R1 absorbe 20 W, R2 y R3 12 W cada uno. Total $44 \text{ W}$, igual a lo que entrega la fuente: $22 \cdot 2 = 44 \text{ W}$.'
+        resaltar: [v1, r1, r2, r3]
+        estado:
+          - { nombre: R1, potencia: 20 W }
+          - { nombre: R2, potencia: 12 W }
+          - { nombre: R3, potencia: 12 W }
+          - { nombre: V1, potencia: 44 W (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: V1 entrega, valor: 44 }
+            - { etiqueta: R1, valor: 20 }
+            - { etiqueta: R2, valor: 12 }
+            - { etiqueta: R3, valor: 12 }
+
+  - id: u06-escalera
+    titulo: Una escalera de resistores
+    descripcion: 'Una fuente de 21 V con cuatro resistores en escalera. Se reduce desde el peldaño más lejano hacia la fuente.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+        - { id: r3, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R3 = 2 Ω" }
+        - { id: r4, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R4 = 4 Ω" }
+        - { id: c1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'En una escalera se empieza por lo más lejano de la fuente. R3 y R4 están uno tras otro, sin derivación entre ellos: están en serie.'
+        resaltar: [r3, r4]
+        estado:
+          - { nombre: V1, voltaje: 21 V }
+          - { nombre: R1, resistencia: 4 Ω }
+          - { nombre: R2, resistencia: 6 Ω }
+          - { nombre: R3, resistencia: 2 Ω }
+          - { nombre: R4, resistencia: 4 Ω }
+      - texto: 'Sumamos: $R_{34} = 2 + 4 = 6 \text{ Ω}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: c3, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: r34, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R34 = 6 Ω" }
+            - { id: c1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r34]
+        estado:
+          - { nombre: R34, resistencia: 6 Ω }
+      - texto: 'R2 y R34 quedan entre los mismos nodos: paralelo. $R_p = \frac{6 \cdot 6}{6 + 6} = 3 \text{ Ω}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: rp, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rp = 3 Ω" }
+            - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [rp]
+        estado:
+          - { nombre: Rp, resistencia: 3 Ω }
+      - texto: 'Queda R1 en serie con Rp: $R_{eq} = 4 + 3 = 7 \text{ Ω}$, y la fuente da $I_T = \frac{21}{7} = 3 \text{ A}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+            - { id: c4, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: req, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Req = 7 Ω" }
+            - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [req, v1]
+        estado:
+          - { nombre: Req, resistencia: 7 Ω, corriente: 3 A }
+          - { nombre: V1, corriente: 3 A }
+      - texto: 'De regreso: por R1 pasan los 3 A, así que $V_{R1} = 12 \text{ V}$ y al paralelo le quedan $V_p = 3 \cdot 3 = 9 \text{ V}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: rp, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rp = 3 Ω" }
+            - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r1, rp]
+        estado:
+          - { nombre: R1, corriente: 3 A, voltaje: 12 V }
+          - { nombre: Rp, voltaje: 9 V }
+      - texto: 'Con 9 V en el paralelo: $I_{R2} = \frac{9}{6} = 1.5 \text{ A}$ y por la rama R34 pasan $\frac{9}{6} = 1.5 \text{ A}$. Comprobación: $1.5 + 1.5 = 3 \text{ A}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: c3, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: r34, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R34 = 6 Ω" }
+            - { id: c1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r2, r34]
+        estado:
+          - { nombre: R2, voltaje: 9 V, corriente: 1.5 A }
+          - { nombre: R34, voltaje: 9 V, corriente: 1.5 A }
+      - texto: 'En el circuito original, 1.5 A pasan por R3 y R4: $V_{R3} = 3 \text{ V}$ y $V_{R4} = 6 \text{ V}$, que suman los 9 V del paralelo.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 21 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: r3, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R3 = 2 Ω" }
+            - { id: r4, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R4 = 4 Ω" }
+            - { id: c1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r3, r4]
+        estado:
+          - { nombre: R3, corriente: 1.5 A, voltaje: 3 V }
+          - { nombre: R4, corriente: 1.5 A, voltaje: 6 V }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: R1, valor: 12 }
+            - { etiqueta: R2, valor: 9 }
+            - { etiqueta: R3, valor: 3 }
+            - { etiqueta: R4, valor: 6 }

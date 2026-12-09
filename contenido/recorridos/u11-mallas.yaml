@@ -1,0 +1,107 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u11-mallas
+recorridos:
+  - id: u11-dos-mallas
+    titulo: Dos mallas con dos fuentes
+    descripcion: 'V1 = 14 V y V2 = 6 V con R1 = 2 Ω, R2 = 2 Ω y R3 = 4 Ω en medio. Planteamos una corriente por malla.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 14 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+        - { id: r3, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R3 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+        - { id: v2, tipo: fuente_voltaje, desde: [6, 3], hasta: [6, 0], etiqueta: "V2 = 6 V" }
+        - { id: c1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Hay dos mallas (las ventanas del circuito). Ponemos una corriente en sentido horario en cada una: $I_1$ a la izquierda e $I_2$ a la derecha. Por R3 pasan las dos.'
+        resaltar: [r3]
+        estado:
+          - { nombre: V1, voltaje: 14 V }
+          - { nombre: V2, voltaje: 6 V }
+          - { nombre: R1, resistencia: 2 Ω }
+          - { nombre: R2, resistencia: 2 Ω }
+          - { nombre: R3, resistencia: 4 Ω }
+      - texto: 'Malla 1 (LVK): $-14 + 2I_1 + 4(I_1 - I_2) = 0$, o sea $6I_1 - 4I_2 = 14$.'
+        resaltar: [v1, r1, r3]
+      - texto: 'Malla 2: $4(I_2 - I_1) + 2I_2 + 6 = 0$, o sea $-4I_1 + 6I_2 = -6$. V2 suma porque la corriente horaria entra por su +.'
+        resaltar: [r3, r2, v2]
+      - texto: 'Resolvemos el sistema: $I_1 = 3 \text{ A}$ e $I_2 = 1 \text{ A}$.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: I1 (malla), corriente: 3 A }
+          - { nombre: I2 (malla), corriente: 1 A }
+          - { nombre: R1, corriente: 3 A, voltaje: 6 V }
+          - { nombre: R2, corriente: 1 A, voltaje: 2 V }
+      - texto: 'Por R3 pasa la diferencia: $I_1 - I_2 = 2 \text{ A}$ hacia abajo, y $V_{R3} = 8 \text{ V}$. Comprobación malla 1: $6 + 8 = 14 \text{ V}$.'
+        resaltar: [r3]
+        estado:
+          - { nombre: R3, corriente: 2 A, voltaje: 8 V }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: R1, valor: 3 }
+            - { etiqueta: R3, valor: 2 }
+            - { etiqueta: R2, valor: 1 }
+      - texto: 'Balance: V1 entrega $14 \cdot 3 = 42 \text{ W}$. Absorben R1 18 W, R3 16 W, R2 2 W y V2 6 W. $18 + 16 + 2 + 6 = 42$.'
+        resaltar: [v1, v2]
+        estado:
+          - { nombre: V1, potencia: 42 W (entrega) }
+          - { nombre: R1, potencia: 18 W }
+          - { nombre: R3, potencia: 16 W }
+          - { nombre: R2, potencia: 2 W }
+          - { nombre: V2, potencia: 6 W (absorbe) }
+
+  - id: u11-malla-con-fuente-de-corriente
+    titulo: Una malla con fuente de corriente
+    descripcion: 'V1 = 28 V a la izquierda y una fuente de corriente de 2 A en la rama derecha. La fuente fija la corriente de su malla.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 28 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r3, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R3 = 6 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 3 Ω" }
+        - { id: i1, tipo: fuente_corriente, desde: [6, 0], hasta: [6, 3], etiqueta: "Is = 2 A" }
+        - { id: c1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'La fuente de corriente está solo en la malla 2 y apunta hacia abajo, igual que la corriente horaria. Así que $I_2 = 2 \text{ A}$ sin hacer cuentas.'
+        resaltar: [i1]
+        estado:
+          - { nombre: V1, voltaje: 28 V }
+          - { nombre: R1, resistencia: 4 Ω }
+          - { nombre: R2, resistencia: 3 Ω }
+          - { nombre: R3, resistencia: 6 Ω }
+          - { nombre: I2 (malla), corriente: 2 A }
+      - texto: 'Solo falta la malla 1: $-28 + 4I_1 + 6(I_1 - 2) = 0$. Queda $10I_1 = 40$, así que $I_1 = 4 \text{ A}$.'
+        resaltar: [v1, r1, r3]
+        estado:
+          - { nombre: I1 (malla), corriente: 4 A }
+          - { nombre: R1, corriente: 4 A, voltaje: 16 V }
+      - texto: 'Por R3 baja $4 - 2 = 2 \text{ A}$: $V_{R3} = 12 \text{ V}$. Por R2 pasan los 2 A de la malla 2: $V_{R2} = 6 \text{ V}$.'
+        resaltar: [r3, r2]
+        estado:
+          - { nombre: R3, corriente: 2 A, voltaje: 12 V }
+          - { nombre: R2, corriente: 2 A, voltaje: 6 V }
+      - texto: 'El voltaje de la fuente de corriente sale de la LVK en la malla 2: $3 \cdot 2 + V_s + 6(2 - 4) = 0$, así que $V_s = 6 \text{ V}$.'
+        resaltar: [i1, r2, r3]
+        estado:
+          - { nombre: Is, voltaje: 6 V }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: V1, valor: 28 }
+            - { etiqueta: R1, valor: 16 }
+            - { etiqueta: R3, valor: 12 }
+            - { etiqueta: R2, valor: 6 }
+            - { etiqueta: Is, valor: 6 }
+      - texto: 'Balance: V1 entrega $28 \cdot 4 = 112 \text{ W}$. Absorben R1 64 W, R3 24 W, R2 12 W y la fuente de corriente 12 W. $64 + 24 + 12 + 12 = 112$.'
+        resaltar: [v1, i1]
+        estado:
+          - { nombre: V1, potencia: 112 W (entrega) }
+          - { nombre: R1, potencia: 64 W }
+          - { nombre: R3, potencia: 24 W }
+          - { nombre: R2, potencia: 12 W }
+          - { nombre: Is, potencia: 12 W (absorbe) }

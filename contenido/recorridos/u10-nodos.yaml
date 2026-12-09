@@ -1,0 +1,118 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u10-nodos
+recorridos:
+  - id: u10-un-nodo
+    titulo: Un nodo con dos fuentes
+    descripcion: 'V1 = 12 V con R1 = 2 Ω llega al nodo a; de a salen R2 = 4 Ω a tierra y entra una fuente de corriente de 1.5 A. Buscamos el voltaje del nodo.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+        - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: i1, tipo: fuente_corriente, desde: [6, 3], hasta: [6, 0], etiqueta: "I1 = 1.5 A" }
+        - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "a" }
+        - { punto: [3, 3], etiqueta: "0" }
+    pasos:
+      - texto: 'Paso 1: elegimos el nodo de referencia (tierra), el de abajo, con 0 V. La única incógnita es el voltaje del nodo a, $V_a$.'
+        resaltar: [c2, c3]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 2 Ω }
+          - { nombre: R2, resistencia: 4 Ω }
+          - { nombre: I1, corriente: 1.5 A }
+      - texto: 'Paso 2: escribimos las corrientes que salen de a. Por R1 sale $\frac{V_a - 12}{2}$, por R2 sale $\frac{V_a}{4}$, y la fuente mete 1.5 A, que cuenta como $-1.5$.'
+        resaltar: [r1, r2, i1]
+      - texto: 'LCK en a: $\frac{V_a - 12}{2} + \frac{V_a}{4} - 1.5 = 0$. Multiplicamos todo por 4: $2V_a - 24 + V_a - 6 = 0$.'
+        resaltar: [r1, r2, i1]
+      - texto: 'Despejamos: $3V_a = 30$, así que $V_a = 10 \text{ V}$.'
+        resaltar: [r2]
+        estado:
+          - { nombre: Va, voltaje: 10 V }
+          - { nombre: R2, voltaje: 10 V }
+          - { nombre: I1, voltaje: 10 V }
+      - texto: 'Con $V_a$ salen las corrientes: por R1 llegan $\frac{12 - 10}{2} = 1 \text{ A}$ y por R2 bajan $\frac{10}{4} = 2.5 \text{ A}$. Comprobación: $1 + 1.5 = 2.5$.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: R1, voltaje: 2 V, corriente: 1 A }
+          - { nombre: R2, corriente: 2.5 A }
+        grafica:
+          titulo: Corriente en el nodo a
+          unidad: A
+          barras:
+            - { etiqueta: Entra por R1, valor: 1 }
+            - { etiqueta: Entra por I1, valor: 1.5 }
+            - { etiqueta: Sale por R2, valor: 2.5 }
+      - texto: 'Balance: V1 entrega $12 \cdot 1 = 12 \text{ W}$ e I1 entrega $10 \cdot 1.5 = 15 \text{ W}$. R1 absorbe 2 W y R2 absorbe 25 W: $2 + 25 = 27 = 12 + 15$.'
+        resaltar: [v1, i1]
+        estado:
+          - { nombre: V1, potencia: 12 W (entrega) }
+          - { nombre: I1, potencia: 15 W (entrega) }
+          - { nombre: R1, potencia: 2 W }
+          - { nombre: R2, potencia: 25 W }
+
+  - id: u10-dos-nodos
+    titulo: Dos nodos, dos ecuaciones
+    descripcion: 'Una fuente de 4 A entra al nodo a; otra de 1 A saca corriente del nodo b. Planteamos una ecuación por nodo.'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "I1 = 4 A" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3 = 4 Ω" }
+        - { id: c2, tipo: cable, desde: [6, 0], hasta: [9, 0] }
+        - { id: i2, tipo: fuente_corriente, desde: [9, 0], hasta: [9, 3], etiqueta: "I2 = 1 A" }
+        - { id: c3, tipo: cable, desde: [9, 3], hasta: [6, 3] }
+        - { id: c4, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c5, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "a" }
+        - { punto: [6, 0], etiqueta: "b" }
+    pasos:
+      - texto: 'La tierra es la línea de abajo. Hay dos nodos con voltaje desconocido: $V_a$ y $V_b$. Necesitamos dos ecuaciones.'
+        resaltar: [c4, c5]
+        estado:
+          - { nombre: I1, corriente: 4 A }
+          - { nombre: I2, corriente: 1 A }
+          - { nombre: R1, resistencia: 4 Ω }
+          - { nombre: R2, resistencia: 2 Ω }
+          - { nombre: R3, resistencia: 4 Ω }
+      - texto: 'Nodo a: lo que sale por R1 y por R2 es lo que mete I1. $\frac{V_a}{4} + \frac{V_a - V_b}{2} = 4$.'
+        resaltar: [i1, r1, r2]
+      - texto: 'Nodo b: lo que sale por R2 (hacia a), por R3 y por I2 suma cero. $\frac{V_b - V_a}{2} + \frac{V_b}{4} + 1 = 0$.'
+        resaltar: [r2, r3, i2]
+      - texto: 'Multiplicamos las dos por 4: $3V_a - 2V_b = 16$ y $-2V_a + 3V_b = -4$. Resolviendo el sistema: $V_a = 8 \text{ V}$ y $V_b = 4 \text{ V}$.'
+        resaltar: [r1, r3]
+        estado:
+          - { nombre: Va, voltaje: 8 V }
+          - { nombre: Vb, voltaje: 4 V }
+          - { nombre: R1, voltaje: 8 V }
+          - { nombre: R3, voltaje: 4 V }
+          - { nombre: R2, voltaje: 4 V }
+      - texto: 'Corrientes: $I_{R1} = \frac{8}{4} = 2 \text{ A}$, $I_{R2} = \frac{8 - 4}{2} = 2 \text{ A}$ de a hacia b, e $I_{R3} = \frac{4}{4} = 1 \text{ A}$. En b entran 2 A y salen $1 + 1$.'
+        resaltar: [r1, r2, r3]
+        estado:
+          - { nombre: R1, corriente: 2 A }
+          - { nombre: R2, corriente: 2 A }
+          - { nombre: R3, corriente: 1 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: I1, valor: 4 }
+            - { etiqueta: R1, valor: 2 }
+            - { etiqueta: R2, valor: 2 }
+            - { etiqueta: R3, valor: 1 }
+            - { etiqueta: I2, valor: 1 }
+      - texto: 'Balance: I1 entrega $8 \cdot 4 = 32 \text{ W}$. Absorben R1 16 W, R2 8 W, R3 4 W e I2 $4 \cdot 1 = 4 \text{ W}$ (la corriente entra por su lado positivo). $16 + 8 + 4 + 4 = 32$.'
+        resaltar: [i1, i2]
+        estado:
+          - { nombre: I1, potencia: 32 W (entrega) }
+          - { nombre: R1, potencia: 16 W }
+          - { nombre: R2, potencia: 8 W }
+          - { nombre: R3, potencia: 4 W }
+          - { nombre: I2, potencia: 4 W (absorbe) }
