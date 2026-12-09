@@ -238,6 +238,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/lessons/{lesson_slug}/learn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Lesson Learn
+         * @description La teoría de la lección en tarjetas ("Aprende"). No crea intento ni gasta energía.
+         */
+        get: operations["getLessonLearn"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;
@@ -786,6 +806,24 @@ export interface components {
              */
             week_start: string;
         };
+        /** LearnCardRead */
+        LearnCardRead: {
+            diagram: components["schemas"]["DiagramPublic"] | null;
+            example: components["schemas"]["LearnExampleRead"] | null;
+            /** Formula */
+            formula: string | null;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+        };
+        /** LearnExampleRead */
+        LearnExampleRead: {
+            /** Prompt */
+            prompt: string;
+            /** Steps */
+            steps: string[];
+        };
         /** LessonAttemptRead */
         LessonAttemptRead: {
             /**
@@ -826,6 +864,25 @@ export interface components {
             streak_extended: boolean;
             /** Xp Awarded */
             xp_awarded: number;
+        };
+        /**
+         * LessonLearnRead
+         * @description La pantalla "Aprende" de una lección: se ve antes del primer ejercicio y no gasta energía.
+         *
+         *     Si el temario aún no tiene tarjetas para la lección, `cards` viene vacía y la app muestra
+         *     `theory` (Markdown con fórmulas entre `$...$`).
+         */
+        LessonLearnRead: {
+            /** Cards */
+            cards: components["schemas"]["LearnCardRead"][];
+            /** Objectives */
+            objectives: string[];
+            /** Slug */
+            slug: string;
+            /** Theory */
+            theory: string;
+            /** Title */
+            title: string;
         };
         /** LessonProgressRead */
         LessonProgressRead: {
@@ -1805,6 +1862,64 @@ export interface operations {
                 };
             };
             /** @description node_locked, not_enough_energy */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
+    getLessonLearn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonLearnRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description node_locked, node_not_playable */
             409: {
                 headers: {
                     [name: string]: unknown;

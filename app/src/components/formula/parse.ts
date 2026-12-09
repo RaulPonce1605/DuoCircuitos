@@ -8,7 +8,7 @@
  * - `x_1`, `x_{eq}` subíndice; `x^2`, `x^{-t/\tau}` superíndice.
  * - `\Omega`, `\mu`, `\tau`, `\pi`, `\omega`, `\theta`, `\phi`, `\Delta`, `\alpha`, `\beta`,
  *   `\rho`, `\cdot`, `\times`, `\approx`, `\angle`, `\parallel`, `\to`, `\pm`, `\leq`, `\geq`,
- *   `\infty`, `\,` (espacio fino).
+ *   `\infty`, `\sum`, `\,` y `\;` (espacios).
  * - `\text{...}` texto normal (unidades: `\text{ mA}`).
  *
  * Un comando desconocido se muestra tal cual: nunca rompe la pantalla.
@@ -18,11 +18,14 @@ export type MathNode =
   | { kind: "text"; value: string }
   | { kind: "frac"; num: MathNode[]; den: MathNode[] }
   | { kind: "sqrt"; body: MathNode[] }
-  | { kind: "script"; base: MathNode[]; sub: MathNode[] | null; sup: MathNode[] | null };
+  | {
+      kind: "script";
+      base: MathNode[];
+      sub: MathNode[] | null;
+      sup: MathNode[] | null;
+    };
 
-export type RichSegment =
-  | { kind: "text"; value: string }
-  | { kind: "math"; nodes: MathNode[]; display: boolean };
+export type RichSegment = { kind: "text"; value: string } | { kind: "math"; nodes: MathNode[]; display: boolean };
 
 const SYMBOLS: Record<string, string> = {
   Omega: "Ω",
@@ -46,6 +49,8 @@ const SYMBOLS: Record<string, string> = {
   leq: "≤",
   geq: "≥",
   infty: "∞",
+  sum: "Σ",
+  ";": " ",
   ",": " ",
   " ": " ",
 };
@@ -76,7 +81,12 @@ class Parser {
         if (last && last.kind === "script" && (ch === "_" ? last.sub === null : last.sup === null)) {
           out.push({ ...last, [ch === "_" ? "sub" : "sup"]: arg });
         } else {
-          out.push({ kind: "script", base, sub: ch === "_" ? arg : null, sup: ch === "^" ? arg : null });
+          out.push({
+            kind: "script",
+            base,
+            sub: ch === "_" ? arg : null,
+            sup: ch === "^" ? arg : null,
+          });
         }
         continue;
       }
@@ -185,7 +195,11 @@ export function splitRich(text: string): RichSegment[] {
       out.push({ kind: "text", value: text.slice(last, index) });
     }
     const display = match[1] !== undefined;
-    out.push({ kind: "math", nodes: parseMath((display ? match[1] : match[2]) ?? ""), display });
+    out.push({
+      kind: "math",
+      nodes: parseMath((display ? match[1] : match[2]) ?? ""),
+      display,
+    });
     last = index + match[0].length;
   }
   if (last < text.length) {

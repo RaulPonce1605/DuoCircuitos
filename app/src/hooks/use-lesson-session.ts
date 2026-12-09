@@ -8,12 +8,7 @@ import { SHOP_QUERY_KEY } from "@/hooks/use-shop";
 import { CURRENT_USER_QUERY_KEY } from "@/hooks/use-current-user";
 import { PATH_QUERY_KEY } from "@/hooks/use-path";
 import type { Energy } from "@/services/auth-service";
-import {
-  type CheckResult,
-  type ExerciseInstance,
-  type LessonAttempt,
-  lessonService,
-} from "@/services/lesson-service";
+import { type CheckResult, type ExerciseInstance, type LessonAttempt, lessonService } from "@/services/lesson-service";
 
 type Progress = LessonAttempt["progress"];
 
@@ -21,7 +16,7 @@ type Progress = LessonAttempt["progress"];
  * Flujo de una lección (CLAUDE.md 1.2): el backend crea el intento y valida cada respuesta;
  * aquí solo se guarda qué ejercicio se está viendo, la respuesta armada y la retroalimentación.
  */
-export function useLessonSession(lessonSlug: string) {
+export function useLessonSession(lessonSlug: string, enabled = true) {
   const queryClient = useQueryClient();
   // Iniciar crea un intento en el backend: se pide una sola vez por pantalla (sin reintentos
   // ni recargas automáticas) y se descarta al salir.
@@ -33,6 +28,8 @@ export function useLessonSession(lessonSlug: string) {
     retry: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
+    // Mientras el alumno lee "Aprende" todavía no se crea el intento (no gasta energía).
+    enabled,
   });
 
   // `null` = todavía en el primer ejercicio del intento.

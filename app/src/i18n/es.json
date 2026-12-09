@@ -86,6 +86,23 @@
       "incorrect_3": "Respira, revisa las unidades y vuelve a intentarlo."
     }
   },
+  "learn": {
+    "loading": "Preparando la teoría",
+    "progress": "Tarjeta {{current}} de {{total}}",
+    "kicker": "Aprende · {{current}} de {{total}}",
+    "objectives": "Al terminar podrás:",
+    "bullet": "• {{text}}",
+    "formula": "Fórmula clave",
+    "example": "Ejemplo resuelto",
+    "robotExplains": "{{name}} te lo explica",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "start": "¡A practicar!",
+    "skip": "Saltar teoría",
+    "skipHint": "Empieza los ejercicios sin terminar de leer.",
+    "open": "Repasar teoría",
+    "backToExercise": "Volver al ejercicio"
+  },
   "tutor": {
     "title": "Ayuda paso a paso",
     "name": "Tutor",
