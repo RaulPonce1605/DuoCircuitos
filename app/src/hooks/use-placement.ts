@@ -26,6 +26,12 @@ export function useSubmitPlacement() {
     mutationFn: (args: { level: PlacementLevel; answers: PlacementAnswer[] }) =>
       placementService.submit(args.level, args.answers),
     onSuccess: () => {
+      // Se marca ya en la caché: si "me" no tiene observadores (la bienvenida está fuera de las
+      // pestañas), invalidar no lo vuelve a pedir y las pestañas leerían el valor viejo y
+      // regresarían a la bienvenida.
+      queryClient.setQueryData<{ placement_done: boolean }>(CURRENT_USER_QUERY_KEY, (old) =>
+        old ? { ...old, placement_done: true } : old,
+      );
       void queryClient.invalidateQueries({ queryKey: CURRENT_USER_QUERY_KEY });
       void queryClient.invalidateQueries({ queryKey: PATH_QUERY_KEY });
     },
