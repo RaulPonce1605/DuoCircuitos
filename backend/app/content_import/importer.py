@@ -16,7 +16,7 @@ from typing import Any, TypeVar
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.content_import.schema import LearningPath
+from app.content_import.schema import LearningPath, UnitWalkthroughs
 from app.content_import.schema import Lesson as LessonFile
 from app.content_import.validate import validate_syllabus
 from app.models import Exercise, Lesson, Node, Section, Stage, Unit
@@ -56,7 +56,7 @@ async def import_syllabus(db: AsyncSession, root: Path) -> ImportSummary:
     if not report.ok or report.path is None:
         raise SyllabusInvalidError(report.errors)
     importer = _Importer(db)
-    await importer.run(report.path, report.lessons)
+    await importer.run(report.path, report.lessons, report.walkthroughs)
     await db.commit()
     return importer.summary
 
@@ -66,7 +66,13 @@ class _Importer:
         self.db = db
         self.summary = ImportSummary()
 
-    async def run(self, path: LearningPath, lessons: dict[str, LessonFile]) -> None:
+    async def run(
+        self,
+        path: LearningPath,
+        lessons: dict[str, LessonFile],
+        walkthroughs: dict[str, UnitWalkthroughs] | None = None,
+    ) -> None:
+        walkthroughs = walkthroughs or {}
         stages = await self._existing(Stage)
         sections = await self._existing(Section)
         units = await self._existing(Unit)
@@ -98,6 +104,14 @@ class _Importer:
                         section_id=section.id,
                         title=unit_file.title,
                         position=unit_pos,
+                        walkthroughs=[
+                            item.model_dump(mode="json", by_alias=True)
+                            for item in (
+                                walkthroughs[unit_file.id].walkthroughs
+                                if unit_file.id in walkthroughs
+                                else []
+                            )
+                        ],
                     )
                     seen[Unit].add(unit_file.id)
                     ordinal: dict[str, int] = {}

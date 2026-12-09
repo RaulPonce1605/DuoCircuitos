@@ -11,6 +11,7 @@ async def test_get_path(client: AsyncClient, auth_headers: dict[str, str]) -> No
     data = response.json()
     first_unit = data["stages"][0]["sections"][0]["units"][0]
     assert first_unit["slug"] == "u01-ley-de-ohm"
+    assert first_unit["walkthrough_count"] == 2
     first = first_unit["nodes"][0]
     assert first == {
         "key": "ohm-01",

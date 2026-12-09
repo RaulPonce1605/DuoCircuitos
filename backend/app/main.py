@@ -14,6 +14,7 @@ from app.api import (
     social,
     tutor,
     users,
+    walkthroughs,
 )
 from app.api.errors import register_error_handlers
 from app.core.config import get_settings
@@ -42,6 +43,7 @@ def create_app() -> FastAPI:
     app.include_router(leagues.router)
     app.include_router(shop.router)
     app.include_router(social.router)
+    app.include_router(walkthroughs.router)
     return app
 
 

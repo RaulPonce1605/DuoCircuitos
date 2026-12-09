@@ -53,6 +53,9 @@ class Unit(Base):
     position: Mapped[int]
     archived: Mapped[bool] = mapped_column(default=False, server_default="false")
 
+    # Ejemplos resueltos paso a paso, con las claves del temario (schema.Walkthrough).
+    walkthroughs: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+
     section: Mapped[Section] = relationship(back_populates="units")
     nodes: Mapped[list["Node"]] = relationship(back_populates="unit", order_by="Node.position")
 

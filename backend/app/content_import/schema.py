@@ -263,6 +263,61 @@ class LearnCard(SyllabusModel):
     example: LearnExample | None = Field(default=None, alias="ejemplo")
 
 
+# --- Ejemplos resueltos paso a paso (`recorridos/<unidad>.yaml`) -------------------------------
+
+
+class WalkthroughState(SyllabusModel):
+    """Lo que ya se sabe de un elemento (o de un equivalente como "Req") en ese paso."""
+
+    name: NonEmptyStr = Field(alias="nombre")
+    resistance: NonEmptyStr | None = Field(default=None, alias="resistencia")
+    voltage: NonEmptyStr | None = Field(default=None, alias="voltaje")
+    current: NonEmptyStr | None = Field(default=None, alias="corriente")
+    power: NonEmptyStr | None = Field(default=None, alias="potencia")
+
+
+class WalkthroughBar(SyllabusModel):
+    label: NonEmptyStr = Field(alias="etiqueta")
+    value: float = Field(alias="valor")
+
+
+class WalkthroughChart(SyllabusModel):
+    """Gráfica de barras de una magnitud (voltajes, corrientes o potencias) en ese paso."""
+
+    title: NonEmptyStr = Field(alias="titulo")
+    unit: NonEmptyStr = Field(alias="unidad")
+    bars: list[WalkthroughBar] = Field(alias="barras", min_length=1)
+
+
+class WalkthroughStep(SyllabusModel):
+    # Lo que pasa en este paso, con fórmulas entre `$...$`.
+    text: NonEmptyStr = Field(alias="texto")
+    # Si el circuito cambia (se reduce o se transforma), el nuevo dibujo desde este paso.
+    diagram: Diagram | None = Field(default=None, alias="diagrama")
+    # Ids de los elementos del dibujo actual que se iluminan en este paso.
+    highlight: list[Annotated[str, Field(pattern=ELEMENT_ID_PATTERN)]] = Field(
+        default_factory=list, alias="resaltar"
+    )
+    # Valores nuevos: se suman a los de los pasos anteriores (por `nombre`).
+    state: list[WalkthroughState] = Field(default_factory=list, alias="estado")
+    # Borra la tabla de estado antes de agregar la de este paso.
+    reset_state: bool = Field(default=False, alias="limpiar")
+    chart: WalkthroughChart | None = Field(default=None, alias="grafica")
+
+
+class Walkthrough(SyllabusModel):
+    id: SyllabusId
+    title: NonEmptyStr = Field(alias="titulo")
+    description: NonEmptyStr = Field(alias="descripcion")
+    diagram: Diagram = Field(alias="diagrama")
+    steps: list[WalkthroughStep] = Field(alias="pasos", min_length=2)
+
+
+class UnitWalkthroughs(SyllabusModel):
+    unit: SyllabusId = Field(alias="unidad")
+    walkthroughs: list[Walkthrough] = Field(alias="recorridos", min_length=1)
+
+
 # --- Lección ---------------------------------------------------------------------------------
 
 

@@ -24,6 +24,8 @@ class UnitRead(BaseModel):
     slug: str
     title: str
     nodes: list[NodeRead]
+    # Cuántos ejemplos resueltos paso a paso tiene (GET /units/{slug}/walkthroughs).
+    walkthrough_count: int = 0
 
 
 class SectionRead(BaseModel):

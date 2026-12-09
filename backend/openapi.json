@@ -1883,6 +1883,11 @@
           "title": {
             "title": "Title",
             "type": "string"
+          },
+          "walkthrough_count": {
+            "default": 0,
+            "title": "Walkthrough Count",
+            "type": "integer"
           }
         },
         "required": [
@@ -1891,6 +1896,32 @@
           "nodes"
         ],
         "title": "UnitRead",
+        "type": "object"
+      },
+      "UnitWalkthroughsRead": {
+        "properties": {
+          "unit_slug": {
+            "title": "Unit Slug",
+            "type": "string"
+          },
+          "unit_title": {
+            "title": "Unit Title",
+            "type": "string"
+          },
+          "walkthroughs": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughRead"
+            },
+            "title": "Walkthroughs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "unit_slug",
+          "unit_title",
+          "walkthroughs"
+        ],
+        "title": "UnitWalkthroughsRead",
         "type": "object"
       },
       "UserCardRead": {
@@ -2173,6 +2204,187 @@
           "type"
         ],
         "title": "ValidationIssue",
+        "type": "object"
+      },
+      "WalkthroughBarRead": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "WalkthroughBarRead",
+        "type": "object"
+      },
+      "WalkthroughChartRead": {
+        "properties": {
+          "bars": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughBarRead"
+            },
+            "title": "Bars",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "bars"
+        ],
+        "title": "WalkthroughChartRead",
+        "type": "object"
+      },
+      "WalkthroughRead": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughStepRead"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "description",
+          "steps"
+        ],
+        "title": "WalkthroughRead",
+        "type": "object"
+      },
+      "WalkthroughStateRead": {
+        "description": "Lo que ya se sabe de un elemento en ese paso. Cada valor trae su unidad (\"2 A\").",
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "power": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Power"
+          },
+          "resistance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resistance"
+          },
+          "voltage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voltage"
+          }
+        },
+        "required": [
+          "name",
+          "resistance",
+          "voltage",
+          "current",
+          "power"
+        ],
+        "title": "WalkthroughStateRead",
+        "type": "object"
+      },
+      "WalkthroughStepRead": {
+        "properties": {
+          "chart": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WalkthroughChartRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diagram": {
+            "$ref": "#/components/schemas/DiagramPublic"
+          },
+          "highlighted": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Highlighted",
+            "type": "array"
+          },
+          "state": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughStateRead"
+            },
+            "title": "State",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "diagram",
+          "highlighted",
+          "state",
+          "chart"
+        ],
+        "title": "WalkthroughStepRead",
         "type": "object"
       }
     },
@@ -3607,6 +3819,74 @@
         "summary": "Buy Shop Item",
         "tags": [
           "shop"
+        ]
+      }
+    },
+    "/units/{unit_slug}/walkthroughs": {
+      "get": {
+        "description": "Los ejemplos resueltos paso a paso de la unidad. Solo se leen: no gastan energía.",
+        "operationId": "getUnitWalkthroughs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "unit_slug",
+            "required": true,
+            "schema": {
+              "title": "Unit Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitWalkthroughsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Unit Walkthroughs",
+        "tags": [
+          "walkthroughs"
         ]
       }
     },

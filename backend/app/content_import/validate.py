@@ -29,6 +29,8 @@ from app.content_import.schema import (
     LessonFrontmatter,
     MultipleChoiceExercise,
     NumericExercise,
+    UnitWalkthroughs,
+    Walkthrough,
 )
 from app.services.exercises.formula import Formula, FormulaError
 from app.services.exercises.templating import TEMPLATE, render, template_errors
@@ -36,6 +38,7 @@ from app.services.exercises.templating import TEMPLATE, render, template_errors
 DEFAULT_SYLLABUS_DIR = Path(__file__).resolve().parents[3] / "contenido"
 PATH_FILE = "camino.yaml"
 UNITS_DIR = "unidades"
+WALKTHROUGHS_DIR = "recorridos"
 
 _FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n?(.*)\Z", re.DOTALL)
 _PLACEHOLDER = re.compile(r"\{([^{}]*)\}")
@@ -47,6 +50,8 @@ class ValidationReport:
     errors: list[str] = field(default_factory=list)
     path: LearningPath | None = None
     lessons: dict[str, Lesson] = field(default_factory=dict)
+    # Ejemplos resueltos paso a paso, por id de unidad.
+    walkthroughs: dict[str, UnitWalkthroughs] = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -60,8 +65,10 @@ def validate_syllabus(root: Path) -> ValidationReport:
     report = ValidationReport()
     report.path = _load_path(root, report)
     lesson_files = _load_lessons(root, report)
+    _load_walkthroughs(root, report)
     if report.path is not None:
         _check_path(report.path, lesson_files, report)
+        _check_walkthrough_units(report.path, report)
     return report
 
 
@@ -283,6 +290,65 @@ def _parameter_samples(exercise: NumericExercise) -> list[dict[str, float]]:
     return samples
 
 
+# --- Ejemplos resueltos ----------------------------------------------------------------------
+
+
+def _load_walkthroughs(root: Path, report: ValidationReport) -> None:
+    folder = root / WALKTHROUGHS_DIR
+    if not folder.is_dir():
+        return
+    seen: dict[str, str] = {}
+    for path in sorted(folder.iterdir()):
+        where = path.relative_to(root).as_posix()
+        if path.suffix != ".yaml":
+            report.add(where, "archivo inesperado (solo .yaml)")
+            continue
+        try:
+            raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = UnitWalkthroughs.model_validate(raw)
+        except yaml.YAMLError as exc:
+            report.add(where, f"YAML inválido: {exc}")
+            continue
+        except ValidationError as exc:
+            _add_validation_errors(report, where, exc)
+            continue
+        if data.unit != path.stem:
+            report.add(where, f"'unidad' es '{data.unit}' pero el archivo se llama '{path.stem}'")
+        for walkthrough in data.walkthroughs:
+            _check_walkthrough(walkthrough, f"{where} [{walkthrough.id}]", seen, report)
+        report.walkthroughs[data.unit] = data
+
+
+def _check_walkthrough(
+    walkthrough: Walkthrough, where: str, seen: dict[str, str], report: ValidationReport
+) -> None:
+    if walkthrough.id in seen:
+        report.add(where, f"id de recorrido repetido (también en {seen[walkthrough.id]})")
+    seen[walkthrough.id] = where
+    if _control_characters(walkthrough.model_dump()):
+        report.add(
+            where, "hay un carácter de control: escribe las fórmulas con \\ entre comillas simples"
+        )
+    diagram = walkthrough.diagram
+    for number, step in enumerate(walkthrough.steps, start=1):
+        diagram = step.diagram or diagram
+        ids = {element.id for element in diagram.elements}
+        for element_id in step.highlight:
+            if element_id not in ids:
+                report.add(where, f"paso {number}: '{element_id}' no está en el dibujo de ese paso")
+        if "[[" in step.text:
+            report.add(where, f"paso {number}: los recorridos usan valores fijos, sin [[...]]")
+
+
+def _check_walkthrough_units(path: LearningPath, report: ValidationReport) -> None:
+    units = {
+        unit.id for stage in path.stages for section in stage.sections for unit in section.units
+    }
+    for unit_id in sorted(report.walkthroughs):
+        if unit_id not in units:
+            report.add(f"{WALKTHROUGHS_DIR}/{unit_id}.yaml", "la unidad no existe en camino.yaml")
+
+
 # --- Reglas del camino -----------------------------------------------------------------------
 
 
@@ -354,7 +420,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {error}")
         return 1
     exercises = sum(len(lesson.frontmatter.exercises) for lesson in report.lessons.values())
-    print(f"Temario válido: {len(report.lessons)} lecciones, {exercises} ejercicios.")
+    walkthroughs = sum(len(unit.walkthroughs) for unit in report.walkthroughs.values())
+    print(
+        f"Temario válido: {len(report.lessons)} lecciones, {exercises} ejercicios, "
+        f"{walkthroughs} ejemplos resueltos."
+    )
     return 0
 
 

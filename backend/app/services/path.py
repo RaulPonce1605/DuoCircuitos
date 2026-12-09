@@ -62,6 +62,7 @@ async def get_path(db: AsyncSession, user: User) -> PathRead:
                             UnitRead(
                                 slug=unit.slug,
                                 title=unit.title,
+                                walkthrough_count=len(unit.walkthroughs),
                                 nodes=[
                                     _node_read(statuses[node.id], node.id == current)
                                     for node in _active(unit.nodes)
