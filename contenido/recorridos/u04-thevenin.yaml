@@ -1,0 +1,205 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u04-thevenin
+recorridos:
+  - id: u04-thevenin-divisor
+    titulo: Thévenin de un divisor de voltaje
+    descripcion: 'V1 = 12 V, R1 = 4 Ω y R2 = 12 Ω alimentan una carga RL = 6 Ω entre a y b. Reemplazamos todo lo que está a la izquierda de la carga por su equivalente de Thévenin.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+        - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 6 Ω" }
+        - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [6, 0], etiqueta: "a" }
+        - { punto: [6, 3], etiqueta: "b" }
+    pasos:
+      - texto: 'Queremos la corriente en la carga RL. Thévenin cambia todo lo demás por una sola fuente $V_{th}$ con un resistor $R_{th}$ en serie.'
+        resaltar: [rl]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 4 Ω }
+          - { nombre: R2, resistencia: 12 Ω }
+          - { nombre: RL, resistencia: 6 Ω }
+      - texto: 'Paso 1: quitamos la carga y dejamos a y b abiertos.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [6, 0], etiqueta: "a" }
+            - { punto: [6, 3], etiqueta: "b" }
+        resaltar: [c1, c2]
+      - texto: 'Con a y b abiertos, R1 y R2 quedan en serie y forman un divisor: $V_{th} = 12 \cdot \frac{12}{4 + 12} = 9 \text{ V}$. Ese es el voltaje entre a y b.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: Vth, voltaje: 9 V }
+      - texto: 'Paso 2: apagamos la fuente de voltaje, que se vuelve un cable. Desde a y b se ven R1 y R2 en paralelo: $R_{th} = \frac{4 \cdot 12}{4 + 12} = 3 \text{ Ω}$.'
+        diagrama:
+          elementos:
+            - { id: c0, tipo: cable, desde: [0, 3], hasta: [0, 0] }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [6, 0], etiqueta: "a" }
+            - { punto: [6, 3], etiqueta: "b" }
+        resaltar: [c0, r1, r2]
+        estado:
+          - { nombre: Rth, resistencia: 3 Ω }
+      - texto: 'Paso 3: armamos el equivalente y volvemos a conectar la carga.'
+        diagrama:
+          elementos:
+            - { id: vth, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vth = 9 V" }
+            - { id: rth, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "Rth = 3 Ω" }
+            - { id: rl, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "RL = 6 Ω" }
+            - { id: c4, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [4, 0], etiqueta: "a" }
+            - { punto: [4, 3], etiqueta: "b" }
+        resaltar: [vth, rth]
+      - texto: 'Ahora es un circuito en serie: $I_L = \frac{9}{3 + 6} = 1 \text{ A}$ y $V_L = 1 \cdot 6 = 6 \text{ V}$.'
+        resaltar: [rl]
+        estado:
+          - { nombre: RL, corriente: 1 A, voltaje: 6 V, potencia: 6 W }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: Vth, valor: 9 }
+            - { etiqueta: Rth, valor: 3 }
+            - { etiqueta: RL, valor: 6 }
+      - texto: 'Comprobación con el circuito original: R2 ∥ RL $= \frac{12 \cdot 6}{18} = 4 \text{ Ω}$, la fuente ve $4 + 4 = 8 \text{ Ω}$ y da $1.5 \text{ A}$. El voltaje en a es $1.5 \cdot 4 = 6 \text{ V}$ y por RL pasan $\frac{6}{6} = 1 \text{ A}$. Igual que con Thévenin.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 6 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [6, 0], etiqueta: "a" }
+            - { punto: [6, 3], etiqueta: "b" }
+        resaltar: [r2, rl]
+        estado:
+          - { nombre: V1, corriente: 1.5 A }
+          - { nombre: R1, corriente: 1.5 A, voltaje: 6 V }
+          - { nombre: R2, corriente: 0.5 A, voltaje: 6 V }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: R1, valor: 1.5 }
+            - { etiqueta: R2, valor: 0.5 }
+            - { etiqueta: RL, valor: 1 }
+
+  - id: u04-thevenin-fuente-corriente
+    titulo: Thévenin con una fuente de corriente
+    descripcion: 'I1 = 3 A en paralelo con R1 = 6 Ω, luego R2 = 2 Ω en serie hasta la carga RL = 4 Ω.'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "I1 = 3 A" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 6 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+        - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 4 Ω" }
+        - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [6, 0], etiqueta: "a" }
+        - { punto: [6, 3], etiqueta: "b" }
+    pasos:
+      - texto: 'Otra vez buscamos la corriente en RL, ahora con una fuente de corriente.'
+        resaltar: [rl]
+        estado:
+          - { nombre: I1, corriente: 3 A }
+          - { nombre: R1, resistencia: 6 Ω }
+          - { nombre: R2, resistencia: 2 Ω }
+          - { nombre: RL, resistencia: 4 Ω }
+      - texto: 'Quitamos la carga. Con a abierto no pasa corriente por R2, así que los 3 A de la fuente se van completos por R1.'
+        diagrama:
+          elementos:
+            - { id: i1, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "I1 = 3 A" }
+            - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 6 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [6, 0], etiqueta: "a" }
+            - { punto: [6, 3], etiqueta: "b" }
+        resaltar: [i1, r1]
+        estado:
+          - { nombre: R1, corriente: 3 A }
+          - { nombre: R2, corriente: 0 A }
+      - texto: 'R2 no tiene caída de voltaje, así que entre a y b queda el voltaje de R1: $V_{th} = 3 \cdot 6 = 18 \text{ V}$.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: Vth, voltaje: 18 V }
+      - texto: 'Apagamos la fuente de corriente: se vuelve un circuito abierto. Desde a y b se ven R2 y R1 en serie: $R_{th} = 2 + 6 = 8 \text{ Ω}$.'
+        diagrama:
+          elementos:
+            - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 6 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+          nodos:
+            - { punto: [6, 0], etiqueta: "a" }
+            - { punto: [6, 3], etiqueta: "b" }
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: Rth, resistencia: 8 Ω }
+      - texto: 'El equivalente con la carga conectada: $I_L = \frac{18}{8 + 4} = 1.5 \text{ A}$ y $V_L = 1.5 \cdot 4 = 6 \text{ V}$.'
+        diagrama:
+          elementos:
+            - { id: vth, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vth = 18 V" }
+            - { id: rth, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "Rth = 8 Ω" }
+            - { id: rl, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "RL = 4 Ω" }
+            - { id: c4, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [4, 0], etiqueta: "a" }
+            - { punto: [4, 3], etiqueta: "b" }
+        resaltar: [rl]
+        estado:
+          - { nombre: RL, corriente: 1.5 A, voltaje: 6 V, potencia: 9 W }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: Vth, valor: 18 }
+            - { etiqueta: Rth, valor: 12 }
+            - { etiqueta: RL, valor: 6 }
+      - texto: 'Comprobación con el original: los 3 A se reparten entre R1 = 6 Ω y la rama R2 + RL = 6 Ω. Como las dos ramas valen lo mismo, cada una lleva 1.5 A. Igual que con Thévenin.'
+        diagrama:
+          elementos:
+            - { id: i1, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "I1 = 3 A" }
+            - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 6 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+            - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 4 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [6, 0], etiqueta: "a" }
+            - { punto: [6, 3], etiqueta: "b" }
+        resaltar: [r1, r2, rl]
+        estado:
+          - { nombre: R1, corriente: 1.5 A, voltaje: 9 V }
+          - { nombre: R2, corriente: 1.5 A, voltaje: 3 V }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: I1, valor: 3 }
+            - { etiqueta: R1, valor: 1.5 }
+            - { etiqueta: R2 y RL, valor: 1.5 }

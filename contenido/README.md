@@ -263,3 +263,44 @@ V = I · R
 
 Si el voltaje se mantiene constante, la corriente y la resistencia son **inversamente proporcionales**: cuanto mayor es la resistencia, menor es la corriente.
 ```
+
+## 4. Ejemplos resueltos paso a paso (`recorridos/`)
+
+Cada unidad puede tener ejemplos resueltos que el alumno reproduce como un timelapse: el circuito se
+reduce o se transforma, se iluminan los elementos de cada paso y una tabla y una gráfica muestran lo
+que ya se sabe (R, V, I y P). Viven en `recorridos/<id-de-unidad>.yaml`, uno por unidad, y se abren
+desde la tarjeta de la unidad en el camino. Usan valores fijos: no se sortean ni se validan, así que
+no llevan `[[...]]`.
+
+```yaml
+unidad: u02-serie-y-paralelo
+recorridos:
+  - id: u02-dos-en-serie            # único en todo el temario
+    titulo: Dos resistores en serie
+    descripcion: 'Una fuente de 24 V con R1 = 2 Ω y R2 = 4 Ω en serie.'
+    diagrama: { elementos: [...], nodos: [...] }   # el circuito al empezar (formato de 2.3)
+    pasos:                          # al menos 2
+      - texto: 'En serie se suman: $R_{eq} = 2 + 4 = 6 \text{ Ω}$.'
+        diagrama: { elementos: [...] }   # opcional: el circuito cambia desde este paso
+        resaltar: [req]                  # ids del dibujo vigente que se iluminan
+        limpiar: false                   # true: borra la tabla antes de agregar este paso
+        estado:                          # valores nuevos; se suman a los de pasos anteriores
+          - { nombre: Req, resistencia: 6 Ω, voltaje: 24 V, corriente: 4 A }
+        grafica:                         # opcional: barras de una magnitud
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: R1, valor: 4 }
+```
+
+| Campo del paso | Obligatorio | Qué hace |
+|---|---|---|
+| `texto` | Sí | Lo que pasa en el paso, con fórmulas entre `$...$`. |
+| `diagrama` | No | El nuevo dibujo desde este paso (reducción, transformación, fuente apagada). Si no se da, sigue el anterior. |
+| `resaltar` | No | Elementos del dibujo vigente que se iluminan. El validador revisa que existan. |
+| `estado` | No | Por `nombre`, los valores que se descubren. Un valor nuevo reemplaza al anterior y lo no mencionado se conserva. En la app, lo nuevo del paso se marca. |
+| `limpiar` | No | Empieza la tabla de cero (por ejemplo, al pasar de delta a estrella). |
+| `grafica` | No | Barras con `titulo`, `unidad` y `barras` (`etiqueta`, `valor`). |
+
+Cada ejemplo termina con una comprobación (LCK, LVK, balance de potencias o el circuito original),
+para que el alumno vea que el resultado cuadra.

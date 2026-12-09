@@ -1,0 +1,92 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u01-ley-de-ohm
+recorridos:
+  - id: u01-fuente-y-resistor
+    titulo: Una fuente de voltaje y un resistor
+    descripcion: 'Una pila de 12 V alimenta un resistor de 4 Ω. Sigue cómo se calculan la corriente y la potencia.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [4, 0] }
+        - { id: r1, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R1 = 4 Ω" }
+        - { id: c2, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Este es el circuito más simple: una fuente de voltaje de 12 V y un resistor de 4 Ω forman un solo camino cerrado.'
+        resaltar: [v1, r1]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 4 Ω }
+      - texto: 'El resistor está conectado directo a las terminales de la fuente, así que tiene el mismo voltaje: $V_{R1} = 12 \text{ V}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, voltaje: 12 V }
+      - texto: 'Con la Ley de Ohm sale la corriente: $I = \frac{V}{R} = \frac{12}{4} = 3 \text{ A}$. Como solo hay un camino, esos 3 A pasan también por la fuente.'
+        resaltar: [c1, r1, c2]
+        estado:
+          - { nombre: R1, corriente: 3 A }
+          - { nombre: V1, corriente: 3 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: V1, valor: 3 }
+            - { etiqueta: R1, valor: 3 }
+      - texto: 'Potencia del resistor: $P = V \cdot I = 12 \cdot 3 = 36 \text{ W}$. El resistor la absorbe y la convierte en calor.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, potencia: 36 W (absorbe) }
+      - texto: 'La fuente entrega exactamente esa potencia: $P = 12 \cdot 3 = 36 \text{ W}$. Comprobación: $\sum P = -36 + 36 = 0$.'
+        resaltar: [v1]
+        estado:
+          - { nombre: V1, potencia: 36 W (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: V1 entrega, valor: 36 }
+            - { etiqueta: R1 absorbe, valor: 36 }
+
+  - id: u01-fuente-de-corriente
+    titulo: Una fuente de corriente y un resistor
+    descripcion: 'Una fuente de corriente de 2 A alimenta un resistor de 5 Ω. Aquí lo fijo es la corriente y el voltaje es lo que se calcula.'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "I1 = 2 A" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [4, 0] }
+        - { id: r1, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R1 = 5 Ω" }
+        - { id: c2, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Una fuente de corriente obliga a que pase siempre la misma corriente, sin importar qué tenga conectado. Aquí son 2 A.'
+        resaltar: [i1]
+        estado:
+          - { nombre: I1, corriente: 2 A }
+          - { nombre: R1, resistencia: 5 Ω }
+      - texto: 'Hay un solo camino, así que los 2 A de la fuente pasan completos por el resistor.'
+        resaltar: [c1, r1, c2]
+        estado:
+          - { nombre: R1, corriente: 2 A }
+      - texto: 'Ahora el voltaje sale de la Ley de Ohm: $V = R \cdot I = 5 \cdot 2 = 10 \text{ V}$. La fuente de corriente tiene ese mismo voltaje entre sus terminales.'
+        resaltar: [r1, i1]
+        estado:
+          - { nombre: R1, voltaje: 10 V }
+          - { nombre: I1, voltaje: 10 V }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: I1, valor: 10 }
+            - { etiqueta: R1, valor: 10 }
+      - texto: 'Potencia del resistor: $P = I^2 \cdot R = 2^2 \cdot 5 = 20 \text{ W}$, la misma que $V \cdot I = 10 \cdot 2$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, potencia: 20 W (absorbe) }
+      - texto: 'La fuente entrega esos 20 W. Si cambiaras el resistor por uno de 10 Ω, la corriente seguiría en 2 A y el voltaje subiría a 20 V.'
+        resaltar: [i1]
+        estado:
+          - { nombre: I1, potencia: 20 W (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: I1 entrega, valor: 20 }
+            - { etiqueta: R1 absorbe, valor: 20 }
