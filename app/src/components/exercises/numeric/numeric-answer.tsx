@@ -74,6 +74,8 @@ export function NumericAnswer({
                 borderRadius: theme.radii.md,
                 borderWidth: theme.borders.thick,
                 borderColor: selected ? theme.colors.primary : theme.colors.border,
+                borderBottomWidth: theme.sizes.lip - 1,
+                borderBottomColor: selected ? theme.colors.primaryLip : theme.colors.surfaceLip,
                 backgroundColor: selected ? theme.colors.primarySoft : theme.colors.surface,
               }}
             >
