@@ -105,6 +105,10 @@ class Settings(BaseSettings):
     # Límites para no gastar de más: por usuario por hora y por ejercicio mostrado.
     tutor_requests_per_hour: int = Field(default=30, ge=1)
     tutor_requests_per_exercise: int = Field(default=6, ge=1)
+    # Asesor (pestaña Asesor, docs/diseno/asesor.md): usa el mismo proveedor que el tutor.
+    advisor_requests_per_hour: int = Field(default=20, ge=1)
+    # Cuántos mensajes anteriores de la conversación recibe el modelo como contexto.
+    advisor_context_messages: int = Field(default=12, ge=0)
 
     cors_origins: list[str] = []
 

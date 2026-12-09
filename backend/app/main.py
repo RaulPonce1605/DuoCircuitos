@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import (
+    advisor,
     auth,
     challenges,
     chests,
@@ -38,6 +39,7 @@ def create_app() -> FastAPI:
     app.include_router(placement.router)
     app.include_router(lessons.router)
     app.include_router(tutor.router)
+    app.include_router(advisor.router)
     app.include_router(chests.router)
     app.include_router(challenges.router)
     app.include_router(leagues.router)

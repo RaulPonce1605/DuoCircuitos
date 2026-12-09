@@ -71,6 +71,24 @@ class TutorExerciseLimit(DomainError):
     code = "tutor_exercise_limit"
 
 
+class AdvisorUnavailable(DomainError):
+    """No hay proveedor de LLM configurado: el asesor no puede platicar (sí da el diagnóstico)."""
+
+    code = "advisor_unavailable"
+
+
+class AdvisorFailed(DomainError):
+    """El proveedor de LLM no respondió esta vez (red, límite del servicio, rechazo)."""
+
+    code = "advisor_failed"
+
+
+class AdvisorRateLimited(DomainError):
+    """El alumno ya usó todos los mensajes al asesor de la última hora."""
+
+    code = "advisor_rate_limited"
+
+
 class NotEnoughEnergy(DomainError):
     """El alumno se quedó sin energía: debe esperar a que se recargue."""
 

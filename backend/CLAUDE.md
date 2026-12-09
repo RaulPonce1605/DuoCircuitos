@@ -152,6 +152,8 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy app && uv run
   return guard_output(raw, instance, fallback=next_hint(lesson, hints_given))
   ```
 
+- **Asesor** (`services/advisor/`, `docs/diseno/asesor.md`): reutiliza `TutorProvider`; su prompt sale del temario y del avance del alumno, y su respuesta se bloquea si trae la solución de un ejercicio pendiente del alumno. Pruebas en `tests/api/test_advisor.py` con proveedor falso.
+
 ### 3.10 OpenAPI estable
 
 - **Por qué:** la app genera su cliente con él; un nombre que cambia rompe el código de la app.
