@@ -19,6 +19,8 @@ const HIT = 40;
 const LABEL_OFFSET = 30;
 /** Espacio extra a la derecha para las etiquetas de los elementos verticales. */
 const LABEL_SPACE = 40;
+/** Ancho aproximado de un carácter de etiqueta (fuente de 15 px). */
+const LABEL_CHAR = 9;
 
 /** Rectángulo que se resalta y se puede tocar alrededor de un elemento (en coordenadas del SVG). */
 export function hitBox(element: DiagramElement) {
@@ -67,7 +69,15 @@ export function CircuitDrawing({ elements, nodes, selected = [], overlay, testID
   const [width, setWidth] = useState(0);
 
   const points = elements.flatMap((e) => [e.start, e.end]).concat(nodes.map((n) => n.point));
-  const viewWidth = Math.max(...points.map((p) => p.x)) * GRID + 2 * MARGIN + LABEL_SPACE;
+  // Las etiquetas de los elementos verticales van a su derecha: el dibujo se ensancha para que
+  // no se corten ("R2 = 12 Ω" en la última columna).
+  const labelRight = elements
+    .filter((e) => e.label && e.start.x === e.end.x)
+    .map((e) => toPixels(e.start).x + LABEL_OFFSET + (e.label?.length ?? 0) * LABEL_CHAR);
+  const viewWidth = Math.max(
+    Math.max(...points.map((p) => p.x)) * GRID + 2 * MARGIN + LABEL_SPACE,
+    ...labelRight.map((right) => right + MARGIN / 2),
+  );
   const viewHeight = Math.max(...points.map((p) => p.y)) * GRID + 2 * MARGIN;
   const drawWidth = Math.min(width, viewWidth * 1.5);
   const drawHeight = (drawWidth * viewHeight) / viewWidth;

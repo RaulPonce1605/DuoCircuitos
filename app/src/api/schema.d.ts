@@ -421,6 +421,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/units/{unit_slug}/walkthroughs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Unit Walkthroughs
+         * @description Los ejemplos resueltos paso a paso de la unidad. Solo se leen: no gastan energía.
+         */
+        get: operations["getUnitWalkthroughs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/search": {
         parameters: {
             query?: never;
@@ -1188,6 +1208,20 @@ export interface components {
             slug: string;
             /** Title */
             title: string;
+            /**
+             * Walkthrough Count
+             * @default 0
+             */
+            walkthrough_count: number;
+        };
+        /** UnitWalkthroughsRead */
+        UnitWalkthroughsRead: {
+            /** Unit Slug */
+            unit_slug: string;
+            /** Unit Title */
+            unit_title: string;
+            /** Walkthroughs */
+            walkthroughs: components["schemas"]["WalkthroughRead"][];
         };
         /**
          * UserCardRead
@@ -1298,6 +1332,60 @@ export interface components {
             msg: string;
             /** Type */
             type: string;
+        };
+        /** WalkthroughBarRead */
+        WalkthroughBarRead: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: number;
+        };
+        /** WalkthroughChartRead */
+        WalkthroughChartRead: {
+            /** Bars */
+            bars: components["schemas"]["WalkthroughBarRead"][];
+            /** Title */
+            title: string;
+            /** Unit */
+            unit: string;
+        };
+        /** WalkthroughRead */
+        WalkthroughRead: {
+            /** Description */
+            description: string;
+            /** Slug */
+            slug: string;
+            /** Steps */
+            steps: components["schemas"]["WalkthroughStepRead"][];
+            /** Title */
+            title: string;
+        };
+        /**
+         * WalkthroughStateRead
+         * @description Lo que ya se sabe de un elemento en ese paso. Cada valor trae su unidad ("2 A").
+         */
+        WalkthroughStateRead: {
+            /** Current */
+            current: string | null;
+            /** Name */
+            name: string;
+            /** Power */
+            power: string | null;
+            /** Resistance */
+            resistance: string | null;
+            /** Voltage */
+            voltage: string | null;
+        };
+        /** WalkthroughStepRead */
+        WalkthroughStepRead: {
+            chart: components["schemas"]["WalkthroughChartRead"] | null;
+            diagram: components["schemas"]["DiagramPublic"];
+            /** Highlighted */
+            highlighted: string[];
+            /** State */
+            state: components["schemas"]["WalkthroughStateRead"][];
+            /** Text */
+            text: string;
         };
     };
     responses: never;
@@ -2371,6 +2459,55 @@ export interface operations {
             };
             /** @description not_enough_coins, energy_already_full, streak_freeze_limit */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
+    getUnitWalkthroughs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unit_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnitWalkthroughsRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description not_found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

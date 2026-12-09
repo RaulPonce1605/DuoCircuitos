@@ -75,7 +75,14 @@ export function PathView() {
             </AppText>
             {stage.sections.flatMap((section) =>
               section.units.map((unit) => (
-                <UnitCard key={unit.slug} unit={unit} onOpenNode={openNode} />
+                <UnitCard
+                  key={unit.slug}
+                  unit={unit}
+                  onOpenNode={openNode}
+                  onOpenWalkthroughs={(slug) =>
+                    router.push({ pathname: "/leccion/ejemplos/[unit]", params: { unit: slug } })
+                  }
+                />
               )),
             )}
           </View>

@@ -17,6 +17,7 @@ jest.mock("@/hooks/use-current-user", () => ({ useCurrentUser: () => mockUseCurr
 const UNIT: PathUnit = {
   slug: "u01-ley-de-ohm",
   title: "Ley de Ohm",
+  walkthrough_count: 2,
   nodes: [
     {
       key: "ohm-01",
@@ -59,6 +60,24 @@ async function renderUnit(onOpenNode = jest.fn()) {
 }
 
 describe("UnitCard", () => {
+  it("abre los ejemplos resueltos solo si la unidad tiene", async () => {
+    const onOpenWalkthroughs = jest.fn();
+    await render(
+      <AppProviders>
+        <UnitCard unit={UNIT} onOpenNode={jest.fn()} onOpenWalkthroughs={onOpenWalkthroughs} />
+        <UnitCard
+          unit={{ ...UNIT, slug: "u99", walkthrough_count: 0 }}
+          onOpenNode={jest.fn()}
+          onOpenWalkthroughs={onOpenWalkthroughs}
+        />
+      </AppProviders>,
+    );
+
+    expect(screen.queryByTestId("walkthroughs-u99")).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Ver 2 ejemplos resueltos" }));
+    expect(onOpenWalkthroughs).toHaveBeenCalledWith("u01-ley-de-ohm");
+  });
+
   it("abre una lección disponible o completada", async () => {
     const onOpenNode = await renderUnit();
 

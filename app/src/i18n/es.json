@@ -103,6 +103,36 @@
     "open": "Repasar teoría",
     "backToExercise": "Volver al ejercicio"
   },
+  "walkthroughs": {
+    "title": "Ejemplos resueltos",
+    "kicker": "Ejemplos resueltos paso a paso",
+    "loading": "Cargando los ejemplos",
+    "empty": "Esta unidad todavía no tiene ejemplos resueltos.",
+    "open_one": "Ver {{count}} ejemplo resuelto",
+    "open_other": "Ver {{count}} ejemplos resueltos",
+    "back": "Volver al camino",
+    "exampleNumber": "{{number}}. {{title}}",
+    "stepOf": "Paso {{current}} de {{total}}",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "restart": "Ir al primer paso",
+    "previous": "Paso anterior",
+    "next": "Paso siguiente",
+    "goTo": "Ir al paso {{number}}",
+    "stateTitle": "Estado del circuito",
+    "stateEmpty": "Todavía no se conoce ningún valor.",
+    "unknown": "—",
+    "columns": {
+      "name": "Elemento",
+      "resistance": "R",
+      "voltage": "V",
+      "current": "I",
+      "power": "P"
+    },
+    "chartTitle": "{{title}} ({{unit}})",
+    "value": "{{value}} {{unit}}",
+    "barLabel": "{{label}}: {{value}}"
+  },
   "tutor": {
     "title": "Ayuda paso a paso",
     "name": "Tutor",
