@@ -205,3 +205,25 @@ Formato de cada entrada:
   Los `id` de `ohm-01` y `res-01` se conservan (contenido/CLAUDE.md 2.1) y el importador archiva
   los ejercicios que salieron sin romper intentos viejos. El orden por tipo se aplicó con un
   script sobre el texto del temario, así que se puede repetir y no cambia el contenido.
+
+## 2026-12-09 · Ejemplos resueltos paso a paso por unidad
+
+- **Decisión:** cada unidad puede tener ejemplos resueltos que se reproducen como un timelapse. Se
+  escriben en `contenido/recorridos/<unidad>.yaml` (formato en `contenido/README.md`, sección 4):
+  el circuito inicial y una lista de pasos con texto, el dibujo nuevo cuando el circuito se reduce
+  o se transforma, los elementos que se iluminan, los valores que se descubren (R, V, I, P) y una
+  gráfica de barras opcional. Se guardan en `units.walkthroughs` (migración `7c4e1a9d2b56`) y la
+  app los pide con `GET /units/{slug}/walkthroughs`, que ya entrega cada paso completo: el dibujo
+  vigente y la tabla acumulada. La tarjeta de la unidad muestra "Ver N ejemplos resueltos"; el
+  visor tiene reproducir y pausar, paso anterior y siguiente, ir al inicio y puntos para saltar a
+  cualquier paso, y marca en la tabla lo que cambió en ese paso. Hay 10 ejemplos, dos por unidad:
+  unidad 1 (fuente de voltaje y de corriente con un resistor), serie y paralelo, LCK y LVK,
+  delta a estrella y estrella a delta, y Thévenin (divisor de voltaje y fuente de corriente).
+- **Alternativas:** un simulador que resuelva cualquier circuito en la app; animaciones de video;
+  ejemplos dentro de las tarjetas "Aprende" de cada lección; que la app acumule el estado.
+- **Por qué:** un simulador general es mucho más trabajo y no explica el razonamiento; los pasos
+  escritos sí. Al estar en el temario se revisan sin tocar código, como el resto del contenido. El
+  backend arma cada paso para que la app solo dibuje y no repita la lógica de acumular valores.
+  Son ejemplos con valores fijos: no tienen respuesta que proteger y no gastan energía. Cada
+  ejemplo cierra con una comprobación (LCK, LVK, balance de potencias o el circuito original) y
+  los números se resolvieron a mano antes de escribirlos.

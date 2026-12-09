@@ -19,6 +19,7 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Retroalimentación paso a paso | Hecho: al Comprobar se ven los pasos con fórmulas, Volti celebra o se pone triste, mensajes de ánimo y el diagrama del circuito en cada cálculo |
 | Pantalla "Aprende" | Hecho: antes de cada lección, tarjetas con concepto, fórmula, dibujo y ejemplo resuelto (`aprende` en el [formato](contenido/README.md)); se reabren con el ícono del libro y no gastan energía |
 | Unidad 1 desde los apuntes | Hecho: resistencias y fuentes, Ley de Ohm y potencia; ejercicios de concepto primero y de cálculo al final en todas las lecciones |
+| Ejemplos resueltos paso a paso | Hecho: 10 ejemplos que se reproducen como timelapse (unidad 1, serie y paralelo, LCK y LVK, estrella-delta y Thévenin), con circuito iluminado, tabla de R, V, I y P y gráfica ([formato](contenido/README.md)) |
 
 ## Organización del repo
 
