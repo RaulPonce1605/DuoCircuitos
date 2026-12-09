@@ -49,13 +49,19 @@ Sistema **extensible**: cada tipo tiene **un componente** en la app y **un valid
 - Usa **solo** el contenido del temario (la lección y el ejercicio actuales). No usa conocimiento externo.
 - El proveedor de LLM se configura por `.env` (`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`).
 
+### 1.4b Asesor (pestaña Asesor)
+
+- Chat libre con la mascota, que conoce el avance del alumno (EXP, racha, precisión, lecciones donde le va bien y donde se equivoca, lo que sigue) y le enseña según eso.
+- Usa el mismo proveedor de LLM que el tutor y **solo** el temario (títulos, conceptos, objetivos y teoría). Nunca recibe enunciados, soluciones ni explicaciones de ejercicios.
+- No resuelve ejercicios: si una respuesta trae la solución de un ejercicio que el alumno tiene pendiente, el backend la bloquea. Diseño en `docs/diseno/asesor.md`.
+
 ### 1.5 Gamificación
 
 EXP, racha, energía, desafíos diarios y mensuales, ligas semanales, cofres, logros, medallas y una tienda con monedas. Las cifras (EXP por ejercicio, recarga de energía, tamaño de liga, etc.) viven en la configuración del backend, nunca fijas en la app.
 
 ### 1.6 Navegación
 
-Pestañas: **Inicio · Desafíos · Ligas · Perfil · Más**. **Configuración** se abre desde Perfil o Más.
+Pestañas: **Inicio · Asesor · Desafíos · Ligas · Perfil · Más**. **Configuración** se abre desde Perfil o Más.
 
 ### 1.7 Referencias visuales
 

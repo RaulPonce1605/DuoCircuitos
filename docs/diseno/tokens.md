@@ -4,7 +4,9 @@ Identidad visual **propia** de DuoCircuitos (CLAUDE.md 1.7): nada de la paleta, 
 
 ## Idea
 
-Una chispa eléctrica: **violeta eléctrico** como color principal y **ámbar de LED** como acento, sobre superficies frías y limpias. Un tono decorativo (`spark`, amarillo chispa) se usa solo en destellos, nunca en texto. Para títulos, **Space Grotesk**, una tipografía geométrica de aire técnico; el cuerpo usa la fuente del sistema, que es la más legible en cada plataforma.
+Un tablero de juego de noche: fondo **azul noche**, **lavanda eléctrica** como color principal, **naranja de LED** como acento, **verde** de circuito cerrado y **dorado** para la EXP. Botones, tarjetas, opciones y nodos tienen **relieve 3D**: un "labio" sólido abajo (`*Lip`) que se aplasta al presionar, como una tecla. La tipografía es **Nunito** (títulos en ExtraBold/Black, cuerpo en SemiBold), redonda y amable. El tema es **oscuro siempre**: `useTheme()` devuelve `darkTheme`; `lightTheme` se conserva con las mismas pruebas de contraste por si después se agrega un selector.
+
+Las capturas de `imagenes_referencia/` (no se versionan) inspiraron el flujo y el estilo; los dibujos (mascota, cofre, nodos) son SVG propios.
 
 ## Logo
 
@@ -12,53 +14,53 @@ Una chispa eléctrica: **violeta eléctrico** como color principal y **ámbar de
 
 ## Personajes
 
-Robots vintage propios, en `app/src/components/mascot/robot.tsx` (SVG) con colores en `app/src/theme/characters.ts`:
+Robots propios en `app/src/components/mascot/robot.tsx` (SVG) con colores en `app/src/theme/characters.ts`: **carcasa de huevo** crema que se degrada al color del personaje, **visor oscuro** con ojos luminosos que parpadean, una o dos **antenas con foco**, **brazos de cable** y una sola **rueda** (monociclo).
 
-| Personaje | Cabeza | Antenas | Papel |
+| Personaje | Carcasa | Antenas | Papel |
 |---|---|---|---|
-| Volti | cuadrada | 2 | Mascota: acompaña al alumno y reacciona a cada respuesta |
-| Ohmi | redonda | 1 | Hace preguntas en los ejercicios |
-| Capi | alta | 2 | Hace preguntas en los ejercicios |
-| Indu | ancha | 1 | Hace preguntas en los ejercicios |
-| Faradia | redonda | 2 | Hace preguntas en los ejercicios |
+| Volti | huevo clásico, lavanda | 1 | Mascota y asesor |
+| Ohmi | redonda, naranja | 1 | Hace preguntas en los ejercicios |
+| Capi | alta, verde | 2 | Hace preguntas en los ejercicios |
+| Indu | ancha, rosa | 1 | Hace preguntas en los ejercicios |
+| Faradia | redonda, azul | 2 | Hace preguntas en los ejercicios |
 
-Estados de ánimo: `happy` (respira suave), `thinking` (ladea la cabeza, mira hacia arriba), `sad` (antenas caídas, se mece) y `celebrating` (brazos arriba, salta, destellos). Las animaciones usan Reanimated y se apagan si el sistema pide reducir movimiento. Se distinguen por la forma de la cabeza y no solo por el color.
+Estados de ánimo: `happy` (flota y parpadea), `thinking` (mira arriba, antena enrollada, signos de pregunta), `sad` (ojos caídos, lágrima, brazos abajo), `celebrating` (ojos ^ ^, brazos arriba, destellos), `love` (ojos de corazón) y `surprised` (ojos grandes, signos de admiración). Las animaciones usan Reanimated y se apagan si el sistema pide reducir movimiento.
 
 ## Colores
 
-| Token | Claro | Oscuro | Uso |
-|---|---|---|---|
-| `primary` | `#4A3FD1` | `#A39BFF` | Botón principal, nodo actual, progreso |
-| `primarySoft` | `#E5E3FB` | `#2C2959` | Opción seleccionada, fondos suaves |
-| `accent` / `accentSoft` | `#A84A08` / `#FDEBD7` | `#FFA45C` / `#45291A` | Ámbar: detalles y énfasis |
-| `spark` | `#FFC53D` | `#FFD166` | Solo decorativo: destellos |
-| `success` / `successSoft` | `#137550` / `#DAF3E8` | `#4FD69C` / `#12392A` | Respuesta correcta |
-| `error` / `errorSoft` | `#BC2440` / `#FBE1E6` | `#FF8A9B` / `#4A1D27` | Respuesta incorrecta |
-| `successPressed` · `errorPressed` · `primaryPressed` | | | Botones presionados |
-| `xp` | `#8F5A00` | `#F7C64F` | EXP |
-| `streak` | `#C2410C` | `#FF8A57` | Racha |
-| `energy` | `#1F6FB2` | `#7DB8F5` | Energía |
-| `coins` | `#7A5C00` | `#EBC94B` | Monedas |
-| `locked` | `#9CA1BA` | `#5D6283` | Nodos bloqueados |
-| `background` · `surface` · `surfaceMuted` · `border` | | | Superficies |
-| `text` · `textMuted` · `textOnPrimary` | | | Texto |
+| Token | Oscuro | Uso |
+|---|---|---|
+| `background` · `surface` · `surfaceMuted` · `border` | `#11131F` · `#181A28` · `#212436` · `#2D3148` | Superficies |
+| `surfaceLip` | `#0B0C14` | Relieve de tarjetas y botones claros |
+| `text` · `textMuted` · `textOnPrimary` | `#F3F4FA` · `#9BA1BE` · `#11131F` | Texto |
+| `primary` / `primarySoft` / `primaryLip` | `#A69BFF` / `#2D1E7E` / `#756ACA` | Botón principal, nodo disponible, progreso |
+| `accent` / `accentSoft` / `accentLip` | `#FF9F43` / `#45291A` / `#C86D14` | Naranja: aro del nodo actual, ejemplos resueltos, cofre |
+| `success` / `successSoft` / `successLip` | `#58CC82` / `#12392A` / `#2A8C4E` | Respuesta correcta |
+| `error` / `errorSoft` / `errorLip` | `#FF8A8A` / `#4A1D27` / `#D65A5A` | Respuesta incorrecta |
+| `xp` / `xpLip` · `coins` | `#FACC15` / `#B36300` | EXP, nodos completados (monedas doradas), monedas |
+| `energy` / `energyLip` | `#60A5FA` / `#1E40AF` | Energía |
+| `streak` | `#FF9F43` | Racha |
+| `spark` · `highlight` | `#FACC15` · `#FFFFFF` | Solo decorativo: destellos y brillos (con opacidad) |
+| `locked` | `#5D6283` | Nodos bloqueados |
 
 **Accesibilidad:** una prueba (`app/src/theme/__tests__/theme.test.ts`) exige contraste WCAG AA en los dos temas: 4.5:1 para texto y 3:1 para íconos y texto grande. Si cambias un color y el contraste no alcanza, el CI falla.
 
 ## Tipografía
 
+Nunito (`@expo-google-fonts/nunito`), cargada en `app-providers.tsx`.
+
 | Estilo | Fuente | Tamaño / interlineado |
 |---|---|---|
-| `display` | Space Grotesk Bold | 34 / 40 |
-| `title` | Space Grotesk Bold | 26 / 32 |
-| `subtitle` | Space Grotesk SemiBold | 19 / 25 |
-| `button` | Space Grotesk Bold | 16 / 20 |
-| `body` · `bodyStrong` | Sistema | 16 / 23 |
-| `caption` | Sistema | 13 / 18 |
+| `display` | Nunito Black | 34 / 42 |
+| `title` | Nunito ExtraBold | 24 / 32 |
+| `subtitle` | Nunito ExtraBold | 19 / 26 |
+| `button` | Nunito ExtraBold | 15 / 20, en mayúsculas |
+| `body` · `bodyStrong` | Nunito SemiBold · ExtraBold | 16 / 23 |
+| `caption` | Nunito SemiBold | 13 / 18 |
 
 ## Fórmulas
 
-`math`: Space Grotesk SemiBold 18/24. Las fórmulas se dibujan con `Formula` y `RichText` (`app/src/components/formula/`): fracciones apiladas con raya, subíndices y superíndices más chicos, raíz con barra, símbolos (Ω, µ, τ, ·) y unidades. La notación es un subconjunto de LaTeX y se documenta en `contenido/README.md`.
+`math`: Nunito ExtraBold 18/24. Las fórmulas se dibujan con `Formula` y `RichText` (`app/src/components/formula/`): fracciones apiladas con raya, subíndices y superíndices más chicos, raíz con barra, símbolos (Ω, µ, τ, ·) y unidades. La notación es un subconjunto de LaTeX y se documenta en `contenido/README.md`.
 
 ## Movimiento
 
@@ -67,8 +69,9 @@ Duraciones en `theme.motion`: `fast 160 · normal 260 · slow 420` ms. Piezas en
 ## Espaciado, radios y tamaños
 
 - **Espaciado** en escala de 4: `xxs 2 · xs 4 · sm 8 · md 16 · lg 24 · xl 32 · xxl 48`.
-- **Radios:** `sm 8 · md 14 · lg 20 · pill 999`.
+- **Radios:** `sm 8 · md 14 · lg 24 · pill 999`.
 - **Bordes:** `thin 1 · thick 2`.
+- **Relieve:** labio de 5 en botones (`sizes.lip`) y de 6 en tarjetas (`sizes.cardLip`).
 - **Tamaños:** área táctil mínima de 48, íconos de 18/24/32, barra de progreso de 14 y ancho máximo del contenido de 560 en web.
 
 ## Pendiente

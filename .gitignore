@@ -42,3 +42,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Imágenes y maquetas de referencia locales (como docs/referencias)
+imagenes_referencia/
