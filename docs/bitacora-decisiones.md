@@ -171,3 +171,37 @@ Formato de cada entrada:
   ejercicios pero es estable en cada uno, y las pruebas no dependen del azar. Un solo dibujo evita
   que los dos tipos de ejercicio se vean distinto. La app solo muestra lo que el backend devuelve
   después de Comprobar; los pasos nunca llegan antes.
+
+## 2026-12-08 · Pantalla "Aprende" antes de cada lección
+
+- **Decisión:** cada lección abre con la pantalla "Aprende": tarjetas con el concepto, la fórmula
+  clave, el dibujo del circuito y un ejemplo resuelto, explicadas por Volti. Se escriben en el
+  campo opcional `aprende` del frontmatter (formato en `contenido/README.md`, sección 2.5) y se
+  guardan en `lessons.learn_cards` (migración `5b8d2f7c9e13`). La app las pide con
+  `GET /lessons/{slug}/learn`, que no crea intento ni gasta energía; el intento empieza al pulsar
+  "¡A practicar!". Durante la lección, el ícono del libro vuelve a abrirlas sin perder el ejercicio.
+  Si una lección aún no tiene tarjetas, cada párrafo de su teoría se muestra como tarjeta.
+- **Alternativas:** mostrar solo el Markdown de la teoría; poner la teoría dentro del intento
+  (`POST /attempts`); escribir tarjetas como un tipo de ejercicio más.
+- **Por qué:** al probar la app, la primera lección pedía calcular sin haber explicado nada. Las
+  tarjetas con ejemplo resuelto enseñan antes de preguntar. Un endpoint aparte permite leer la
+  teoría antes de gastar energía y volver a abrirla a mitad de la lección. Un tipo de ejercicio
+  habría mezclado teoría con validación en el backend.
+
+## 2026-12-08 · Unidad 1 desde los apuntes de clase y orden de los ejercicios
+
+- **Decisión:** la unidad 1 pasa a llamarse "Resistencias, fuentes y potencia" y sigue el orden de
+  los apuntes del curso: (1) resistores, fuentes independientes de voltaje y de corriente,
+  elementos activos y pasivos (`ohm-01`); (2) corriente y Ley de Ohm con los ejemplos de clase,
+  0.5 V con 4.7 kΩ y 20 V con 35 mA (`res-01`); (3) potencia, P = V·I = V²/R = I²·R, la secadora de
+  1200 W en 127 V y si un elemento absorbe o entrega (`pot-00`, nueva). Lo que antes abría el
+  camino (carga y tiempo, resistividad, amperímetro, conductancia, tolerancia) pasa a `mag-01` y
+  `res-02` en la unidad de conversiones. En todas las lecciones, los ejercicios van primero de
+  concepto (opción múltiple, completar), luego de diagrama y al final de cálculo, del que tiene
+  menos datos al que tiene más.
+- **Alternativas:** dejar la unidad como estaba y solo agregar teoría; borrar los ejercicios de
+  magnitudes; ordenar los ejercicios a mano lección por lección.
+- **Por qué:** empezar con resistividad y conversión de minutos asustaba a quien no sabe nada.
+  Los `id` de `ohm-01` y `res-01` se conservan (contenido/CLAUDE.md 2.1) y el importador archiva
+  los ejercicios que salieron sin romper intentos viejos. El orden por tipo se aplicó con un
+  script sobre el texto del temario, así que se puede repetir y no cambia el contenido.

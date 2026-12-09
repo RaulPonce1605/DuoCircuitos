@@ -14,9 +14,11 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 | Test de nivel (backend) | Hecho: `GET/POST /placement` ubica al alumno ([diseño](docs/diseno/onboarding.md)) |
 | Diagramas y pasos en cálculos | Hecho: `diagrama` y `pasos` en ejercicios numéricos ([formato](contenido/README.md)) |
 | Onboarding en la app | Hecho: bienvenida con Volti, "sé poco / algo / mucho" y test de nivel (`/bienvenida`) |
-| Temario en tres secciones con diagramas | Hecho: 16 unidades y 31 lecciones (CD básica, CD análisis, RC/RL y CA), diagrama y pasos en cada cálculo ([camino](contenido/camino.yaml)) |
+| Temario en tres secciones con diagramas | Hecho: 16 unidades y 34 lecciones (CD básica, CD análisis, RC/RL y CA), diagrama y pasos en cada cálculo ([camino](contenido/camino.yaml)) |
 | Superusuario de demo | Hecho: `uv run python -m app.seed_superuser` crea una cuenta con todo el camino desbloqueado y energía infinita (datos en `backend/.env`) |
 | Retroalimentación paso a paso | Hecho: al Comprobar se ven los pasos con fórmulas, Volti celebra o se pone triste, mensajes de ánimo y el diagrama del circuito en cada cálculo |
+| Pantalla "Aprende" | Hecho: antes de cada lección, tarjetas con concepto, fórmula, dibujo y ejemplo resuelto (`aprende` en el [formato](contenido/README.md)); se reabren con el ícono del libro y no gastan energía |
+| Unidad 1 desde los apuntes | Hecho: resistencias y fuentes, Ley de Ohm y potencia; ejercicios de concepto primero y de cálculo al final en todas las lecciones |
 
 ## Organización del repo
 

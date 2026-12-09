@@ -139,6 +139,9 @@ para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisione
 - [x] **Alex** — Temario nuevo: CD básica, CD análisis, RC/RL y CA, con diagramas en cada cálculo
 - [x] **Alex** — Superusuario de demo: desbloquea todo el camino y no gasta energía
 - [x] **Alex** — Retroalimentación paso a paso, robots que reaccionan y personajes en los ejercicios
+- [x] **Alex** — Pantalla "Aprende" con teoría, fórmula, dibujo y ejemplo resuelto antes de cada lección
+- [x] **Alex** — Unidad 1 desde los apuntes de clase (resistencias, fuentes, Ley de Ohm, potencia) y ejercicios de concepto antes que de cálculo
+- [ ] **Alex** — Tarjetas "Aprende" para las demás lecciones
 
 ## El proyecto está terminado cuando
 
