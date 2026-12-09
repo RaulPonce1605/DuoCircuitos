@@ -44,9 +44,18 @@ export function WalkthroughStateTable({ state, previous }: Props) {
         const old = before.get(row.name);
         return (
           <View key={row.name} testID={`state-${row.name}`} style={{ flexDirection: "row" }}>
-            <AppText variant="bodyStrong" style={cell}>
-              {row.name}
-            </AppText>
+            <View style={cell}>
+              <AppText variant="bodyStrong">{row.name}</AppText>
+              {row.note ? (
+                <AppText
+                  testID={`note-${row.name}`}
+                  variant="caption"
+                  color={row.note !== old?.note ? "accent" : "textMuted"}
+                >
+                  {row.note}
+                </AppText>
+              ) : null}
+            </View>
             {COLUMNS.map((column) => {
               const value = row[column];
               const isNew = value != null && old?.[column] !== value;

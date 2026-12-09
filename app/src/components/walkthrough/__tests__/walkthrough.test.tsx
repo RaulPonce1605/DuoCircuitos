@@ -35,15 +35,16 @@ const DATA: UnitWalkthroughs = {
       description: "Primer ejemplo.",
       steps: [
         step("Identificamos los elementos.", [
-          { name: "R1", resistance: "4 Ω", voltage: null, current: null, power: null },
+          { name: "R1", resistance: "4 Ω", voltage: null, current: null, power: null, note: null },
+          { name: "τ", resistance: null, voltage: null, current: null, power: null, note: "1 s" },
         ]),
         step(
           "Ley de Ohm: 3 A.",
-          [{ name: "R1", resistance: "4 Ω", voltage: "12 V", current: "3 A", power: null }],
+          [{ name: "R1", resistance: "4 Ω", voltage: "12 V", current: "3 A", power: null, note: null }],
           { title: "Corriente", unit: "A", bars: [{ label: "R1", value: 3 }] },
         ),
         step("Potencia: 36 W.", [
-          { name: "R1", resistance: "4 Ω", voltage: "12 V", current: "3 A", power: "36 W" },
+          { name: "R1", resistance: "4 Ω", voltage: "12 V", current: "3 A", power: "36 W", note: null },
         ]),
       ],
     },
@@ -79,6 +80,7 @@ describe("WalkthroughView", () => {
     expect(counter()).toHaveTextContent("Paso 1 de 3");
     expect(screen.getByText("Identificamos los elementos.")).toBeTruthy();
     expect(screen.getByTestId("new-R1-resistance")).toBeTruthy();
+    expect(screen.getByTestId("note-τ")).toHaveTextContent("1 s");
     expect(screen.queryByTestId("walkthrough-chart")).toBeNull();
 
     await fireEvent.press(screen.getByRole("button", { name: es.walkthroughs.next }));

@@ -1369,6 +1369,8 @@ export interface components {
             current: string | null;
             /** Name */
             name: string;
+            /** Note */
+            note: string | null;
             /** Power */
             power: string | null;
             /** Resistance */
