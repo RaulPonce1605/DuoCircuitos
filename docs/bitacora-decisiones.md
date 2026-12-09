@@ -227,3 +227,18 @@ Formato de cada entrada:
   Son ejemplos con valores fijos: no tienen respuesta que proteger y no gastan energía. Cada
   ejemplo cierra con una comprobación (LCK, LVK, balance de potencias o el circuito original) y
   los números se resolvieron a mano antes de escribirlos.
+
+## 2026-12-09 · Ejemplos resueltos y tarjetas "Aprende" en todo el temario
+
+- **Decisión:** las 16 unidades tienen al menos dos ejemplos resueltos (32 en total) y las 34
+  lecciones tienen tarjetas "Aprende" escritas a mano, con concepto, fórmula y, donde ayuda, dibujo
+  y ejemplo resuelto. En los ejemplos de RC y RL el timelapse avanza en el tiempo (0, τ, 2τ, 3τ y
+  5τ) y la gráfica muestra la curva de carga o de corriente. Para datos que no son R, V, I ni P
+  (constante de tiempo, carga, energía, factor de potencia) se agregó el campo `nota` al estado de
+  cada paso, que la app muestra debajo del nombre. La prueba del temario ahora exige dos ejemplos
+  en cada unidad del camino.
+- **Alternativas:** dejar las lecciones con la teoría partida en tarjetas; meter τ o el factor de
+  potencia en la columna de resistencia o de potencia.
+- **Por qué:** las tarjetas automáticas no tenían dibujo ni ejemplo, que es lo que más ayuda antes
+  de practicar. Poner τ como "resistencia" confundía la tabla; una nota aparte la mantiene limpia.
+  Los números de cada tarjeta y ejemplo se resolvieron a mano y son fijos, sin `[[...]]`.

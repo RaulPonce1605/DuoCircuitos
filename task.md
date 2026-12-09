@@ -142,8 +142,8 @@ para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisione
 - [x] **Alex** — Pantalla "Aprende" con teoría, fórmula, dibujo y ejemplo resuelto antes de cada lección
 - [x] **Alex** — Unidad 1 desde los apuntes de clase (resistencias, fuentes, Ley de Ohm, potencia) y ejercicios de concepto antes que de cálculo
 - [x] **Alex** — Ejemplos resueltos paso a paso (timelapse) en unidad 1, serie y paralelo, LCK y LVK, estrella-delta y Thévenin
-- [ ] **Alex** — Tarjetas "Aprende" para las demás lecciones
-- [ ] **Alex** — Ejemplos resueltos para las demás unidades (nodos, mallas, superposición, RC, RL y CA)
+- [x] **Alex** — Tarjetas "Aprende" para las demás lecciones
+- [x] **Alex** — Ejemplos resueltos para las demás unidades (nodos, mallas, superposición, RC, RL y CA)
 
 ## El proyecto está terminado cuando
 
