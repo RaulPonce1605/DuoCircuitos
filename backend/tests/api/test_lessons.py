@@ -69,11 +69,11 @@ async def test_start_lesson_returns_first_exercise_without_solution(
 
     assert response.status_code == 201
     data = response.json()
-    assert data["lesson"] == {"slug": "ohm-01", "title": "Voltaje, corriente y resistencia"}
-    assert data["progress"] == {"completed": 0, "total": 5}
+    assert data["lesson"] == {"slug": "ohm-01", "title": "Resistencias y fuentes"}
+    assert data["progress"] == {"completed": 0, "total": 7}
     exercise = data["current_exercise"]["exercise"]
     assert exercise["type"] == "multiple_choice"
-    assert sorted(exercise["options"]) == ["Ampere", "Ohm", "Volt", "Watt"]
+    assert sorted(exercise["options"]) == ["Ampere (A)", "Ohm (Ω)", "Volt (V)", "Watt (W)"]
     for secret in ["correcta", "correct", "explicacion", "explanation", "pistas", "solucion"]:
         assert secret not in response.text
 
@@ -82,22 +82,24 @@ async def test_numeric_prompt_has_values_but_not_the_result(
     client: AsyncClient, db: AsyncSession, auth_headers: dict[str, str]
 ) -> None:
     started = await _start(client, auth_headers)
-    first = started["current_exercise"]
-    result = await _check(
-        client,
-        auth_headers,
-        first["instance_id"],
-        await answer_for(db, first["instance_id"], correct=True),
-    )
-    numeric = result["next_exercise"]
+    # Los de concepto van primero: se responden hasta llegar al de cálculo.
+    numeric = started["current_exercise"]
+    while numeric["exercise"]["type"] != "numeric":
+        result = await _check(
+            client,
+            auth_headers,
+            numeric["instance_id"],
+            await answer_for(db, numeric["instance_id"], correct=True),
+        )
+        numeric = result["next_exercise"]
     # Solo viajan el enunciado ya resuelto, la unidad y (si lo hay) el dibujo del circuito: ni
     # fórmula, ni parámetros, ni resultado.
     assert set(numeric) == {"instance_id", "exercise"}
     assert set(numeric["exercise"]) == {"type", "prompt", "unit", "diagram"}
     assert numeric["exercise"]["type"] == "numeric"
-    assert numeric["exercise"]["unit"] == "A"
+    assert numeric["exercise"]["unit"] == "V"
     assert "{" not in numeric["exercise"]["prompt"]
-    assert "Q / (t * 60)" not in str(numeric)
+    assert "solucion" not in str(numeric)
 
 
 async def test_locked_and_unknown_lessons(
@@ -110,6 +112,37 @@ async def test_locked_and_unknown_lessons(
     unknown = await client.post("/lessons/no-existe/attempts", headers=auth_headers)
     assert unknown.status_code == 404
     assert unknown.json() == {"code": "not_found"}
+
+
+async def test_learn_returns_cards_without_spending_energy(
+    client: AsyncClient, db: AsyncSession, auth_headers: dict[str, str]
+) -> None:
+    response = await client.get("/lessons/ohm-01/learn", headers=auth_headers)
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["slug"] == "ohm-01" and data["title"] == "Resistencias y fuentes"
+    assert data["objectives"] and data["theory"]
+    titles = [card["title"] for card in data["cards"]]
+    assert titles[:2] == ["El circuito más simple", "El resistor"]
+    first = data["cards"][0]
+    assert first["diagram"]["elements"][0]["kind"] == "voltage_source"
+    with_example = next(card for card in data["cards"] if card["example"])
+    assert with_example["example"]["prompt"] and with_example["example"]["steps"]
+    # Leer la teoría no crea intentos ni toca la energía.
+    assert (await db.scalar(select(LessonAttempt.id).limit(1))) is None
+    me = (await client.get("/me", headers=auth_headers)).json()
+    assert me["energy"]["current"] == me["energy"]["max"]
+
+
+async def test_learn_of_locked_unknown_or_non_lesson_nodes(
+    client: AsyncClient, auth_headers: dict[str, str]
+) -> None:
+    locked = await client.get("/lessons/res-01/learn", headers=auth_headers)
+    assert locked.status_code == 409 and locked.json() == {"code": "node_locked"}
+    unknown = await client.get("/lessons/no-existe/learn", headers=auth_headers)
+    assert unknown.status_code == 404
+    assert (await client.get("/lessons/ohm-01/learn")).status_code == 401
 
 
 async def test_lesson_endpoints_require_auth(client: AsyncClient) -> None:
@@ -137,10 +170,10 @@ async def test_correct_answer_advances(
     )
 
     assert result["correct"] is True
-    assert result["correct_answer"] == "Ohm"
+    assert result["correct_answer"] == "Ohm (Ω)"
     assert result["explanation"]
     assert isinstance(result["steps"], list)
-    assert result["progress"] == {"completed": 1, "total": 5}
+    assert result["progress"] == {"completed": 1, "total": 7}
     assert result["attempt_completed"] is False
     assert result["next_exercise"]["instance_id"] != instance_id
 
@@ -156,8 +189,8 @@ async def test_wrong_answer_is_requeued_at_the_end(
     )
 
     assert result["correct"] is False
-    assert result["correct_answer"] == "Ohm"
-    assert result["progress"] == {"completed": 0, "total": 5}
+    assert result["correct_answer"] == "Ohm (Ω)"
+    assert result["progress"] == {"completed": 0, "total": 7}
     instances = (
         await db.scalars(
             select(ExerciseInstance)
@@ -166,7 +199,7 @@ async def test_wrong_answer_is_requeued_at_the_end(
             .order_by(ExerciseInstance.position)
         )
     ).all()
-    assert len(instances) == 6
+    assert len(instances) == 8
     assert instances[-1].is_retry and instances[-1].exercise_id == instances[0].exercise_id
 
 
@@ -254,7 +287,7 @@ async def test_perfect_lesson_rewards_and_unlocks_next(
     client: AsyncClient, db: AsyncSession, auth_headers: dict[str, str]
 ) -> None:
     played = await _play(client, db, auth_headers)
-    assert played["last"]["progress"] == {"completed": 5, "total": 5}
+    assert played["last"]["progress"] == {"completed": 7, "total": 7}
     assert played["last"]["next_exercise"] is None
 
     summary = await client.get(
@@ -262,12 +295,12 @@ async def test_perfect_lesson_rewards_and_unlocks_next(
     )
     assert summary.status_code == 200
     data = summary.json()
-    assert (data["xp_awarded"], data["accuracy"], data["first_try_correct"]) == (55, 100, 5)
+    assert (data["xp_awarded"], data["accuracy"], data["first_try_correct"]) == (75, 100, 7)
     assert data["streak"] == 1 and data["streak_extended"] is True
-    assert "Corriente eléctrica" in data["concepts"]
+    assert "Fuente de voltaje independiente" in data["concepts"]
 
     me = (await client.get("/me", headers=auth_headers)).json()
-    assert (me["xp_total"], me["streak_current"], me["streak_longest"]) == (55, 1, 1)
+    assert (me["xp_total"], me["streak_current"], me["streak_longest"]) == (75, 1, 1)
 
     path = (await client.get("/path", headers=auth_headers)).json()
     nodes = path["stages"][0]["sections"][0]["units"][0]["nodes"]
@@ -283,7 +316,7 @@ async def test_lesson_with_mistakes(
     summary = (
         await client.get(f"/lesson-attempts/{played['attempt_id']}/summary", headers=auth_headers)
     ).json()
-    assert (summary["xp_awarded"], summary["accuracy"], summary["first_try_correct"]) == (45, 80, 4)
+    assert (summary["xp_awarded"], summary["accuracy"], summary["first_try_correct"]) == (65, 86, 6)
 
 
 async def test_summary_before_completion_and_of_other_user(
@@ -317,7 +350,7 @@ async def test_repeating_a_lesson_counts_again_but_streak_once_per_day(
     ).json()
     assert summary["streak_extended"] is False
     me = (await client.get("/me", headers=auth_headers)).json()
-    assert me["xp_total"] == 110 and me["streak_current"] == 1
+    assert me["xp_total"] == 150 and me["streak_current"] == 1
 
 
 async def test_whole_path_can_be_completed_in_order(
@@ -333,7 +366,8 @@ async def test_whole_path_can_be_completed_in_order(
         for unit in section["units"]
         for node in unit["nodes"]
     ]
-    assert [node["type"] for node in nodes[:5]] == [
+    assert [node["type"] for node in nodes[:6]] == [
+        "lesson",
         "lesson",
         "lesson",
         "review",

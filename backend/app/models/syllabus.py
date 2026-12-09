@@ -7,6 +7,7 @@ temario no se borra: se marca `archived` para no romper el progreso ni los inten
 from typing import Any
 
 from sqlalchemy import CheckConstraint, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -66,6 +67,8 @@ class Lesson(Base):
     objectives: Mapped[list[str]]
     concepts: Mapped[list[str]]
     theory: Mapped[str] = mapped_column(Text)
+    # Tarjetas de la pantalla "Aprende", con las claves del temario (schema.LearnCard).
+    learn_cards: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
     archived: Mapped[bool] = mapped_column(default=False, server_default="false")
 
     exercises: Mapped[list["Exercise"]] = relationship(

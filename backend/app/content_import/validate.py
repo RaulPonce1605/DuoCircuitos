@@ -159,6 +159,19 @@ def _control_characters(value: object) -> bool:
 def _check_lesson(lesson: Lesson, where: str, report: ValidationReport) -> None:
     if not lesson.theory:
         report.add(where, "falta la teoría en el cuerpo de la lección")
+    for number, card in enumerate(lesson.frontmatter.learn, start=1):
+        if _control_characters(card.model_dump()):
+            report.add(
+                f"{where} [aprende {number}]",
+                "hay un carácter de control: escribe las fórmulas con \\ entre comillas simples",
+            )
+        texts = [card.text, card.formula or ""]
+        if card.example is not None:
+            texts += [card.example.prompt, *card.example.steps]
+        if any("[[" in text for text in texts):
+            report.add(
+                f"{where} [aprende {number}]", "las tarjetas usan valores fijos, sin [[...]]"
+            )
     for exercise in lesson.frontmatter.exercises:
         if _control_characters(exercise.model_dump()):
             report.add(

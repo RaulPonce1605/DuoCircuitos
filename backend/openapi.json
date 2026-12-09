@@ -908,6 +908,79 @@
         "title": "LeagueResultRead",
         "type": "object"
       },
+      "LearnCardRead": {
+        "properties": {
+          "diagram": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagramPublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "example": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LearnExampleRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "formula": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Formula"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "formula",
+          "diagram",
+          "example"
+        ],
+        "title": "LearnCardRead",
+        "type": "object"
+      },
+      "LearnExampleRead": {
+        "properties": {
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "prompt",
+          "steps"
+        ],
+        "title": "LearnExampleRead",
+        "type": "object"
+      },
       "LessonAttemptRead": {
         "properties": {
           "attempt_id": {
@@ -1035,6 +1108,46 @@
           "new_badges"
         ],
         "title": "LessonAttemptSummaryRead",
+        "type": "object"
+      },
+      "LessonLearnRead": {
+        "description": "La pantalla \"Aprende\" de una lección: se ve antes del primer ejercicio y no gasta energía.\n\nSi el temario aún no tiene tarjetas para la lección, `cards` viene vacía y la app muestra\n`theory` (Markdown con fórmulas entre `$...$`).",
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/LearnCardRead"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "objectives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Objectives",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "theory": {
+            "title": "Theory",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "objectives",
+          "cards",
+          "theory"
+        ],
+        "title": "LessonLearnRead",
         "type": "object"
       },
       "LessonProgressRead": {
@@ -2817,6 +2930,84 @@
           }
         ],
         "summary": "Start Lesson",
+        "tags": [
+          "lessons"
+        ]
+      }
+    },
+    "/lessons/{lesson_slug}/learn": {
+      "get": {
+        "description": "La teoría de la lección en tarjetas (\"Aprende\"). No crea intento ni gasta energía.",
+        "operationId": "getLessonLearn",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lesson_slug",
+            "required": true,
+            "schema": {
+              "title": "Lesson Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonLearnRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "not_found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "node_locked, node_not_playable"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Lesson Learn",
         "tags": [
           "lessons"
         ]

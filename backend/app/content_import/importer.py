@@ -146,6 +146,7 @@ class _Importer:
             objectives=list(front.objectives),
             concepts=list(front.concepts),
             theory=lesson_file.theory,
+            learn_cards=[card.model_dump(mode="json", by_alias=True) for card in front.learn],
         )
         existing = {
             row.slug: row

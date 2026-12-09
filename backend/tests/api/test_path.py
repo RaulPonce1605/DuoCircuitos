@@ -17,7 +17,7 @@ async def test_get_path(client: AsyncClient, auth_headers: dict[str, str]) -> No
         "type": "lesson",
         "status": "available",
         "is_current": True,
-        "lesson": {"slug": "ohm-01", "title": "Voltaje, corriente y resistencia"},
+        "lesson": {"slug": "ohm-01", "title": "Resistencias y fuentes"},
     }
     # Nada de la solución ni del contenido de los ejercicios viaja en el camino.
     assert "correcta" not in response.text and "solucion" not in response.text

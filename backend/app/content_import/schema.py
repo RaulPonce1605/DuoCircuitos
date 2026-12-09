@@ -241,6 +241,28 @@ Exercise = Annotated[
 ]
 
 
+# --- Aprende (teoría antes de los ejercicios) --------------------------------------------------
+
+
+class LearnExample(SyllabusModel):
+    """Un ejemplo resuelto con valores fijos (sin `[[...]]`): enunciado y pasos con `$...$`."""
+
+    prompt: NonEmptyStr = Field(alias="enunciado")
+    steps: list[NonEmptyStr] = Field(alias="pasos", min_length=1)
+
+
+class LearnCard(SyllabusModel):
+    """Una tarjeta de la pantalla "Aprende": un concepto, su fórmula, un dibujo y un ejemplo."""
+
+    title: NonEmptyStr = Field(alias="titulo")
+    # Texto corto con fórmulas entre `$...$`.
+    text: NonEmptyStr = Field(alias="texto")
+    # La fórmula clave de la tarjeta, sin `$` (se dibuja grande).
+    formula: NonEmptyStr | None = None
+    diagram: Diagram | None = Field(default=None, alias="diagrama")
+    example: LearnExample | None = Field(default=None, alias="ejemplo")
+
+
 # --- Lección ---------------------------------------------------------------------------------
 
 
@@ -250,6 +272,8 @@ class LessonFrontmatter(SyllabusModel):
     title: NonEmptyStr = Field(alias="titulo")
     objectives: list[NonEmptyStr] = Field(alias="objetivos", min_length=1)
     concepts: list[NonEmptyStr] = Field(alias="conceptos", min_length=1)
+    # Tarjetas que se ven antes del primer ejercicio. Si no hay, la app muestra la teoría.
+    learn: list[LearnCard] = Field(default_factory=list, alias="aprende")
     exercises: list[Exercise] = Field(alias="ejercicios", min_length=1)
 
 

@@ -19,6 +19,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.content_import.schema import LearnCard
 from app.core.config import get_settings
 from app.models import (
     Chest,
@@ -34,8 +35,11 @@ from app.schemas.exercises import ExerciseAnswer
 from app.schemas.lessons import (
     CheckResultRead,
     ExerciseInstanceRead,
+    LearnCardRead,
+    LearnExampleRead,
     LessonAttemptRead,
     LessonAttemptSummaryRead,
+    LessonLearnRead,
     LessonProgressRead,
     LessonRefRead,
     NodeRefRead,
@@ -50,6 +54,7 @@ from app.services.errors import (
     NotFound,
 )
 from app.services.exercises import get_validator
+from app.services.exercises.circuit_diagram import diagram_public
 from app.services.users import energy_read
 
 
@@ -85,6 +90,36 @@ async def start_attempt(db: AsyncSession, user: User, node_key: str) -> LessonAt
         progress=LessonProgressRead(completed=0, total=attempt.exercise_count),
         current_exercise=_instance_read(instances[0], exercises[0]),
         energy=energy_read(user, now),
+    )
+
+
+async def get_learn(db: AsyncSession, user: User, lesson_slug: str) -> LessonLearnRead:
+    """La pantalla "Aprende" de una lección desbloqueada. Solo lee el temario: no crea intento ni
+    gasta energía, así que se puede abrir antes de empezar y durante la lección."""
+    node = await path_service.get_unlocked_node(db, user, lesson_slug)
+    lesson = node.lesson
+    if node.type != "lesson" or lesson is None:
+        raise NodeNotPlayable
+    return LessonLearnRead(
+        slug=lesson.slug,
+        title=lesson.title,
+        objectives=list(lesson.objectives),
+        cards=[_learn_card(LearnCard.model_validate(card)) for card in lesson.learn_cards],
+        theory=lesson.theory,
+    )
+
+
+def _learn_card(card: LearnCard) -> LearnCardRead:
+    return LearnCardRead(
+        title=card.title,
+        text=card.text,
+        formula=card.formula,
+        diagram=diagram_public(card.diagram) if card.diagram is not None else None,
+        example=(
+            LearnExampleRead(prompt=card.example.prompt, steps=list(card.example.steps))
+            if card.example is not None
+            else None
+        ),
     )
 
 

@@ -59,7 +59,7 @@ def _build(lesson: Lesson, exercise: Exercise, spec: dict[str, Any], state: dict
 
 def test_every_exercise_is_covered() -> None:
     assert _REPORT.ok
-    assert len(CASES) == 162
+    assert len(CASES) == 183
 
 
 @pytest.mark.parametrize(("lesson", "exercise"), CASES, ids=lambda case: getattr(case, "id", ""))
