@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 
 import { attemptTitle } from "@/components/lesson/attempt-title";
+import { Robot } from "@/components/mascot/robot";
 import { NewBadges } from "@/components/rewards/new-badges";
 import { AppText, Button, Card, Screen } from "@/components/ui";
 import { useLessonSummary } from "@/hooks/use-lesson-summary";
@@ -14,32 +15,46 @@ import type { ColorTokens } from "@/theme";
 
 type StatProps = {
   icon: ComponentProps<typeof Ionicons>["name"];
-  color: keyof ColorTokens;
+  color: "xp" | "primary";
   label: string;
   value: string;
   testID: string;
 };
 
+const STAT_LIP: Record<StatProps["color"], keyof ColorTokens> = { xp: "xpLip", primary: "primaryLip" };
+
+/** Tarjeta de una cifra con encabezado de color y relieve, como una ficha del juego. */
 function Stat({ icon, color, label, value, testID }: StatProps) {
   const theme = useTheme();
   return (
-    <Card
+    <View
       testID={testID}
-      borderTone={color}
-      style={{ flex: 1, minWidth: 140, alignItems: "center", gap: theme.spacing.xs }}
+      accessible
+      accessibilityLabel={`${label}: ${value}`}
+      style={{
+        flex: 1,
+        minWidth: 140,
+        overflow: "hidden",
+        borderRadius: theme.radii.lg,
+        borderWidth: theme.borders.thick,
+        borderColor: theme.colors[color],
+        borderBottomWidth: theme.sizes.cardLip,
+        borderBottomColor: theme.colors[STAT_LIP[color]],
+        backgroundColor: theme.colors.surface,
+      }}
     >
-      <View accessible accessibilityLabel={`${label}: ${value}`} style={{ alignItems: "center", gap: theme.spacing.xs }}>
-        <AppText variant="caption" color="textMuted">
-          {label}
+      <View style={{ backgroundColor: theme.colors[color], paddingVertical: theme.spacing.xs, alignItems: "center" }}>
+        <AppText variant="caption" color="textOnPrimary" style={{ fontFamily: theme.typography.bodyStrong.fontFamily }}>
+          {label.toUpperCase()}
         </AppText>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.xs }}>
-          <Ionicons name={icon} size={theme.sizes.iconMd} color={theme.colors[color]} />
-          <AppText variant="title" color={color}>
-            {value}
-          </AppText>
-        </View>
       </View>
-    </Card>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: theme.spacing.xs, padding: theme.spacing.md }}>
+        <Ionicons name={icon} size={theme.sizes.iconMd} color={theme.colors[color]} />
+        <AppText variant="title" color={color}>
+          {value}
+        </AppText>
+      </View>
+    </View>
   );
 }
 
@@ -91,7 +106,10 @@ export function SummaryView({ attemptId }: { attemptId: string }) {
   return (
     <Screen scroll footer={<Button label={t("summary.continue")} onPress={goNext} />}>
       <View style={{ alignItems: "center", gap: theme.spacing.sm, marginTop: theme.spacing.lg }}>
-        <Ionicons name="trophy" size={theme.sizes.iconLg * 2} color={theme.colors.accent} />
+        <View style={{ flexDirection: "row", alignItems: "flex-end", gap: theme.spacing.sm }}>
+          <Ionicons name="trophy" size={theme.sizes.iconLg * 2.5} color={theme.colors.xp} />
+          <Robot mood="celebrating" size={96} />
+        </View>
         <AppText variant="display" align="center" accessibilityRole="header">
           {t("summary.title")}
         </AppText>

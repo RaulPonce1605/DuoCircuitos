@@ -16,9 +16,10 @@ jest.mock("@/hooks/use-session", () => ({
 }));
 
 describe("pestañas", () => {
-  it("son las 5 del producto, en orden", () => {
+  it("son las 6 del producto, en orden", () => {
     expect(TAB_ROUTES.map((tab) => i18n.t(tab.titleKey))).toEqual([
       "Inicio",
+      "Asesor",
       "Desafíos",
       "Ligas",
       "Perfil",

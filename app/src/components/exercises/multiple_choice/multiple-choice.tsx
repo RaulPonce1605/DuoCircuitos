@@ -40,6 +40,10 @@ export function MultipleChoice({
                 borderRadius: theme.radii.md,
                 borderWidth: theme.borders.thick,
                 borderColor: isSelected ? theme.colors.primary : theme.colors.border,
+                // Relieve 3D: el labio de abajo se aplasta al presionar.
+                borderBottomWidth: pressed && !disabled ? theme.borders.thick : theme.sizes.lip,
+                borderBottomColor: isSelected ? theme.colors.primaryLip : theme.colors.surfaceLip,
+                marginTop: pressed && !disabled ? theme.sizes.lip - theme.borders.thick : 0,
                 backgroundColor: isSelected
                   ? theme.colors.primarySoft
                   : pressed

@@ -27,6 +27,14 @@ def reveals_solution(
     return bool(validator.solution_spans(validator.parse_spec(spec), state, text))
 
 
+def gives_answer(
+    exercise_type: str, spec: dict[str, Any], state: dict[str, Any], text: str
+) -> bool:
+    """Más permisivo que `reveals_solution`: nombrar el concepto no cuenta (lo usa el asesor)."""
+    validator = get_validator(exercise_type)
+    return bool(validator.answer_spans(validator.parse_spec(spec), state, text))
+
+
 def guard_output(
     raw: str | None,
     *,

@@ -144,6 +144,8 @@ para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisione
 - [x] **Alex** — Ejemplos resueltos paso a paso (timelapse) en unidad 1, serie y paralelo, LCK y LVK, estrella-delta y Thévenin
 - [x] **Alex** — Tarjetas "Aprende" para las demás lecciones
 - [x] **Alex** — Ejemplos resueltos para las demás unidades (nodos, mallas, superposición, RC, RL y CA)
+- [x] **R** — Asesor: pestaña de chat con la mascota que enseña según el avance del alumno (backend y app)
+- [x] **R** — Estilo visual de las referencias: tema oscuro, Nunito, botones y tarjetas con relieve 3D, nodos tipo moneda, cofre dibujado y mascota robot de huevo con monociclo
 
 ## El proyecto está terminado cuando
 

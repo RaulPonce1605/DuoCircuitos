@@ -1,27 +1,29 @@
-// Personajes de DuoCircuitos: robots vintage propios (docs/diseno/tokens.md, "Personajes").
+// Personajes de DuoCircuitos: robots de carcasa de huevo con visor y monociclo, dibujados en SVG
+// propio (docs/diseno/tokens.md, "Personajes").
 // La mascota es Volti; los demás hacen las preguntas de los ejercicios. Sus nombres viven en
 // i18n (`characters.<id>`). Los colores solo se editan aquí.
 
 export type CharacterId = "volti" | "ohmi" | "capi" | "indu" | "faradia";
 
-/** Forma de la cabeza y cuántas antenas tiene: así se distinguen aunque no se vea el color. */
+/** Proporción de la carcasa y cuántas antenas tiene: así se distinguen aunque no se vea el color.
+ * `square` es el huevo clásico de Volti; `round` más redondo, `tall` más alto y `wide` más ancho. */
 export type CharacterShape = {
   head: "square" | "round" | "tall" | "wide";
   antennas: 1 | 2;
 };
 
 export type CharacterColors = {
-  /** Carcasa de la cabeza y el cuerpo. */
+  /** Carcasa, parte iluminada (arriba a la izquierda). */
   body: string;
-  /** Sombra de la carcasa (orejas, cuello, brazos). */
+  /** Carcasa, parte en sombra; también las manos y el aro de la rueda. */
   bodyShade: string;
-  /** Pantalla de la cara. */
+  /** Visor oscuro de la cara. */
   face: string;
-  /** Ojos y boca, sobre la pantalla. */
+  /** Ojos luminosos sobre el visor. */
   features: string;
-  /** Punta de las antenas y mejillas. */
+  /** Foco de la antena y destellos. */
   glow: string;
-  /** Contorno de todo el dibujo. */
+  /** Brazos de cable, llanta y contornos. */
   outline: string;
 };
 
@@ -30,24 +32,24 @@ export type Character = { id: CharacterId; shape: CharacterShape; colors: Charac
 export const characters: Record<CharacterId, Character> = {
   volti: {
     id: "volti",
-    shape: { head: "square", antennas: 2 },
+    shape: { head: "square", antennas: 1 },
     colors: {
-      body: "#6C63E8",
-      bodyShade: "#4A3FD1",
-      face: "#E9F4FF",
-      features: "#1A1D33",
-      glow: "#FFC53D",
-      outline: "#2A2466",
+      body: "#FFF7E8",
+      bodyShade: "#B8AEFF",
+      face: "#2A1540",
+      features: "#FFFFFF",
+      glow: "#FF9F43",
+      outline: "#3B1D52",
     },
   },
   ohmi: {
     id: "ohmi",
     shape: { head: "round", antennas: 1 },
     colors: {
-      body: "#F08A3C",
-      bodyShade: "#C7631C",
-      face: "#FFF4E6",
-      features: "#3A1F0B",
+      body: "#FFF3E6",
+      bodyShade: "#FFB77A",
+      face: "#3A1F0B",
+      features: "#FFF4E0",
       glow: "#FF5C7A",
       outline: "#5A2C0C",
     },
@@ -56,10 +58,10 @@ export const characters: Record<CharacterId, Character> = {
     id: "capi",
     shape: { head: "tall", antennas: 2 },
     colors: {
-      body: "#20A889",
-      bodyShade: "#137A63",
-      face: "#E7FFF8",
-      features: "#0C2E26",
+      body: "#EFFFF6",
+      bodyShade: "#7FD9A6",
+      face: "#0C2E26",
+      features: "#EFFFF6",
       glow: "#B7F34D",
       outline: "#0D4A3C",
     },
@@ -68,10 +70,10 @@ export const characters: Record<CharacterId, Character> = {
     id: "indu",
     shape: { head: "wide", antennas: 1 },
     colors: {
-      body: "#E5539B",
-      bodyShade: "#B83677",
-      face: "#FFEFF7",
-      features: "#3B0C24",
+      body: "#FFF0F7",
+      bodyShade: "#F29CC4",
+      face: "#3B0C24",
+      features: "#FFEFF7",
       glow: "#7FD8FF",
       outline: "#5C1239",
     },
@@ -80,10 +82,10 @@ export const characters: Record<CharacterId, Character> = {
     id: "faradia",
     shape: { head: "round", antennas: 2 },
     colors: {
-      body: "#3E8FE0",
-      bodyShade: "#2569B0",
-      face: "#EEF7FF",
-      features: "#0D2440",
+      body: "#EEF7FF",
+      bodyShade: "#8EC2F5",
+      face: "#0D2440",
+      features: "#EEF7FF",
       glow: "#FFD166",
       outline: "#123A66",
     },

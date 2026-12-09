@@ -34,9 +34,12 @@ export function ProgressBar({ progress, accessibilityLabel, color = "primary" }:
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min: 0, max: 100, now: percent }}
       style={{
-        height: theme.sizes.progressBar,
+        height: theme.sizes.progressBar + theme.spacing.xs,
         borderRadius: theme.radii.pill,
         backgroundColor: theme.colors.surfaceMuted,
+        borderWidth: theme.borders.thin,
+        borderColor: theme.colors.border,
+        padding: theme.spacing.xxs,
         overflow: "hidden",
       }}
     >
@@ -50,7 +53,19 @@ export function ProgressBar({ progress, accessibilityLabel, color = "primary" }:
           },
           fillStyle,
         ]}
-      />
+      >
+        {/* Brillo de arriba: le da volumen al relleno. */}
+        <View
+          style={{
+            height: "35%",
+            marginTop: theme.spacing.xxs,
+            marginHorizontal: theme.spacing.sm,
+            borderRadius: theme.radii.pill,
+            backgroundColor: theme.colors.highlight,
+            opacity: 0.35,
+          }}
+        />
+      </Animated.View>
     </View>
   );
 }

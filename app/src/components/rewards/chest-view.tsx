@@ -2,6 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Pressable, View } from "react-native";
 
+import { ChestArt } from "@/components/rewards/chest-art";
 import { NewBadges } from "@/components/rewards/new-badges";
 import { AppText, Button, Card, Screen } from "@/components/ui";
 import { type ChestTarget, useOpenChest } from "@/hooks/use-chest";
@@ -47,12 +48,12 @@ export function ChestView({ target, onContinue }: Props) {
             accessibilityState={{ busy: open.isPending }}
             style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.94 : 1 }] })}
           >
-            <Ionicons name="gift" size={CHEST_ICON_SIZE} color={theme.colors.accent} />
+            <ChestArt size={CHEST_ICON_SIZE * 1.3} wiggle={!open.isPending} />
           </Pressable>
           {open.isPending ? (
             <ActivityIndicator color={theme.colors.accent} accessibilityLabel={t("chest.opening")} />
           ) : (
-            <AppText variant="subtitle" color="textMuted" align="center">
+            <AppText variant="subtitle" color="accent" align="center">
               {t("chest.tapToOpen")}
             </AppText>
           )}
@@ -70,27 +71,27 @@ export function ChestView({ target, onContinue }: Props) {
   return (
     <Screen scroll footer={<Button label={t("chest.continue")} onPress={onContinue} />}>
       <View style={{ alignItems: "center", gap: theme.spacing.sm, marginTop: theme.spacing.lg }}>
-        <Ionicons name="gift-outline" size={CHEST_ICON_SIZE / 2} color={theme.colors.accent} />
+        <ChestArt size={CHEST_ICON_SIZE * 0.8} open />
         <AppText variant="title" align="center" accessibilityRole="header">
           {t("chest.opened")}
         </AppText>
       </View>
       <View testID="chest-reward" accessibilityLiveRegion="polite" style={{ gap: theme.spacing.md }}>
-        <Card borderTone="xp" style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+        <Card borderTone="xp" lipTone="xpLip" style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
           <Ionicons name="flash" size={theme.sizes.iconLg} color={theme.colors.xp} />
           <AppText variant="title" color="xp">
             {t("chest.xp", { count: reward.xp })}
           </AppText>
         </Card>
         {reward.coins > 0 ? (
-          <Card borderTone="coins" style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+          <Card borderTone="coins" lipTone="xpLip" style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
             <Ionicons name="logo-bitcoin" size={theme.sizes.iconLg} color={theme.colors.coins} />
             <AppText variant="subtitle" color="coins">
               {t("chest.coins", { count: reward.coins })}
             </AppText>
           </Card>
         ) : null}
-        <Card borderTone="energy" style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+        <Card borderTone="energy" lipTone="energyLip" style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
           <Ionicons name="battery-charging" size={theme.sizes.iconLg} color={theme.colors.energy} />
           <AppText variant="subtitle" color="energy">
             {reward.energy > 0 ? t("chest.energy", { count: reward.energy }) : t("chest.noEnergy")}

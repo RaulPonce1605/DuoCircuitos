@@ -1,10 +1,12 @@
 import "@/i18n";
 
 import {
-  SpaceGrotesk_600SemiBold,
-  SpaceGrotesk_700Bold,
+  Nunito_600SemiBold,
+  Nunito_700Bold,
+  Nunito_800ExtraBold,
+  Nunito_900Black,
   useFonts,
-} from "@expo-google-fonts/space-grotesk";
+} from "@expo-google-fonts/nunito";
 import { QueryClientProvider } from "@tanstack/react-query";
 import * as SplashScreen from "expo-splash-screen";
 import { type ReactNode, useEffect, useState } from "react";
@@ -17,7 +19,12 @@ void SplashScreen.preventAutoHideAsync().catch(() => {
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
-  const [fontsLoaded, fontError] = useFonts({ SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold });
+  const [fontsLoaded, fontError] = useFonts({
+    Nunito_600SemiBold,
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
+    Nunito_900Black,
+  });
   const ready = fontsLoaded || fontError !== null;
 
   useEffect(() => {

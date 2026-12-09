@@ -5,6 +5,7 @@
   },
   "tabs": {
     "home": "Inicio",
+    "advisor": "Asesor",
     "challenges": "Desafíos",
     "leagues": "Ligas",
     "profile": "Perfil",
@@ -132,6 +133,48 @@
     "chartTitle": "{{title}} ({{unit}})",
     "value": "{{value}} {{unit}}",
     "barLabel": "{{label}}: {{value}}"
+  },
+  "advisor": {
+    "title": "Platica con tu asesor",
+    "online": "En línea · Analizando tu progreso",
+    "offline": "Sin IA · Solo diagnóstico",
+    "xp": "{{count}} EXP",
+    "loading": "Cargando lo que sé de ti",
+    "diagnosis": "Diagnóstico personal",
+    "accuracy": "Precisión: {{value}} %",
+    "noAccuracy": "Precisión: aún sin datos",
+    "headline": "Lo que sé de tu avance en {{unit}}",
+    "headlineStart": "Lo que sé de tu avance",
+    "strengths": "Vas muy bien en <b>{{topics}}</b>.",
+    "focus": "Tu oportunidad clave está en <b>{{topics}}</b>.",
+    "next": "Lo que sigue: <b>{{lesson}}</b>.",
+    "newStudent": "Todavía no tengo datos tuyos: termina tu primera lección y te digo en qué vas bien y qué reforzar.",
+    "allDone": "¡Terminaste todo el camino! Pregúntame lo que quieras repasar.",
+    "lessonsChip": "Lecciones: {{done}} de {{total}}",
+    "streakChip_one": "Racha: {{count}} día",
+    "streakChip_other": "Racha: {{count}} días",
+    "and": " y ",
+    "you": "Tú",
+    "greeting": "¡Hola, {{name}}! Soy {{mascot}}, tu asesor. Sé en qué vas y te enseño lo que te toca. ¿Qué quieres aprender hoy?",
+    "greetingOffline": "¡Hola, {{name}}! Ahora no puedo platicar porque el servidor no tiene la IA configurada, pero aquí arriba tienes lo que sé de tu avance.",
+    "blocked": "Eso se parece a la respuesta de un ejercicio que estás resolviendo. Usa “Pedir ayuda” dentro de la lección y te doy pistas sin quitarte el reto.",
+    "typing": "{{mascot}} está pensando…",
+    "suggestionsTitle": "Preguntas sugeridas para ti",
+    "suggest": {
+      "accuracy": "¿Cómo subo mi precisión?",
+      "next": "¿Qué voy a ver en {{lesson}}?",
+      "focus": "Explícame {{concept}} con un ejemplo",
+      "quiz": "Hazme una pregunta para practicar",
+      "plan": "¿Qué repaso hoy?"
+    },
+    "inputLabel": "Tu pregunta para el asesor",
+    "inputPlaceholder": "Pregúntale sobre circuitos, tips o errores...",
+    "send": "Enviar",
+    "clear": "Nueva conversación",
+    "remaining_one": "Te queda {{count}} mensaje esta hora.",
+    "remaining_other": "Te quedan {{count}} mensajes esta hora.",
+    "noMore": "Ya usaste todos los mensajes de esta hora. Vuelve en un rato.",
+    "unavailable": "El chat se activa cuando el servidor tiene configurado el proveedor de IA."
   },
   "tutor": {
     "title": "Ayuda paso a paso",
@@ -321,6 +364,9 @@
     "invalid_answer": "Esa respuesta no es válida para este ejercicio.",
     "tutor_rate_limited": "Pediste mucha ayuda en la última hora. Descansa un poco e intenta más tarde.",
     "tutor_exercise_limit": "Ya usaste toda la ayuda para este ejercicio.",
+    "advisor_unavailable": "El asesor no puede platicar ahora: el servidor no tiene la IA configurada.",
+    "advisor_failed": "No pude responderte esta vez. Inténtalo de nuevo en un momento.",
+    "advisor_rate_limited": "Ya usaste todos los mensajes de esta hora. Vuelve en un rato.",
     "not_enough_energy": "Te quedaste sin energía. Se recarga sola con el tiempo: vuelve en un rato.",
     "node_not_playable": "Este paso del camino no se juega: se abre.",
     "not_a_chest": "Ese paso del camino no es un cofre.",
@@ -471,7 +517,9 @@
       "happy": "{{name}} está feliz",
       "thinking": "{{name}} está pensando",
       "sad": "{{name}} está triste",
-      "celebrating": "{{name}} está celebrando"
+      "celebrating": "{{name}} está celebrando",
+      "love": "{{name}} está encantado",
+      "surprised": "{{name}} está sorprendido"
     }
   },
   "formula": {

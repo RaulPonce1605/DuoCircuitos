@@ -47,13 +47,19 @@ class MultipleChoiceValidator(ExerciseValidator[MultipleChoiceExercise]):
         self, spec: MultipleChoiceExercise, state: dict[str, Any], text: str
     ) -> list[tuple[int, int]]:
         """El texto de la opción correcta, o su letra/número en el orden mostrado ("la B")."""
+        return phrase_spans(text, spec.options[spec.correct]) + self.answer_spans(spec, state, text)
+
+    def answer_spans(
+        self, spec: MultipleChoiceExercise, state: dict[str, Any], text: str
+    ) -> list[tuple[int, int]]:
+        """Solo la letra o el número de la opción correcta: su texto es teoría del temario."""
         position = self._order(spec, state).index(spec.correct)
         upper = chr(ord("A") + position)
         # Después de "opción"/"inciso" la letra puede ir en minúscula; la "a" sola no, porque
         # es la preposición más común del español.
         any_case = upper if position == 0 else f"[{upper}{upper.lower()}]"
         number = position + 1
-        spans = phrase_spans(text, spec.options[spec.correct])
+        spans: list[tuple[int, int]] = []
         patterns = [
             # "opción B", "inciso b", "la respuesta es la b", "respuesta: (B)"
             r"(?i:(?<!\w)(?:opci[oó]n|inciso|letra|respuesta|alternativa)(?:\s+correcta)?"
