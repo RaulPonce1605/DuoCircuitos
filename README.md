@@ -59,6 +59,7 @@ Despliegue actual: app web en https://brave-beach-0aad2d70f.6.azurestaticapps.ne
 
 - La contraseña de la base y el `JWT_SECRET` se generan solos y se guardan en `infra/azure/.env` (no se versiona) y como secretos del Container App. Nunca en el repo.
 - Tutor y asesor con IA (opcional): agrega `LLM_PROVIDER`, `LLM_MODEL` y `LLM_API_KEY` a `infra/azure/.env` antes de correr el script; la llave se guarda como secreto del Container App.
+- Usuario demo con todo desbloqueado (opcional): agrega `SUPERUSER_EMAIL` y `SUPERUSER_PASSWORD` a `infra/azure/.env` y vuelve a correr el script; el backend lo crea al arrancar.
 - El script se puede volver a correr para publicar cambios: reutiliza los mismos recursos.
 - La app en el celular (Expo Go) usa la API desplegada con `EXPO_PUBLIC_API_URL=<URL de la API>` en `app/.env`.
 - Para dejar de pagar: `az group delete -n duocircuitos-rg --yes`

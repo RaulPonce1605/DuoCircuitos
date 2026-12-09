@@ -137,6 +137,11 @@ $envVars = @(
     "REFRESH_COOKIE_SECURE=true", "REFRESH_COOKIE_SAMESITE=none"
 )
 $secrets = @("pg-password=$($state.POSTGRES_PASSWORD)", "jwt-secret=$($state.JWT_SECRET)")
+# Superusuario de demo (todo desbloqueado): pon SUPERUSER_EMAIL y SUPERUSER_PASSWORD en infra/azure/.env
+if ($state.SUPERUSER_EMAIL -and $state.SUPERUSER_PASSWORD) {
+    $secrets += "superuser-password=$($state.SUPERUSER_PASSWORD)"
+    $envVars += "SUPERUSER_EMAIL=$($state.SUPERUSER_EMAIL)", "SUPERUSER_PASSWORD=secretref:superuser-password"
+}
 # Tutor y asesor con IA: opcional. Pon LLM_PROVIDER, LLM_MODEL y LLM_API_KEY en infra/azure/.env
 if ($state.LLM_API_KEY) {
     $secrets += "llm-api-key=$($state.LLM_API_KEY)"
