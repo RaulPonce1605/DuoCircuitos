@@ -36,32 +36,6 @@ ejercicios:
     pasos:
       - '$\frac{10^{-6}}{10^{-9}} = 10^3$'
 
-  - id: conv-02-tres-en-serie
-    tipo: numeric
-    enunciado: "Tres resistores en serie: {R1} kΩ, {R2} Ω y {R3} kΩ. ¿Cuál es la resistencia equivalente?"
-    parametros:
-      R1: { min: 1, max: 9, paso: 1 }
-      R2: { min: 100, max: 900, paso: 100 }
-      R3: { min: 0.5, max: 4.5, paso: 0.5 }
-    solucion: "R1 * 1000 + R2 + R3 * 1000"
-    unidad: Ω
-    tolerancia: { tipo: relativa, valor: 0.005 }
-    explicacion: "Se pasan los tres a ohms y se suman: en serie las resistencias se acumulan."
-    pistas:
-      - "Antes de sumar, todos deben estar en la misma unidad."
-      - "1 kΩ son 1000 Ω."
-    pasos:
-      - 'En ohms: $[[= R1 * 1000]] + [[R2]] + [[= R3 * 1000]]$'
-      - '$R_{eq} = [[= R1 * 1000 + R2 + R3 * 1000 | Ω]]$'
-    diagrama:
-      elementos:
-        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "[[R1]] kΩ" }
-        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "[[R2]] Ω" }
-        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [6, 0], etiqueta: "[[R3]] kΩ" }
-      nodos:
-        - { punto: [0, 0], etiqueta: "a" }
-        - { punto: [6, 0], etiqueta: "b" }
-
   - id: conv-02-paralelo-mixto
     tipo: numeric
     enunciado: "Un resistor de {R1} kΩ está en paralelo con uno de {R2} Ω. ¿Cuál es la resistencia equivalente?"
@@ -115,6 +89,31 @@ ejercicios:
         - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "Reloj" }
         - { id: w1, tipo: cable, desde: [2, 2], hasta: [0, 2] }
 
+  - id: conv-02-tres-en-serie
+    tipo: numeric
+    enunciado: "Tres resistores en serie: {R1} kΩ, {R2} Ω y {R3} kΩ. ¿Cuál es la resistencia equivalente?"
+    parametros:
+      R1: { min: 1, max: 9, paso: 1 }
+      R2: { min: 100, max: 900, paso: 100 }
+      R3: { min: 0.5, max: 4.5, paso: 0.5 }
+    solucion: "R1 * 1000 + R2 + R3 * 1000"
+    unidad: Ω
+    tolerancia: { tipo: relativa, valor: 0.005 }
+    explicacion: "Se pasan los tres a ohms y se suman: en serie las resistencias se acumulan."
+    pistas:
+      - "Antes de sumar, todos deben estar en la misma unidad."
+      - "1 kΩ son 1000 Ω."
+    pasos:
+      - 'En ohms: $[[= R1 * 1000]] + [[R2]] + [[= R3 * 1000]]$'
+      - '$R_{eq} = [[= R1 * 1000 + R2 + R3 * 1000 | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "[[R1]] kΩ" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "[[R2]] Ω" }
+        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [6, 0], etiqueta: "[[R3]] kΩ" }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [6, 0], etiqueta: "b" }
 ---
 
 Los prefijos sirven para escribir cómodo, pero en los cálculos hay que tener cuidado: **una fórmula solo da bien si todos los valores están en unidades compatibles**.

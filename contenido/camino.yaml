@@ -13,10 +13,11 @@ etapas:
         titulo: CD básica
         unidades:
           - id: u01-ley-de-ohm
-            titulo: Magnitudes y resistencia
+            titulo: Resistencias, fuentes y potencia
             nodos:
               - { tipo: leccion, leccion: ohm-01 }
               - { tipo: leccion, leccion: res-01 }
+              - { tipo: leccion, leccion: pot-00 }
               - { tipo: repaso }
               - { tipo: cofre }
               - { tipo: evaluacion }
@@ -41,10 +42,12 @@ etapas:
               - { tipo: evaluacion }
 
           - id: u07-conversiones
-            titulo: Conversión de unidades
+            titulo: Conversión de unidades y magnitudes
             nodos:
               - { tipo: leccion, leccion: conv-01 }
               - { tipo: leccion, leccion: conv-02 }
+              - { tipo: leccion, leccion: mag-01 }
+              - { tipo: leccion, leccion: res-02 }
               - { tipo: repaso }
               - { tipo: cofre }
               - { tipo: evaluacion }

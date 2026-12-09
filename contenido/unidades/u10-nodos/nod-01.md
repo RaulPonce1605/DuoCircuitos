@@ -11,6 +11,63 @@ conceptos:
   - Voltaje de nodo
   - Ecuación de nodo
 ejercicios:
+  - id: nod-01-referencia
+    tipo: multiple_choice
+    enunciado: "En el análisis de nodos, ¿qué es el nodo de referencia?"
+    opciones:
+      - "El nodo con más corriente del circuito"
+      - "Un nodo al que se le asignan 0 V y contra el que se miden los demás"
+      - "El nodo donde está la fuente más grande"
+      - "Cualquier nodo que solo toque un elemento"
+    correcta: 1
+    explicacion: "El voltaje siempre se mide entre dos puntos. Se elige un nodo (casi siempre el que toca más elementos), se le asigna 0 V y todos los voltajes de nodo se miden contra él."
+    pistas:
+      - "Un voltaje siempre se mide entre dos puntos."
+      - "A ese nodo se le dibuja el símbolo de tierra."
+    pasos:
+      - 'Referencia: $V_{ref} = 0$; cada voltaje de nodo es $V_k - V_{ref}$'
+
+  - id: nod-01-incognitas
+    tipo: fill_pattern
+    enunciado: "En el análisis de nodos, las incógnitas que se resuelven son los ___ de nodo."
+    respuestas_aceptadas: ["voltajes", "voltaje", "potenciales", "tensiones"]
+    explicacion: "Se resuelven los voltajes de cada nodo respecto a la referencia. Con ellos, cualquier corriente sale de la Ley de Ohm."
+    pistas:
+      - "Es lo que se mide entre un nodo y la tierra."
+      - "Se mide en volts."
+    pasos:
+      - 'Incógnitas: $V_A, V_B, ...$; después $I = \frac{V_A - V_B}{R}$'
+
+  - id: nod-01-fuente-corriente
+    tipo: numeric
+    enunciado: "Una fuente de corriente de {Is} A entra al nodo A. De A a tierra hay R1 = {R1} Ω, y de A sale R2 = {R2} Ω hacia el positivo de una fuente de {V2} V (con su negativo en tierra). ¿Cuál es el voltaje del nodo A?"
+    parametros:
+      Is: { min: 0.5, max: 3, paso: 0.5 }
+      R1: { min: 4, max: 20, paso: 4 }
+      R2: { min: 2, max: 10, paso: 2 }
+      V2: { min: 5, max: 20, paso: 5 }
+    solucion: "(Is + V2 / R2) / (1 / R1 + 1 / R2)"
+    unidad: V
+    tolerancia: { tipo: relativa, valor: 0.02 }
+    explicacion: "La LCK en A dice que lo que entra (Is) es igual a lo que sale: VA/R1 + (VA − V2)/R2. Al despejar queda VA = (Is + V2/R2) / (1/R1 + 1/R2)."
+    pistas:
+      - "La corriente de la fuente de corriente ya la conoces: va directo a la ecuación."
+      - "Iguala la corriente que entra con las dos que salen de A."
+    pasos:
+      - 'LCK en A: $I_s = \frac{V_A}{R_1} + \frac{V_A - V_2}{R_2}$'
+      - '$V_A = \frac{I_s + V_2 / R_2}{1/R_1 + 1/R_2} = \frac{[[= Is + V2 / R2]]}{[[= 1 / R1 + 1 / R2]]} = [[= (Is + V2 / R2) / (1 / R1 + 1 / R2) | V]]$'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Is | A]]" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
+        - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: v2, tipo: fuente_voltaje, desde: [4, 2], hasta: [4, 0], etiqueta: "[[V2 | V]]" }
+        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
+        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [2, 0], etiqueta: "A" }
+
   - id: nod-01-dos-fuentes
     tipo: numeric
     enunciado: "Una fuente V1 = {V1} V llega al nodo A por R1 = {R1} Ω y otra fuente V2 = {V2} V llega al mismo nodo por R2 = {R2} Ω. De A a tierra hay R3 = {R3} Ω. Las dos fuentes tienen su negativo en tierra. ¿Cuál es el voltaje del nodo A?"
@@ -73,64 +130,6 @@ ejercicios:
         - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
       nodos:
         - { punto: [2, 0], etiqueta: "A" }
-
-  - id: nod-01-fuente-corriente
-    tipo: numeric
-    enunciado: "Una fuente de corriente de {Is} A entra al nodo A. De A a tierra hay R1 = {R1} Ω, y de A sale R2 = {R2} Ω hacia el positivo de una fuente de {V2} V (con su negativo en tierra). ¿Cuál es el voltaje del nodo A?"
-    parametros:
-      Is: { min: 0.5, max: 3, paso: 0.5 }
-      R1: { min: 4, max: 20, paso: 4 }
-      R2: { min: 2, max: 10, paso: 2 }
-      V2: { min: 5, max: 20, paso: 5 }
-    solucion: "(Is + V2 / R2) / (1 / R1 + 1 / R2)"
-    unidad: V
-    tolerancia: { tipo: relativa, valor: 0.02 }
-    explicacion: "La LCK en A dice que lo que entra (Is) es igual a lo que sale: VA/R1 + (VA − V2)/R2. Al despejar queda VA = (Is + V2/R2) / (1/R1 + 1/R2)."
-    pistas:
-      - "La corriente de la fuente de corriente ya la conoces: va directo a la ecuación."
-      - "Iguala la corriente que entra con las dos que salen de A."
-    pasos:
-      - 'LCK en A: $I_s = \frac{V_A}{R_1} + \frac{V_A - V_2}{R_2}$'
-      - '$V_A = \frac{I_s + V_2 / R_2}{1/R_1 + 1/R_2} = \frac{[[= Is + V2 / R2]]}{[[= 1 / R1 + 1 / R2]]} = [[= (Is + V2 / R2) / (1 / R1 + 1 / R2) | V]]$'
-    diagrama:
-      elementos:
-        - { id: i1, tipo: fuente_corriente, desde: [0, 2], hasta: [0, 0], etiqueta: "[[Is | A]]" }
-        - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
-        - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R1 = [[R1 | Ω]]" }
-        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "R2 = [[R2 | Ω]]" }
-        - { id: v2, tipo: fuente_voltaje, desde: [4, 2], hasta: [4, 0], etiqueta: "[[V2 | V]]" }
-        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
-        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-      nodos:
-        - { punto: [2, 0], etiqueta: "A" }
-
-  - id: nod-01-referencia
-    tipo: multiple_choice
-    enunciado: "En el análisis de nodos, ¿qué es el nodo de referencia?"
-    opciones:
-      - "El nodo con más corriente del circuito"
-      - "Un nodo al que se le asignan 0 V y contra el que se miden los demás"
-      - "El nodo donde está la fuente más grande"
-      - "Cualquier nodo que solo toque un elemento"
-    correcta: 1
-    explicacion: "El voltaje siempre se mide entre dos puntos. Se elige un nodo (casi siempre el que toca más elementos), se le asigna 0 V y todos los voltajes de nodo se miden contra él."
-    pistas:
-      - "Un voltaje siempre se mide entre dos puntos."
-      - "A ese nodo se le dibuja el símbolo de tierra."
-    pasos:
-      - 'Referencia: $V_{ref} = 0$; cada voltaje de nodo es $V_k - V_{ref}$'
-
-  - id: nod-01-incognitas
-    tipo: fill_pattern
-    enunciado: "En el análisis de nodos, las incógnitas que se resuelven son los ___ de nodo."
-    respuestas_aceptadas: ["voltajes", "voltaje", "potenciales", "tensiones"]
-    explicacion: "Se resuelven los voltajes de cada nodo respecto a la referencia. Con ellos, cualquier corriente sale de la Ley de Ohm."
-    pistas:
-      - "Es lo que se mide entre un nodo y la tierra."
-      - "Se mide en volts."
-    pasos:
-      - 'Incógnitas: $V_A, V_B, ...$; después $I = \frac{V_A - V_B}{R}$'
-
 ---
 
 El **análisis de nodos** organiza la Ley de Corrientes de Kirchhoff (LCK) para resolver cualquier circuito.

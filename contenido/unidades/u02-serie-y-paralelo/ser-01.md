@@ -10,6 +10,33 @@ conceptos:
   - Conexión en serie
   - Resistencia equivalente en serie
 ejercicios:
+  - id: ser-01-agregar-resistor
+    tipo: multiple_choice
+    enunciado: "A dos resistores en serie se les agrega un tercero, también en serie. ¿Qué pasa con la resistencia equivalente?"
+    opciones:
+      - "Se hace más grande"
+      - "Se hace más chica"
+      - "Se queda igual"
+      - "Se vuelve cero"
+    correcta: 0
+    explicacion: "En serie las resistencias se suman, así que cada resistor nuevo agrega su valor a la equivalente."
+    pistas:
+      - "¿Cómo se combinan las resistencias en serie?"
+      - "Si sumas un número positivo, ¿qué le pasa al total?"
+    pasos:
+      - 'Antes: $R_{eq} = R_1 + R_2$. Después: $R_{eq} = R_1 + R_2 + R_3$, que es mayor.'
+
+  - id: ser-01-mayor-que
+    tipo: fill_pattern
+    enunciado: "En serie, la resistencia equivalente siempre es ___ que cualquiera de los resistores que la forman."
+    respuestas_aceptadas: ["mayor", "más grande", "mas grande"]
+    explicacion: "La equivalente en serie es la suma de todas, así que siempre supera a cada una por separado."
+    pistas:
+      - "La equivalente en serie es una suma."
+      - "Compara una suma de números positivos con cada sumando."
+    pasos:
+      - '$R_{eq} = R_1 + R_2 > R_1$ y también $R_{eq} > R_2$'
+
   - id: ser-01-dos-en-serie
     tipo: numeric
     enunciado: "Entre las terminales a y b hay un resistor de {R1} Ω seguido de otro de {R2} Ω, uno detrás del otro. ¿Cuál es la resistencia equivalente?"
@@ -81,34 +108,6 @@ ejercicios:
       nodos:
         - { punto: [0, 0], etiqueta: "Req = [[RT | Ω]]" }
         - { punto: [4, 0], etiqueta: "b" }
-
-  - id: ser-01-agregar-resistor
-    tipo: multiple_choice
-    enunciado: "A dos resistores en serie se les agrega un tercero, también en serie. ¿Qué pasa con la resistencia equivalente?"
-    opciones:
-      - "Se hace más grande"
-      - "Se hace más chica"
-      - "Se queda igual"
-      - "Se vuelve cero"
-    correcta: 0
-    explicacion: "En serie las resistencias se suman, así que cada resistor nuevo agrega su valor a la equivalente."
-    pistas:
-      - "¿Cómo se combinan las resistencias en serie?"
-      - "Si sumas un número positivo, ¿qué le pasa al total?"
-    pasos:
-      - 'Antes: $R_{eq} = R_1 + R_2$. Después: $R_{eq} = R_1 + R_2 + R_3$, que es mayor.'
-
-  - id: ser-01-mayor-que
-    tipo: fill_pattern
-    enunciado: "En serie, la resistencia equivalente siempre es ___ que cualquiera de los resistores que la forman."
-    respuestas_aceptadas: ["mayor", "más grande", "mas grande"]
-    explicacion: "La equivalente en serie es la suma de todas, así que siempre supera a cada una por separado."
-    pistas:
-      - "La equivalente en serie es una suma."
-      - "Compara una suma de números positivos con cada sumando."
-    pasos:
-      - '$R_{eq} = R_1 + R_2 > R_1$ y también $R_{eq} > R_2$'
-
 ---
 
 Dos resistores están en **serie** cuando están uno detrás del otro y entre ellos no hay ninguna derivación: la corriente no tiene otro camino.

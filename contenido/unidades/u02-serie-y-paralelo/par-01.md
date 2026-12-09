@@ -11,35 +11,32 @@ conceptos:
   - Resistencia equivalente en paralelo
   - Producto entre suma
 ejercicios:
-  - id: par-01-dos-en-paralelo
-    tipo: numeric
-    enunciado: "Entre las terminales a y b se conectan dos resistores en paralelo: uno de {R1} Ω y otro de {R2} Ω. ¿Cuál es la resistencia equivalente?"
-    parametros:
-      R1: { min: 10, max: 60, paso: 10 }
-      R2: { min: 10, max: 60, paso: 10 }
-    solucion: "R1 * R2 / (R1 + R2)"
-    unidad: Ω
-    tolerancia: { tipo: relativa, valor: 0.02 }
-    explicacion: "Para dos resistores en paralelo, Req = (R1 · R2) / (R1 + R2). El resultado es menor que el más chico de los dos."
+  - id: par-01-menor
+    tipo: multiple_choice
+    enunciado: "Un resistor de 100 Ω se conecta en paralelo con uno de 1 kΩ. ¿Cómo es la resistencia equivalente?"
+    opciones:
+      - "Un poco menos de 100 Ω"
+      - "Entre 100 Ω y 1 kΩ"
+      - "Exactamente 1.1 kΩ"
+      - "Un poco más de 1 kΩ"
+    correcta: 0
+    explicacion: "En paralelo la equivalente siempre es menor que el resistor más chico. Aquí da 100 · 1000 / 1100 ≈ 90.9 Ω."
     pistas:
-      - "En paralelo la corriente tiene dos caminos: la oposición total baja."
-      - "Para dos resistores: producto entre suma."
+      - "Agregar un camino en paralelo nunca aumenta la oposición total."
+      - "Compara la equivalente con el resistor más chico."
     pasos:
-      - 'Producto entre suma: $R_{eq} = \frac{R_1 R_2}{R_1 + R_2}$'
-      - '$R_{eq} = \frac{[[R1]] \cdot [[R2]]}{[[R1]] + [[R2]]} = \frac{[[= R1 * R2]]}{[[= R1 + R2]]} = [[= R1 * R2 / (R1 + R2) | Ω]]$'
-    diagrama:
-      elementos:
-        - { id: w1, tipo: cable, desde: [0, 1], hasta: [1, 1] }
-        - { id: w2, tipo: cable, desde: [1, 1], hasta: [1, 0] }
-        - { id: w3, tipo: cable, desde: [1, 1], hasta: [1, 2] }
-        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1 = [[R1 | Ω]]" }
-        - { id: r2, tipo: resistor, desde: [1, 2], hasta: [3, 2], etiqueta: "R2 = [[R2 | Ω]]" }
-        - { id: w4, tipo: cable, desde: [3, 0], hasta: [3, 1] }
-        - { id: w5, tipo: cable, desde: [3, 2], hasta: [3, 1] }
-        - { id: w6, tipo: cable, desde: [3, 1], hasta: [4, 1] }
-      nodos:
-        - { punto: [0, 1], etiqueta: "a" }
-        - { punto: [4, 1], etiqueta: "b" }
+      - '$R_{eq} = \frac{100 \cdot 1000}{100 + 1000} \approx 90.9 \text{ }\Omega$, menos que 100 Ω.'
+
+  - id: par-01-mismo-voltaje
+    tipo: fill_pattern
+    enunciado: "Los resistores en paralelo están conectados entre los mismos dos nodos, así que todos tienen el mismo ___."
+    respuestas_aceptadas: ["voltaje", "potencial", "diferencia de potencial", "tensión", "tension"]
+    explicacion: "Si dos elementos comparten sus dos nodos, la diferencia de potencial entre sus extremos es la misma para los dos."
+    pistas:
+      - "Piensa en lo que se mide entre dos nodos."
+      - "Se mide con un voltímetro."
+    pasos:
+      - 'En paralelo: $V_{R1} = V_{R2}$'
 
   - id: par-01-iguales
     tipo: numeric
@@ -63,6 +60,36 @@ ejercicios:
         - { id: w3, tipo: cable, desde: [1, 1], hasta: [1, 2] }
         - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1 = [[R | Ω]]" }
         - { id: r2, tipo: resistor, desde: [1, 2], hasta: [3, 2], etiqueta: "R2 = [[R | Ω]]" }
+        - { id: w4, tipo: cable, desde: [3, 0], hasta: [3, 1] }
+        - { id: w5, tipo: cable, desde: [3, 2], hasta: [3, 1] }
+        - { id: w6, tipo: cable, desde: [3, 1], hasta: [4, 1] }
+      nodos:
+        - { punto: [0, 1], etiqueta: "a" }
+        - { punto: [4, 1], etiqueta: "b" }
+
+  - id: par-01-dos-en-paralelo
+    tipo: numeric
+    enunciado: "Entre las terminales a y b se conectan dos resistores en paralelo: uno de {R1} Ω y otro de {R2} Ω. ¿Cuál es la resistencia equivalente?"
+    parametros:
+      R1: { min: 10, max: 60, paso: 10 }
+      R2: { min: 10, max: 60, paso: 10 }
+    solucion: "R1 * R2 / (R1 + R2)"
+    unidad: Ω
+    tolerancia: { tipo: relativa, valor: 0.02 }
+    explicacion: "Para dos resistores en paralelo, Req = (R1 · R2) / (R1 + R2). El resultado es menor que el más chico de los dos."
+    pistas:
+      - "En paralelo la corriente tiene dos caminos: la oposición total baja."
+      - "Para dos resistores: producto entre suma."
+    pasos:
+      - 'Producto entre suma: $R_{eq} = \frac{R_1 R_2}{R_1 + R_2}$'
+      - '$R_{eq} = \frac{[[R1]] \cdot [[R2]]}{[[R1]] + [[R2]]} = \frac{[[= R1 * R2]]}{[[= R1 + R2]]} = [[= R1 * R2 / (R1 + R2) | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: w1, tipo: cable, desde: [0, 1], hasta: [1, 1] }
+        - { id: w2, tipo: cable, desde: [1, 1], hasta: [1, 0] }
+        - { id: w3, tipo: cable, desde: [1, 1], hasta: [1, 2] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [1, 2], hasta: [3, 2], etiqueta: "R2 = [[R2 | Ω]]" }
         - { id: w4, tipo: cable, desde: [3, 0], hasta: [3, 1] }
         - { id: w5, tipo: cable, desde: [3, 2], hasta: [3, 1] }
         - { id: w6, tipo: cable, desde: [3, 1], hasta: [4, 1] }
@@ -95,34 +122,6 @@ ejercicios:
         - { id: r2, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R2 = [[R2 | Ω]]" }
         - { id: w3, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w4, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: par-01-menor
-    tipo: multiple_choice
-    enunciado: "Un resistor de 100 Ω se conecta en paralelo con uno de 1 kΩ. ¿Cómo es la resistencia equivalente?"
-    opciones:
-      - "Un poco menos de 100 Ω"
-      - "Entre 100 Ω y 1 kΩ"
-      - "Exactamente 1.1 kΩ"
-      - "Un poco más de 1 kΩ"
-    correcta: 0
-    explicacion: "En paralelo la equivalente siempre es menor que el resistor más chico. Aquí da 100 · 1000 / 1100 ≈ 90.9 Ω."
-    pistas:
-      - "Agregar un camino en paralelo nunca aumenta la oposición total."
-      - "Compara la equivalente con el resistor más chico."
-    pasos:
-      - '$R_{eq} = \frac{100 \cdot 1000}{100 + 1000} \approx 90.9 \text{ }\Omega$, menos que 100 Ω.'
-
-  - id: par-01-mismo-voltaje
-    tipo: fill_pattern
-    enunciado: "Los resistores en paralelo están conectados entre los mismos dos nodos, así que todos tienen el mismo ___."
-    respuestas_aceptadas: ["voltaje", "potencial", "diferencia de potencial", "tensión", "tension"]
-    explicacion: "Si dos elementos comparten sus dos nodos, la diferencia de potencial entre sus extremos es la misma para los dos."
-    pistas:
-      - "Piensa en lo que se mide entre dos nodos."
-      - "Se mide con un voltímetro."
-    pasos:
-      - 'En paralelo: $V_{R1} = V_{R2}$'
-
 ---
 
 Dos resistores están en **paralelo** cuando sus dos extremos están conectados a los **mismos dos nodos**. La corriente llega a un nodo, se reparte entre los dos caminos y se vuelve a juntar en el otro.

@@ -11,6 +11,29 @@ conceptos:
   - Corriente de Norton
   - Máxima transferencia de potencia
 ejercicios:
+  - id: thev-02-carga-maxima
+    tipo: multiple_choice
+    enunciado: "¿Con qué resistencia de carga RL recibe la máxima potencia un circuito cuya resistencia de Thévenin es Rth?"
+    opciones:
+      - "RL = 0"
+      - "RL = Rth"
+      - "RL = 2 · Rth"
+      - "RL lo más grande posible"
+    correcta: 1
+    explicacion: "Con RL muy pequeña pasa mucha corriente pero casi no cae voltaje en la carga; con RL muy grande cae mucho voltaje pero casi no pasa corriente. El punto medio óptimo es RL = Rth."
+    pistas:
+      - "Si RL = 0 no cae voltaje en la carga, y si RL es enorme casi no pasa corriente."
+      - "El óptimo está en un punto intermedio que depende solo del circuito que alimenta la carga."
+
+  - id: thev-02-norton-paralelo
+    tipo: fill_pattern
+    enunciado: "En el equivalente de Norton, la fuente de corriente IN va en ___ con la resistencia RN."
+    respuestas_aceptadas: ["paralelo"]
+    explicacion: "El equivalente de Norton es una fuente de corriente IN en paralelo con RN, mientras que el de Thévenin es una fuente de voltaje en serie con Rth."
+    pistas:
+      - "En el equivalente de Thévenin, la fuente y la resistencia van en serie; en el de Norton, no."
+      - "La fuente de corriente y RN están conectadas entre los mismos dos nodos, a y b."
+
   - id: thev-02-corriente-norton
     tipo: numeric
     enunciado: "Un circuito tiene un equivalente de Thévenin con Vth = {Vth} V y Rth = {Rth} Ω. ¿Cuánto vale la corriente de Norton?"
@@ -88,29 +111,6 @@ ejercicios:
     pistas:
       - "Para calcular Rth, primero apaga la fuente de corriente."
       - "Una fuente de corriente apagada es un circuito abierto: ¿qué resistores quedan en el camino entre a y b?"
-
-  - id: thev-02-carga-maxima
-    tipo: multiple_choice
-    enunciado: "¿Con qué resistencia de carga RL recibe la máxima potencia un circuito cuya resistencia de Thévenin es Rth?"
-    opciones:
-      - "RL = 0"
-      - "RL = Rth"
-      - "RL = 2 · Rth"
-      - "RL lo más grande posible"
-    correcta: 1
-    explicacion: "Con RL muy pequeña pasa mucha corriente pero casi no cae voltaje en la carga; con RL muy grande cae mucho voltaje pero casi no pasa corriente. El punto medio óptimo es RL = Rth."
-    pistas:
-      - "Si RL = 0 no cae voltaje en la carga, y si RL es enorme casi no pasa corriente."
-      - "El óptimo está en un punto intermedio que depende solo del circuito que alimenta la carga."
-
-  - id: thev-02-norton-paralelo
-    tipo: fill_pattern
-    enunciado: "En el equivalente de Norton, la fuente de corriente IN va en ___ con la resistencia RN."
-    respuestas_aceptadas: ["paralelo"]
-    explicacion: "El equivalente de Norton es una fuente de corriente IN en paralelo con RN, mientras que el de Thévenin es una fuente de voltaje en serie con Rth."
-    pistas:
-      - "En el equivalente de Thévenin, la fuente y la resistencia van en serie; en el de Norton, no."
-      - "La fuente de corriente y RN están conectadas entre los mismos dos nodos, a y b."
 ---
 
 El **equivalente de Norton** representa el mismo circuito que el de Thévenin, pero con una **fuente de corriente IN en paralelo** con una resistencia RN. Los dos equivalentes son intercambiables.

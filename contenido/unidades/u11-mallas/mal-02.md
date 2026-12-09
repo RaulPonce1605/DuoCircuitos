@@ -9,6 +9,33 @@ conceptos:
   - Fuente dependiente en una malla
   - Variable de control
 ejercicios:
+  - id: mal-02-ecuacion-extra
+    tipo: multiple_choice
+    enunciado: "Al resolver por mallas un circuito con una fuente dependiente, ¿qué ecuación se agrega a las de malla?"
+    opciones:
+      - "Una que escribe la variable de control en términos de las corrientes de malla"
+      - "Una LCK en cada nodo del circuito"
+      - "Ninguna: la fuente dependiente se apaga"
+      - "Una que iguala la fuente dependiente a cero"
+    correcta: 0
+    explicacion: "La fuente dependiente agrega una incógnita (su variable de control). Para cerrar el sistema se escribe esa variable con las corrientes de malla, por ejemplo Vx = (I1 − I2)·R."
+    pistas:
+      - "La fuente dependiente trae una magnitud nueva al problema."
+      - "Hay que expresarla con las incógnitas que ya tienes."
+    pasos:
+      - 'Ejemplo: si $V_x$ es el voltaje de un resistor compartido, $V_x = (I_1 - I_2) R$'
+
+  - id: mal-02-unidad-r
+    tipo: fill_pattern
+    enunciado: "En una fuente de voltaje controlada por corriente de valor r · I, la constante r se mide en ___."
+    respuestas_aceptadas: ["ohms", "ohm", "ohmios", "Ω"]
+    explicacion: "r · I debe dar volts. Como I está en amperes, r tiene unidades de V/A, que son ohms."
+    pistas:
+      - "El resultado de r · I tiene que estar en volts."
+      - "¿Qué unidad resulta de dividir volts entre amperes?"
+    pasos:
+      - '$[r] = \frac{\text{V}}{\text{A}}$'
+
   - id: mal-02-una-malla
     tipo: numeric
     enunciado: "Una sola malla tiene una fuente de {Vs} V, R1 = {R1} Ω, R2 = {R2} Ω y una fuente de voltaje dependiente que se opone a la corriente con un valor de {r} · I (r en ohms), donde I es la corriente de la malla. ¿Cuánto vale I?"
@@ -89,34 +116,6 @@ ejercicios:
         - { id: h1, tipo: fuente_voltaje_dependiente, desde: [4, 2], hasta: [4, 0], etiqueta: "[[r]] · I1" }
         - { id: w1, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: mal-02-ecuacion-extra
-    tipo: multiple_choice
-    enunciado: "Al resolver por mallas un circuito con una fuente dependiente, ¿qué ecuación se agrega a las de malla?"
-    opciones:
-      - "Una que escribe la variable de control en términos de las corrientes de malla"
-      - "Una LCK en cada nodo del circuito"
-      - "Ninguna: la fuente dependiente se apaga"
-      - "Una que iguala la fuente dependiente a cero"
-    correcta: 0
-    explicacion: "La fuente dependiente agrega una incógnita (su variable de control). Para cerrar el sistema se escribe esa variable con las corrientes de malla, por ejemplo Vx = (I1 − I2)·R."
-    pistas:
-      - "La fuente dependiente trae una magnitud nueva al problema."
-      - "Hay que expresarla con las incógnitas que ya tienes."
-    pasos:
-      - 'Ejemplo: si $V_x$ es el voltaje de un resistor compartido, $V_x = (I_1 - I_2) R$'
-
-  - id: mal-02-unidad-r
-    tipo: fill_pattern
-    enunciado: "En una fuente de voltaje controlada por corriente de valor r · I, la constante r se mide en ___."
-    respuestas_aceptadas: ["ohms", "ohm", "ohmios", "Ω"]
-    explicacion: "r · I debe dar volts. Como I está en amperes, r tiene unidades de V/A, que son ohms."
-    pistas:
-      - "El resultado de r · I tiene que estar en volts."
-      - "¿Qué unidad resulta de dividir volts entre amperes?"
-    pasos:
-      - '$[r] = \frac{\text{V}}{\text{A}}$'
-
 ---
 
 Las fuentes dependientes de voltaje se incluyen en las ecuaciones de malla como cualquier otra fuente: con signo positivo si empujan a favor de la corriente de malla y negativo si se oponen.

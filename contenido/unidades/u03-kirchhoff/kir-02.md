@@ -12,6 +12,49 @@ conceptos:
   - Análisis de mallas
   - Corriente de malla
 ejercicios:
+  - id: kir-02-numero-ecuaciones
+    tipo: multiple_choice
+    enunciado: "Un circuito tiene 4 nodos. ¿Cuántas ecuaciones de nodo se necesitan para resolverlo?"
+    opciones:
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    correcta: 1
+    explicacion: "Se elige un nodo como referencia (0 V). Quedan 4 − 1 = 3 voltajes desconocidos, así que se necesitan 3 ecuaciones."
+    pistas:
+      - "No todos los nodos tienen un voltaje desconocido."
+      - "Uno de los nodos se usa como referencia y vale 0 V."
+
+  - id: kir-02-ley-nodos
+    tipo: fill_pattern
+    enunciado: "En el análisis de nodos se aplica la Ley de ___ de Kirchhoff en cada nodo."
+    respuestas_aceptadas: ["corrientes", "corriente"]
+    explicacion: "En el análisis de nodos se escribe LCK (Ley de Corrientes) en cada nodo; en el de mallas se escribe LVK (Ley de Voltajes) en cada malla."
+    pistas:
+      - "En un nodo se juntan varias ramas: ¿qué magnitud entra y sale por ellas?"
+      - "Es la ley que dice que lo que entra a un nodo tiene que salir."
+
+  - id: kir-02-diagrama-malla
+    tipo: circuit_diagram
+    enunciado: "Toca los tres elementos que forman la malla de la izquierda."
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R2" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
+        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [6, 0], etiqueta: "R3" }
+        - { id: v2, tipo: fuente_voltaje, desde: [6, 0], hasta: [6, 2], etiqueta: "V2" }
+        - { id: w3, tipo: cable, desde: [6, 2], hasta: [3, 2] }
+        - { id: w4, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+    correctos: [v1, r1, r2]
+    explicacion: "Una malla es un camino cerrado que no tiene otro camino cerrado adentro. La de la izquierda pasa por la fuente de la izquierda, por R1 y regresa por R2, que es la rama que comparten las dos mallas."
+    pistas:
+      - "Una malla es un camino cerrado del circuito que no encierra a otro."
+      - "La rama del centro pertenece a las dos mallas."
+
   - id: kir-02-voltaje-nodo
     tipo: numeric
     enunciado: "Una fuente de {Vs} V alimenta el nodo A a través de R1 = {R1} Ω. Desde A bajan a tierra R2 = {R2} Ω y R3 = {R3} Ω. ¿Cuál es el voltaje del nodo A?"
@@ -103,50 +146,6 @@ ejercicios:
     pistas:
       - "Asigna una corriente de malla I1 e I2, las dos en sentido horario, y plantea LVK en cada malla."
       - "Por R2 pasan las dos corrientes de malla en sentidos opuestos, así que su corriente es I1 − I2."
-
-  - id: kir-02-numero-ecuaciones
-    tipo: multiple_choice
-    enunciado: "Un circuito tiene 4 nodos. ¿Cuántas ecuaciones de nodo se necesitan para resolverlo?"
-    opciones:
-      - "2"
-      - "3"
-      - "4"
-      - "5"
-    correcta: 1
-    explicacion: "Se elige un nodo como referencia (0 V). Quedan 4 − 1 = 3 voltajes desconocidos, así que se necesitan 3 ecuaciones."
-    pistas:
-      - "No todos los nodos tienen un voltaje desconocido."
-      - "Uno de los nodos se usa como referencia y vale 0 V."
-
-  - id: kir-02-ley-nodos
-    tipo: fill_pattern
-    enunciado: "En el análisis de nodos se aplica la Ley de ___ de Kirchhoff en cada nodo."
-    respuestas_aceptadas: ["corrientes", "corriente"]
-    explicacion: "En el análisis de nodos se escribe LCK (Ley de Corrientes) en cada nodo; en el de mallas se escribe LVK (Ley de Voltajes) en cada malla."
-    pistas:
-      - "En un nodo se juntan varias ramas: ¿qué magnitud entra y sale por ellas?"
-      - "Es la ley que dice que lo que entra a un nodo tiene que salir."
-
-  - id: kir-02-diagrama-malla
-    tipo: circuit_diagram
-    enunciado: "Toca los tres elementos que forman la malla de la izquierda."
-    diagrama:
-      elementos:
-        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1" }
-        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
-        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1" }
-        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R2" }
-        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
-        - { id: r3, tipo: resistor, desde: [4, 0], hasta: [6, 0], etiqueta: "R3" }
-        - { id: v2, tipo: fuente_voltaje, desde: [6, 0], hasta: [6, 2], etiqueta: "V2" }
-        - { id: w3, tipo: cable, desde: [6, 2], hasta: [3, 2] }
-        - { id: w4, tipo: cable, desde: [3, 2], hasta: [0, 2] }
-    correctos: [v1, r1, r2]
-    explicacion: "Una malla es un camino cerrado que no tiene otro camino cerrado adentro. La de la izquierda pasa por la fuente de la izquierda, por R1 y regresa por R2, que es la rama que comparten las dos mallas."
-    pistas:
-      - "Una malla es un camino cerrado del circuito que no encierra a otro."
-      - "La rama del centro pertenece a las dos mallas."
-
 ---
 
 El **análisis de nodos** y el **análisis de mallas** son métodos ordenados para resolver circuitos que no se reducen solo con serie y paralelo. En los dos se obtiene un sistema de ecuaciones.

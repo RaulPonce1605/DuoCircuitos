@@ -9,6 +9,33 @@ conceptos:
   - Thévenin con fuentes dependientes
   - Corriente de corto circuito
 ejercicios:
+  - id: thev-03-metodo
+    tipo: multiple_choice
+    enunciado: "Un circuito tiene una fuente dependiente y una independiente. ¿Cómo se obtiene su resistencia de Thévenin?"
+    opciones:
+      - "Apagando las dos fuentes y reduciendo resistores"
+      - "Apagando solo la dependiente"
+      - "Dividiendo el voltaje en abierto entre la corriente en corto, sin apagar la dependiente"
+      - "Sumando todas las resistencias del circuito"
+    correcta: 2
+    explicacion: "La fuente dependiente depende del propio circuito, así que no se puede apagar. Se usa Rth = Vth / IN, o se apagan solo las independientes y se conecta una fuente de prueba entre a y b."
+    pistas:
+      - "Las fuentes dependientes nunca se apagan."
+      - "Piensa en el voltaje en abierto y la corriente en corto."
+    pasos:
+      - '$R_{th} = \frac{V_{oc}}{I_{sc}}$'
+
+  - id: thev-03-no-apagar
+    tipo: fill_pattern
+    enunciado: "Al calcular la resistencia de Thévenin, las fuentes dependientes nunca se ___."
+    respuestas_aceptadas: ["apagan", "anulan", "eliminan", "quitan"]
+    explicacion: "Su valor lo fija una variable del circuito; si se quitaran, el circuito cambiaría. Solo las fuentes independientes se pueden apagar."
+    pistas:
+      - "A las fuentes independientes sí se les hace esto para calcular Rth."
+      - "Es lo contrario de encenderlas."
+    pasos:
+      - 'Independientes: se apagan. Dependientes: se quedan.'
+
   - id: thev-03-vth
     tipo: numeric
     enunciado: "Una fuente de {Vs} V alimenta la terminal a por R1 = {R1} Ω. Entre a y b hay una fuente de corriente dependiente que lleva {g} · Vab de a hacia b (g en A/V). ¿Cuánto vale el voltaje de Thévenin entre a y b?"
@@ -90,34 +117,6 @@ ejercicios:
         - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "Rth = [[Rth | Ω]]" }
         - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "RL = [[RL | Ω]]" }
         - { id: w1, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: thev-03-metodo
-    tipo: multiple_choice
-    enunciado: "Un circuito tiene una fuente dependiente y una independiente. ¿Cómo se obtiene su resistencia de Thévenin?"
-    opciones:
-      - "Apagando las dos fuentes y reduciendo resistores"
-      - "Apagando solo la dependiente"
-      - "Dividiendo el voltaje en abierto entre la corriente en corto, sin apagar la dependiente"
-      - "Sumando todas las resistencias del circuito"
-    correcta: 2
-    explicacion: "La fuente dependiente depende del propio circuito, así que no se puede apagar. Se usa Rth = Vth / IN, o se apagan solo las independientes y se conecta una fuente de prueba entre a y b."
-    pistas:
-      - "Las fuentes dependientes nunca se apagan."
-      - "Piensa en el voltaje en abierto y la corriente en corto."
-    pasos:
-      - '$R_{th} = \frac{V_{oc}}{I_{sc}}$'
-
-  - id: thev-03-no-apagar
-    tipo: fill_pattern
-    enunciado: "Al calcular la resistencia de Thévenin, las fuentes dependientes nunca se ___."
-    respuestas_aceptadas: ["apagan", "anulan", "eliminan", "quitan"]
-    explicacion: "Su valor lo fija una variable del circuito; si se quitaran, el circuito cambiaría. Solo las fuentes independientes se pueden apagar."
-    pistas:
-      - "A las fuentes independientes sí se les hace esto para calcular Rth."
-      - "Es lo contrario de encenderlas."
-    pasos:
-      - 'Independientes: se apagan. Dependientes: se quedan.'
-
 ---
 
 Cuando el circuito tiene **fuentes dependientes**, el equivalente de Thévenin sigue siendo una fuente $V_{th}$ en serie con $R_{th}$, pero la forma de calcular $R_{th}$ cambia.

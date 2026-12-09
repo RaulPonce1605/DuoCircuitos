@@ -12,6 +12,29 @@ conceptos:
   - Ley de Voltajes de Kirchhoff (LVK)
   - Conservación de la carga y de la energía
 ejercicios:
+  - id: kir-01-principio-lck
+    tipo: multiple_choice
+    enunciado: "¿En qué principio físico se basa la Ley de Corrientes de Kirchhoff?"
+    opciones:
+      - "Conservación de la energía"
+      - "Conservación de la carga"
+      - "Ley de Ohm"
+      - "Conservación del momento"
+    correcta: 1
+    explicacion: "La corriente es carga en movimiento. Como la carga no se crea ni se destruye en un nodo, lo que entra debe salir. La LVK, en cambio, se basa en la conservación de la energía."
+    pistas:
+      - "La LCK habla de lo que entra y sale de un nodo."
+      - "¿Qué es lo que realmente fluye por los cables?"
+
+  - id: kir-01-lvk-suma
+    tipo: fill_pattern
+    enunciado: "La Ley de Voltajes de Kirchhoff dice que la suma de los voltajes alrededor de una malla cerrada es igual a ___."
+    respuestas_aceptadas: ["0", "cero", "0 V"]
+    explicacion: "Al recorrer una malla y regresar al punto de partida, el potencial vuelve a su valor inicial: la suma de subidas y caídas es 0."
+    pistas:
+      - "Recorre la malla y regresa al punto de partida: ¿cuánto cambió el potencial al final?"
+      - "Lo que suben las fuentes lo bajan los resistores."
+
   - id: kir-01-lck
     tipo: numeric
     enunciado: "A un nodo entran dos corrientes de {I1} A y {I2} A, y de él salen dos ramas. La corriente en una de las ramas de salida es de {I3} A. ¿Cuánta corriente sale por la otra rama?"
@@ -85,29 +108,6 @@ ejercicios:
     pistas:
       - "Plantea LVK recorriendo la malla en el sentido de la fuente mayor."
       - "Si las fuentes se oponen, el voltaje neto es la diferencia entre ellas."
-
-  - id: kir-01-principio-lck
-    tipo: multiple_choice
-    enunciado: "¿En qué principio físico se basa la Ley de Corrientes de Kirchhoff?"
-    opciones:
-      - "Conservación de la energía"
-      - "Conservación de la carga"
-      - "Ley de Ohm"
-      - "Conservación del momento"
-    correcta: 1
-    explicacion: "La corriente es carga en movimiento. Como la carga no se crea ni se destruye en un nodo, lo que entra debe salir. La LVK, en cambio, se basa en la conservación de la energía."
-    pistas:
-      - "La LCK habla de lo que entra y sale de un nodo."
-      - "¿Qué es lo que realmente fluye por los cables?"
-
-  - id: kir-01-lvk-suma
-    tipo: fill_pattern
-    enunciado: "La Ley de Voltajes de Kirchhoff dice que la suma de los voltajes alrededor de una malla cerrada es igual a ___."
-    respuestas_aceptadas: ["0", "cero", "0 V"]
-    explicacion: "Al recorrer una malla y regresar al punto de partida, el potencial vuelve a su valor inicial: la suma de subidas y caídas es 0."
-    pistas:
-      - "Recorre la malla y regresa al punto de partida: ¿cuánto cambió el potencial al final?"
-      - "Lo que suben las fuentes lo bajan los resistores."
 ---
 
 Un **nodo** es un punto donde se unen dos o más elementos. Una **malla** es un camino cerrado que no pasa dos veces por el mismo nodo.

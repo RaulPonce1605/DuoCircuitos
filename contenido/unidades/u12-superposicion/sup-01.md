@@ -11,6 +11,33 @@ conceptos:
   - Apagar una fuente
   - Circuito lineal
 ejercicios:
+  - id: sup-01-apagar-corriente
+    tipo: multiple_choice
+    enunciado: "Al aplicar superposición, ¿con qué se reemplaza una fuente de corriente independiente que se apaga?"
+    opciones:
+      - "Con un cable"
+      - "Con un circuito abierto"
+      - "Con un resistor de 1 Ω"
+      - "Con una fuente de voltaje de 0 V en paralelo"
+    correcta: 1
+    explicacion: "Apagar una fuente de corriente es hacer que entregue 0 A. Un elemento por el que no pasa corriente es un circuito abierto. (Una fuente de voltaje apagada, en cambio, da 0 V: es un corto.)"
+    pistas:
+      - "Apagarla es hacer que su corriente valga cero."
+      - "¿Qué elemento no deja pasar nada de corriente?"
+    pasos:
+      - '$I = 0$ siempre: equivale a quitar la rama.'
+
+  - id: sup-01-lineal
+    tipo: fill_pattern
+    enunciado: "El principio de superposición solo se puede usar en circuitos ___."
+    respuestas_aceptadas: ["lineales", "lineal"]
+    explicacion: "La superposición vale cuando la respuesta es proporcional a las fuentes, es decir, en circuitos con resistores, fuentes y elementos que cumplen esa propiedad."
+    pistas:
+      - "La respuesta debe ser proporcional a cada fuente."
+      - "Los resistores ideales cumplen esa propiedad: V es proporcional a I."
+    pasos:
+      - 'Si $x_1 \to y_1$ y $x_2 \to y_2$, entonces $x_1 + x_2 \to y_1 + y_2$'
+
   - id: sup-01-aporte-voltaje
     tipo: numeric
     enunciado: "Una fuente de {V} V llega al nodo A por R1 = {R1} Ω; de A a tierra hay R2 = {R2} Ω, y una fuente de corriente de {Is} A también entra al nodo A. Por superposición, ¿cuánto aporta solo la fuente de voltaje al voltaje del nodo A?"
@@ -103,34 +130,6 @@ ejercicios:
         - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
       nodos:
         - { punto: [2, 0], etiqueta: "A" }
-
-  - id: sup-01-apagar-corriente
-    tipo: multiple_choice
-    enunciado: "Al aplicar superposición, ¿con qué se reemplaza una fuente de corriente independiente que se apaga?"
-    opciones:
-      - "Con un cable"
-      - "Con un circuito abierto"
-      - "Con un resistor de 1 Ω"
-      - "Con una fuente de voltaje de 0 V en paralelo"
-    correcta: 1
-    explicacion: "Apagar una fuente de corriente es hacer que entregue 0 A. Un elemento por el que no pasa corriente es un circuito abierto. (Una fuente de voltaje apagada, en cambio, da 0 V: es un corto.)"
-    pistas:
-      - "Apagarla es hacer que su corriente valga cero."
-      - "¿Qué elemento no deja pasar nada de corriente?"
-    pasos:
-      - '$I = 0$ siempre: equivale a quitar la rama.'
-
-  - id: sup-01-lineal
-    tipo: fill_pattern
-    enunciado: "El principio de superposición solo se puede usar en circuitos ___."
-    respuestas_aceptadas: ["lineales", "lineal"]
-    explicacion: "La superposición vale cuando la respuesta es proporcional a las fuentes, es decir, en circuitos con resistores, fuentes y elementos que cumplen esa propiedad."
-    pistas:
-      - "La respuesta debe ser proporcional a cada fuente."
-      - "Los resistores ideales cumplen esa propiedad: V es proporcional a I."
-    pasos:
-      - 'Si $x_1 \to y_1$ y $x_2 \to y_2$, entonces $x_1 + x_2 \to y_1 + y_2$'
-
 ---
 
 El **principio de superposición** dice que, en un circuito con varias fuentes independientes, cualquier voltaje o corriente es la **suma de los aportes** de cada fuente actuando sola.

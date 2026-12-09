@@ -10,6 +10,22 @@ conceptos:
   - Voltaje por resistor
   - Regreso desde la equivalente
 ejercicios:
+  - id: ohm-04-quitar-rama
+    tipo: multiple_choice
+    enunciado: "Una fuente ideal alimenta dos resistores en paralelo. Si se desconecta uno, ¿qué pasa con la corriente del otro?"
+    opciones:
+      - "Aumenta al doble"
+      - "Sigue siendo la misma"
+      - "Baja a la mitad"
+      - "Se vuelve cero"
+    correcta: 1
+    explicacion: "Cada rama de un paralelo tiene el voltaje de la fuente, que no cambia. Por eso la corriente de la rama que queda, V / R, tampoco cambia; solo baja la corriente total."
+    pistas:
+      - "¿Qué voltaje tiene cada rama antes y después?"
+      - "Aplica la Ley de Ohm a la rama que se queda."
+    pasos:
+      - 'Antes y después: $I_2 = \frac{V}{R_2}$'
+
   - id: ohm-04-serie
     tipo: numeric
     enunciado: "Una fuente de {V} V alimenta R1 = {R1} Ω y R2 = {R2} Ω en serie. ¿Cuál es el voltaje sobre R1?"
@@ -118,23 +134,6 @@ ejercicios:
         - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
         - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: ohm-04-quitar-rama
-    tipo: multiple_choice
-    enunciado: "Una fuente ideal alimenta dos resistores en paralelo. Si se desconecta uno, ¿qué pasa con la corriente del otro?"
-    opciones:
-      - "Aumenta al doble"
-      - "Sigue siendo la misma"
-      - "Baja a la mitad"
-      - "Se vuelve cero"
-    correcta: 1
-    explicacion: "Cada rama de un paralelo tiene el voltaje de la fuente, que no cambia. Por eso la corriente de la rama que queda, V / R, tampoco cambia; solo baja la corriente total."
-    pistas:
-      - "¿Qué voltaje tiene cada rama antes y después?"
-      - "Aplica la Ley de Ohm a la rama que se queda."
-    pasos:
-      - 'Antes y después: $I_2 = \frac{V}{R_2}$'
-
 ---
 
 Para conocer la corriente o el voltaje de **cada resistor**, primero se reduce el circuito hasta la equivalente y luego se **regresa** paso a paso.

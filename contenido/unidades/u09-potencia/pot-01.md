@@ -11,6 +11,33 @@ conceptos:
   - Potencia total
   - Balance de potencia
 ejercicios:
+  - id: pot-01-balance
+    tipo: multiple_choice
+    enunciado: "En un circuito con una sola fuente y varios resistores, ¿cómo se relaciona la potencia que entrega la fuente con la de los resistores?"
+    opciones:
+      - "Es igual a la suma de lo que disipan todos los resistores"
+      - "Es igual a lo que disipa el resistor más grande"
+      - "Es igual a lo que disipa el resistor más chico"
+      - "No tiene relación con los resistores"
+    correcta: 0
+    explicacion: "La energía se conserva: todo lo que entrega la fuente se convierte en calor en los resistores. Por eso P_fuente = P1 + P2 + … + Pn."
+    pistas:
+      - "Piensa en la conservación de la energía."
+      - "¿A dónde se va la energía que entrega la fuente?"
+    pasos:
+      - '$P_{fuente} = \text{Σ} P_k$'
+
+  - id: pot-01-unidad
+    tipo: fill_pattern
+    enunciado: "La potencia eléctrica se mide en ___, que equivalen a un joule por segundo."
+    respuestas_aceptadas: ["watts", "watt", "vatios", "vatio", "W"]
+    explicacion: "La unidad de potencia es el watt (W): 1 W = 1 J/s = 1 V · 1 A."
+    pistas:
+      - "Es la unidad que aparece en los focos y en los aparatos."
+      - "Su símbolo es una sola letra."
+    pasos:
+      - '$1 \text{ W} = 1 \frac{\text{J}}{\text{s}} = 1 \text{ V} \cdot 1 \text{ A}$'
+
   - id: pot-01-serie-r1
     tipo: numeric
     enunciado: "Una fuente de {V} V alimenta R1 = {R1} Ω y R2 = {R2} Ω en serie. ¿Qué potencia disipa R1?"
@@ -90,34 +117,6 @@ ejercicios:
         - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
         - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: pot-01-balance
-    tipo: multiple_choice
-    enunciado: "En un circuito con una sola fuente y varios resistores, ¿cómo se relaciona la potencia que entrega la fuente con la de los resistores?"
-    opciones:
-      - "Es igual a la suma de lo que disipan todos los resistores"
-      - "Es igual a lo que disipa el resistor más grande"
-      - "Es igual a lo que disipa el resistor más chico"
-      - "No tiene relación con los resistores"
-    correcta: 0
-    explicacion: "La energía se conserva: todo lo que entrega la fuente se convierte en calor en los resistores. Por eso P_fuente = P1 + P2 + … + Pn."
-    pistas:
-      - "Piensa en la conservación de la energía."
-      - "¿A dónde se va la energía que entrega la fuente?"
-    pasos:
-      - '$P_{fuente} = \text{Σ} P_k$'
-
-  - id: pot-01-unidad
-    tipo: fill_pattern
-    enunciado: "La potencia eléctrica se mide en ___, que equivalen a un joule por segundo."
-    respuestas_aceptadas: ["watts", "watt", "vatios", "vatio", "W"]
-    explicacion: "La unidad de potencia es el watt (W): 1 W = 1 J/s = 1 V · 1 A."
-    pistas:
-      - "Es la unidad que aparece en los focos y en los aparatos."
-      - "Su símbolo es una sola letra."
-    pasos:
-      - '$1 \text{ W} = 1 \frac{\text{J}}{\text{s}} = 1 \text{ V} \cdot 1 \text{ A}$'
-
 ---
 
 La **potencia** es la rapidez con la que un elemento convierte energía eléctrica en otra forma (calor, luz, movimiento). En un resistor hay tres formas equivalentes de calcularla:

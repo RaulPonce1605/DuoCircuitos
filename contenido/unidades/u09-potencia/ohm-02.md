@@ -11,6 +11,46 @@ conceptos:
   - Potencia eléctrica
   - Fórmulas de potencia
 ejercicios:
+  - id: ohm-02-potencia-doble-voltaje
+    tipo: multiple_choice
+    enunciado: "Si el voltaje sobre un resistor fijo se duplica, ¿qué pasa con la potencia que disipa?"
+    opciones:
+      - "Se queda igual"
+      - "Se duplica"
+      - "Se cuadruplica"
+      - "Se reduce a la mitad"
+    correcta: 2
+    explicacion: "Con P = V² / R y R fija: con el doble de voltaje, P' = (2V)² / R = 4 · V² / R = 4P. La potencia se multiplica por 4."
+    pistas:
+      - "Escribe la potencia en función del voltaje y la resistencia."
+      - "En P = V² / R, el voltaje está elevado al cuadrado."
+
+  - id: ohm-02-potencia-formula
+    tipo: fill_pattern
+    enunciado: "Completa la fórmula de la potencia eléctrica: P = V · ___"
+    respuestas_aceptadas: ["I", "corriente"]
+    explicacion: "La potencia es P = V · I: voltaje en volts por corriente en amperes da watts."
+    pistas:
+      - "Volts por esta magnitud dan watts."
+      - "Es la magnitud que se mide en amperes."
+
+  - id: ohm-02-diagrama-foco
+    tipo: circuit_diagram
+    enunciado: "En este circuito, ¿qué elemento convierte la energía eléctrica en luz? Tócalo."
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
+        - { id: f1, tipo: foco, desde: [4, 0], hasta: [4, 2], etiqueta: "F1" }
+        - { id: w3, tipo: cable, desde: [4, 2], hasta: [0, 2] }
+    correctos: [f1]
+    explicacion: "El foco convierte la energía eléctrica en luz (y algo de calor). El resistor la convierte en calor y la fuente es la que entrega la energía. La potencia de cada elemento es P = V · I."
+    pistas:
+      - "Piensa qué hace cada elemento con la energía que recibe."
+      - "Busca el símbolo de un círculo con una cruz adentro."
+
   - id: ohm-02-corriente
     tipo: numeric
     enunciado: "Un resistor de {R} Ω se conecta a una fuente de {V} V. ¿Qué corriente circula?"
@@ -56,20 +96,6 @@ ejercicios:
       - "Conoces la potencia y el voltaje, pero no la corriente."
       - "Usa la fórmula de potencia que relaciona P, V y R, y despeja R."
 
-  - id: ohm-02-potencia-doble-voltaje
-    tipo: multiple_choice
-    enunciado: "Si el voltaje sobre un resistor fijo se duplica, ¿qué pasa con la potencia que disipa?"
-    opciones:
-      - "Se queda igual"
-      - "Se duplica"
-      - "Se cuadruplica"
-      - "Se reduce a la mitad"
-    correcta: 2
-    explicacion: "Con P = V² / R y R fija: con el doble de voltaje, P' = (2V)² / R = 4 · V² / R = 4P. La potencia se multiplica por 4."
-    pistas:
-      - "Escribe la potencia en función del voltaje y la resistencia."
-      - "En P = V² / R, el voltaje está elevado al cuadrado."
-
   - id: ohm-02-potencia-corriente
     tipo: numeric
     enunciado: "Por un resistor de {R} kΩ circula una corriente de {I} mA. ¿Qué potencia disipa?"
@@ -92,33 +118,6 @@ ejercicios:
     pistas:
       - "Antes de calcular, pasa la corriente a amperes y la resistencia a ohms."
       - "Conoces la corriente y la resistencia: usa la forma de la potencia que solo tiene I y R."
-
-  - id: ohm-02-potencia-formula
-    tipo: fill_pattern
-    enunciado: "Completa la fórmula de la potencia eléctrica: P = V · ___"
-    respuestas_aceptadas: ["I", "corriente"]
-    explicacion: "La potencia es P = V · I: voltaje en volts por corriente en amperes da watts."
-    pistas:
-      - "Volts por esta magnitud dan watts."
-      - "Es la magnitud que se mide en amperes."
-
-  - id: ohm-02-diagrama-foco
-    tipo: circuit_diagram
-    enunciado: "En este circuito, ¿qué elemento convierte la energía eléctrica en luz? Tócalo."
-    diagrama:
-      elementos:
-        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1" }
-        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
-        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1" }
-        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
-        - { id: f1, tipo: foco, desde: [4, 0], hasta: [4, 2], etiqueta: "F1" }
-        - { id: w3, tipo: cable, desde: [4, 2], hasta: [0, 2] }
-    correctos: [f1]
-    explicacion: "El foco convierte la energía eléctrica en luz (y algo de calor). El resistor la convierte en calor y la fuente es la que entrega la energía. La potencia de cada elemento es P = V · I."
-    pistas:
-      - "Piensa qué hace cada elemento con la energía que recibe."
-      - "Busca el símbolo de un círculo con una cruz adentro."
-
 ---
 
 La **Ley de Ohm** dice que la corriente en un resistor es proporcional al voltaje aplicado: V = I · R. Si el voltaje sube, la corriente sube en la misma proporción; si la resistencia sube con el mismo voltaje, la corriente baja.

@@ -12,6 +12,50 @@ conceptos:
   - Resistencia de Thévenin
   - Apagar fuentes independientes
 ejercicios:
+  - id: thev-01-apagar-fuente
+    tipo: multiple_choice
+    enunciado: "Para calcular la resistencia de Thévenin, ¿con qué se reemplaza una fuente de voltaje independiente?"
+    opciones:
+      - "Con un corto circuito"
+      - "Con un circuito abierto"
+      - "Con un resistor del mismo valor"
+      - "Se deja igual"
+    correcta: 0
+    explicacion: "Apagar una fuente de voltaje es hacer que su voltaje valga 0 V, y el elemento con 0 V entre sus terminales sin importar la corriente es un corto circuito. Una fuente de corriente apagada, en cambio, es un circuito abierto."
+    pistas:
+      - "Apagar una fuente de voltaje significa que su voltaje vale 0 V."
+      - "¿Qué elemento tiene 0 V entre sus terminales, pase la corriente que pase?"
+
+  - id: thev-01-circuito-abierto
+    tipo: fill_pattern
+    enunciado: "El voltaje de Thévenin es el voltaje entre a y b con las terminales en circuito ___."
+    respuestas_aceptadas: ["abierto"]
+    explicacion: "Vth es el voltaje en circuito abierto: se mide entre a y b sin conectar ninguna carga, de modo que no sale corriente por las terminales."
+    pistas:
+      - "Vth se mide sin conectar ninguna carga entre a y b."
+      - "Sin carga, no circula corriente entre a y b."
+
+  - id: thev-01-diagrama-apagar
+    tipo: circuit_diagram
+    enunciado: "Para calcular la resistencia de Thévenin vista desde a y b, ¿qué elemento se reemplaza por un cable (un corto)? Tócalo."
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R2" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [5, 0] }
+        - { id: w3, tipo: cable, desde: [3, 2], hasta: [5, 2] }
+        - { id: w4, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+      nodos:
+        - { punto: [5, 0], etiqueta: "a" }
+        - { punto: [5, 2], etiqueta: "b" }
+    correctos: [v1]
+    explicacion: "Para Rth se apagan las fuentes independientes: una fuente de voltaje apagada vale 0 V, así que se reemplaza por un cable. Los resistores se quedan donde están."
+    pistas:
+      - "Para Rth se apagan las fuentes independientes."
+      - "Una fuente de voltaje apagada vale 0 V: ¿qué elemento tiene 0 V entre sus extremos?"
+
   - id: thev-01-voltaje
     tipo: numeric
     enunciado: "Una fuente de {Vs} V alimenta R1 = {R1} Ω en serie con R2 = {R2} Ω. Las terminales a y b están en los extremos de R2 y no hay nada conectado entre ellas. ¿Cuánto vale el voltaje de Thévenin?"
@@ -95,51 +139,6 @@ ejercicios:
     pistas:
       - "Dibuja el equivalente: una fuente Vth en serie con Rth, y la carga conectada a la salida."
       - "Rth y RL quedan en serie."
-
-  - id: thev-01-apagar-fuente
-    tipo: multiple_choice
-    enunciado: "Para calcular la resistencia de Thévenin, ¿con qué se reemplaza una fuente de voltaje independiente?"
-    opciones:
-      - "Con un corto circuito"
-      - "Con un circuito abierto"
-      - "Con un resistor del mismo valor"
-      - "Se deja igual"
-    correcta: 0
-    explicacion: "Apagar una fuente de voltaje es hacer que su voltaje valga 0 V, y el elemento con 0 V entre sus terminales sin importar la corriente es un corto circuito. Una fuente de corriente apagada, en cambio, es un circuito abierto."
-    pistas:
-      - "Apagar una fuente de voltaje significa que su voltaje vale 0 V."
-      - "¿Qué elemento tiene 0 V entre sus terminales, pase la corriente que pase?"
-
-  - id: thev-01-circuito-abierto
-    tipo: fill_pattern
-    enunciado: "El voltaje de Thévenin es el voltaje entre a y b con las terminales en circuito ___."
-    respuestas_aceptadas: ["abierto"]
-    explicacion: "Vth es el voltaje en circuito abierto: se mide entre a y b sin conectar ninguna carga, de modo que no sale corriente por las terminales."
-    pistas:
-      - "Vth se mide sin conectar ninguna carga entre a y b."
-      - "Sin carga, no circula corriente entre a y b."
-
-  - id: thev-01-diagrama-apagar
-    tipo: circuit_diagram
-    enunciado: "Para calcular la resistencia de Thévenin vista desde a y b, ¿qué elemento se reemplaza por un cable (un corto)? Tócalo."
-    diagrama:
-      elementos:
-        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "V1" }
-        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
-        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1" }
-        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R2" }
-        - { id: w2, tipo: cable, desde: [3, 0], hasta: [5, 0] }
-        - { id: w3, tipo: cable, desde: [3, 2], hasta: [5, 2] }
-        - { id: w4, tipo: cable, desde: [3, 2], hasta: [0, 2] }
-      nodos:
-        - { punto: [5, 0], etiqueta: "a" }
-        - { punto: [5, 2], etiqueta: "b" }
-    correctos: [v1]
-    explicacion: "Para Rth se apagan las fuentes independientes: una fuente de voltaje apagada vale 0 V, así que se reemplaza por un cable. Los resistores se quedan donde están."
-    pistas:
-      - "Para Rth se apagan las fuentes independientes."
-      - "Una fuente de voltaje apagada vale 0 V: ¿qué elemento tiene 0 V entre sus extremos?"
-
 ---
 
 El **teorema de Thévenin** dice que cualquier circuito lineal, visto desde dos terminales a y b, se comporta igual que una sola fuente de voltaje **Vth** en serie con una sola resistencia **Rth**. Ese par es el **equivalente de Thévenin**.

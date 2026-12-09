@@ -36,6 +36,30 @@ ejercicios:
     pasos:
       - '$1 \text{ mA} = \frac{1}{1000} \text{ A} = 10^{-3} \text{ A}$'
 
+  - id: conv-01-conductancia-kilo
+    tipo: numeric
+    enunciado: "¿Cuál es la conductancia de un resistor de {R} kΩ?"
+    parametros:
+      R: { min: 1, max: 20, paso: 1 }
+    solucion: "1 / (R * 1000)"
+    unidad: S
+    tolerancia: { tipo: relativa, valor: 0.02 }
+    explicacion: "G = 1 / R con R en ohms. Como R está en kΩ, el resultado queda en milisiemens: 1 / (1 kΩ) = 1 mS."
+    pistas:
+      - "La conductancia es el inverso de la resistencia."
+      - "Pasa la resistencia a ohms antes de invertirla."
+    pasos:
+      - '$R = [[R]] \text{ k}\Omega = [[= R * 1000]] \text{ }\Omega$'
+      - '$G = \frac{1}{R} = \frac{1}{[[= R * 1000]]} = [[= 1 / (R * 1000) | S]]$'
+    diagrama:
+      elementos:
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "[[R]] kΩ" }
+        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [4, 0], etiqueta: "b" }
+
   - id: conv-01-carga-led
     tipo: numeric
     enunciado: "Por un LED circulan {I} mA de forma constante. ¿Cuánta carga pasa por él en {t} s?"
@@ -82,31 +106,6 @@ ejercicios:
       nodos:
         - { punto: [0, 0], etiqueta: "a" }
         - { punto: [4, 0], etiqueta: "b" }
-
-  - id: conv-01-conductancia-kilo
-    tipo: numeric
-    enunciado: "¿Cuál es la conductancia de un resistor de {R} kΩ?"
-    parametros:
-      R: { min: 1, max: 20, paso: 1 }
-    solucion: "1 / (R * 1000)"
-    unidad: S
-    tolerancia: { tipo: relativa, valor: 0.02 }
-    explicacion: "G = 1 / R con R en ohms. Como R está en kΩ, el resultado queda en milisiemens: 1 / (1 kΩ) = 1 mS."
-    pistas:
-      - "La conductancia es el inverso de la resistencia."
-      - "Pasa la resistencia a ohms antes de invertirla."
-    pasos:
-      - '$R = [[R]] \text{ k}\Omega = [[= R * 1000]] \text{ }\Omega$'
-      - '$G = \frac{1}{R} = \frac{1}{[[= R * 1000]]} = [[= 1 / (R * 1000) | S]]$'
-    diagrama:
-      elementos:
-        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
-        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "[[R]] kΩ" }
-        - { id: w2, tipo: cable, desde: [3, 0], hasta: [4, 0] }
-      nodos:
-        - { punto: [0, 0], etiqueta: "a" }
-        - { punto: [4, 0], etiqueta: "b" }
-
 ---
 
 En circuitos aparecen valores muy grandes (MΩ) y muy chicos (µA, nF). Para no escribir tantos ceros se usan los **prefijos del SI**:

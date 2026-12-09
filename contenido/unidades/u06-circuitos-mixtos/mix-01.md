@@ -9,6 +9,33 @@ conceptos:
   - Circuito mixto
   - Reducción paso a paso
 ejercicios:
+  - id: mix-01-primer-paso
+    tipo: multiple_choice
+    enunciado: "Un circuito tiene R1 en serie con un arreglo de R2 y R3 en paralelo. ¿Qué conviene hacer primero para encontrar la equivalente?"
+    opciones:
+      - "Sumar R1, R2 y R3"
+      - "Reducir R2 y R3 a un solo resistor"
+      - "Hacer producto entre suma con R1 y R2"
+      - "Ignorar R1 porque está en serie"
+    correcta: 1
+    explicacion: "En un circuito mixto se empieza por el grupo más interno que esté claramente en serie o en paralelo. Aquí es el paralelo de R2 y R3; su equivalente queda luego en serie con R1."
+    pistas:
+      - "R1 no está en serie con R2 sola ni con R3 sola."
+      - "Empieza por el grupo que comparte los mismos dos nodos."
+    pasos:
+      - 'Primero $R_2 \parallel R_3$; después $R_{eq} = R_1 + R_2 \parallel R_3$'
+
+  - id: mix-01-de-adentro
+    tipo: fill_pattern
+    enunciado: "Para reducir un circuito mixto se empieza por los grupos más ___ y se avanza hacia las terminales."
+    respuestas_aceptadas: ["internos", "interiores", "alejados", "lejanos"]
+    explicacion: "Los grupos más alejados de las terminales (los internos) se reducen primero; cada reducción deja un circuito más simple, hasta que queda un solo resistor entre las terminales."
+    pistas:
+      - "Piensa en pelar una cebolla, pero al revés."
+      - "Las terminales a y b son lo último que se toca."
+    pasos:
+      - 'Grupo interno → su equivalente → el siguiente grupo → … → $R_{eq}$ entre a y b'
+
   - id: mix-01-serie-y-paralelo
     tipo: numeric
     enunciado: "Entre a y b hay un resistor R1 = {R1} Ω en serie con un paralelo de R2 = {R2} Ω y R3 = {R3} Ω. ¿Cuál es la resistencia equivalente?"
@@ -72,22 +99,6 @@ ejercicios:
         - { punto: [0, 1], etiqueta: "a" }
         - { punto: [6, 1], etiqueta: "b" }
 
-  - id: mix-01-primer-paso
-    tipo: multiple_choice
-    enunciado: "Un circuito tiene R1 en serie con un arreglo de R2 y R3 en paralelo. ¿Qué conviene hacer primero para encontrar la equivalente?"
-    opciones:
-      - "Sumar R1, R2 y R3"
-      - "Reducir R2 y R3 a un solo resistor"
-      - "Hacer producto entre suma con R1 y R2"
-      - "Ignorar R1 porque está en serie"
-    correcta: 1
-    explicacion: "En un circuito mixto se empieza por el grupo más interno que esté claramente en serie o en paralelo. Aquí es el paralelo de R2 y R3; su equivalente queda luego en serie con R1."
-    pistas:
-      - "R1 no está en serie con R2 sola ni con R3 sola."
-      - "Empieza por el grupo que comparte los mismos dos nodos."
-    pasos:
-      - 'Primero $R_2 \parallel R_3$; después $R_{eq} = R_1 + R_2 \parallel R_3$'
-
   - id: mix-01-tres-pasos
     tipo: numeric
     enunciado: "Entre a y b hay R1 = {R1} Ω en serie con un paralelo. Una rama del paralelo es R2 = {R2} Ω; la otra rama tiene R3 = {R3} Ω en serie con R4 = {R4} Ω. ¿Cuál es la resistencia equivalente?"
@@ -121,18 +132,6 @@ ejercicios:
       nodos:
         - { punto: [0, 1], etiqueta: "a" }
         - { punto: [7, 1], etiqueta: "b" }
-
-  - id: mix-01-de-adentro
-    tipo: fill_pattern
-    enunciado: "Para reducir un circuito mixto se empieza por los grupos más ___ y se avanza hacia las terminales."
-    respuestas_aceptadas: ["internos", "interiores", "alejados", "lejanos"]
-    explicacion: "Los grupos más alejados de las terminales (los internos) se reducen primero; cada reducción deja un circuito más simple, hasta que queda un solo resistor entre las terminales."
-    pistas:
-      - "Piensa en pelar una cebolla, pero al revés."
-      - "Las terminales a y b son lo último que se toca."
-    pasos:
-      - 'Grupo interno → su equivalente → el siguiente grupo → … → $R_{eq}$ entre a y b'
-
 ---
 
 Un **circuito mixto** tiene partes en serie y partes en paralelo. No hay una fórmula única: se **reduce paso a paso**.

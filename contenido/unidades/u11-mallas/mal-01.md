@@ -11,6 +11,33 @@ conceptos:
   - Ecuación de malla
   - Resistencia compartida
 ejercicios:
+  - id: mal-01-que-es
+    tipo: multiple_choice
+    enunciado: "¿Qué es una corriente de malla?"
+    opciones:
+      - "La corriente más grande del circuito"
+      - "Una corriente imaginaria que recorre toda una malla y sirve como incógnita"
+      - "La corriente que entrega la fuente principal"
+      - "La corriente que pasa por un nodo"
+    correcta: 1
+    explicacion: "Se imagina una corriente que da la vuelta completa a cada malla. La corriente real de una rama compartida es la diferencia de las dos corrientes de malla que pasan por ella."
+    pistas:
+      - "Se dibuja como una flecha circular dentro de cada malla."
+      - "En una rama que comparten dos mallas, la corriente real es una resta."
+    pasos:
+      - 'En R2 compartida: $I_{R2} = I_1 - I_2$'
+
+  - id: mal-01-ley
+    tipo: fill_pattern
+    enunciado: "En el análisis de mallas se escribe, en cada malla, la Ley de ___ de Kirchhoff."
+    respuestas_aceptadas: ["voltajes", "voltaje", "tensiones", "LVK"]
+    explicacion: "Cada ecuación de malla dice que la suma de los voltajes alrededor de la malla es cero (LVK)."
+    pistas:
+      - "No es la ley de los nodos."
+      - "Es la ley que suma caídas y subidas alrededor de un camino cerrado."
+    pasos:
+      - '$\text{Σ} V = 0$ alrededor de cada malla'
+
   - id: mal-01-corriente-i1
     tipo: numeric
     enunciado: "Un circuito tiene dos mallas lado a lado. La malla 1 tiene una fuente de {V} V y R1 = {R1} Ω; las dos mallas comparten R2 = {R2} Ω; la malla 2 solo tiene R3 = {R3} Ω. ¿Cuánto vale la corriente de la malla 1?"
@@ -37,6 +64,35 @@ ejercicios:
         - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2 = [[R2 | Ω]]" }
         - { id: w1, tipo: cable, desde: [2, 0], hasta: [4, 0] }
         - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
+        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
+        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
+
+  - id: mal-01-fuente-corriente
+    tipo: numeric
+    enunciado: "La malla 1 tiene una fuente de {V} V y R1 = {R1} Ω, y comparte R2 = {R2} Ω con la malla 2. En la rama exterior de la malla 2 hay una fuente de corriente que impone {Is} A en sentido horario. ¿Cuánto vale la corriente de la malla 1 (horaria)?"
+    parametros:
+      V: { min: 6, max: 24, paso: 6 }
+      R1: { min: 2, max: 10, paso: 2 }
+      R2: { min: 2, max: 10, paso: 2 }
+      Is: { min: 0.5, max: 2, paso: 0.5 }
+    solucion: "(V + Is * R2) / (R1 + R2)"
+    unidad: A
+    tolerancia: { tipo: relativa, valor: 0.02 }
+    explicacion: "La fuente de corriente está sola en una rama exterior, así que fija la corriente de su malla: I2 = Is. Solo queda la ecuación de la malla 1: V = I1(R1 + R2) − Is·R2, de donde I1 = (V + Is·R2)/(R1 + R2)."
+    pistas:
+      - "Una fuente de corriente sola en una rama exterior te regala una corriente de malla."
+      - "Sustituye I2 en la ecuación de la malla 1."
+    pasos:
+      - 'La fuente de corriente fija $I_2 = I_s = [[Is | A]]$'
+      - 'Malla 1: $V = I_1 (R_1 + R_2) - I_s R_2$'
+      - '$I_1 = \frac{V + I_s R_2}{R_1 + R_2} = \frac{[[= V + Is * R2]]}{[[= R1 + R2]]} = [[= (V + Is * R2) / (R1 + R2) | A]]$'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[V | V]]" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1 = [[R1 | Ω]]" }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2 = [[R2 | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 0], hasta: [4, 0] }
+        - { id: i1, tipo: fuente_corriente, desde: [4, 0], hasta: [4, 2], etiqueta: "[[Is | A]]" }
         - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
 
@@ -70,63 +126,6 @@ ejercicios:
         - { id: v2, tipo: fuente_voltaje, desde: [4, 2], hasta: [4, 0], etiqueta: "V2 = [[V2 | V]]" }
         - { id: w1, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: mal-01-fuente-corriente
-    tipo: numeric
-    enunciado: "La malla 1 tiene una fuente de {V} V y R1 = {R1} Ω, y comparte R2 = {R2} Ω con la malla 2. En la rama exterior de la malla 2 hay una fuente de corriente que impone {Is} A en sentido horario. ¿Cuánto vale la corriente de la malla 1 (horaria)?"
-    parametros:
-      V: { min: 6, max: 24, paso: 6 }
-      R1: { min: 2, max: 10, paso: 2 }
-      R2: { min: 2, max: 10, paso: 2 }
-      Is: { min: 0.5, max: 2, paso: 0.5 }
-    solucion: "(V + Is * R2) / (R1 + R2)"
-    unidad: A
-    tolerancia: { tipo: relativa, valor: 0.02 }
-    explicacion: "La fuente de corriente está sola en una rama exterior, así que fija la corriente de su malla: I2 = Is. Solo queda la ecuación de la malla 1: V = I1(R1 + R2) − Is·R2, de donde I1 = (V + Is·R2)/(R1 + R2)."
-    pistas:
-      - "Una fuente de corriente sola en una rama exterior te regala una corriente de malla."
-      - "Sustituye I2 en la ecuación de la malla 1."
-    pasos:
-      - 'La fuente de corriente fija $I_2 = I_s = [[Is | A]]$'
-      - 'Malla 1: $V = I_1 (R_1 + R_2) - I_s R_2$'
-      - '$I_1 = \frac{V + I_s R_2}{R_1 + R_2} = \frac{[[= V + Is * R2]]}{[[= R1 + R2]]} = [[= (V + Is * R2) / (R1 + R2) | A]]$'
-    diagrama:
-      elementos:
-        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "[[V | V]]" }
-        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [2, 0], etiqueta: "R1 = [[R1 | Ω]]" }
-        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "R2 = [[R2 | Ω]]" }
-        - { id: w1, tipo: cable, desde: [2, 0], hasta: [4, 0] }
-        - { id: i1, tipo: fuente_corriente, desde: [4, 0], hasta: [4, 2], etiqueta: "[[Is | A]]" }
-        - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
-        - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: mal-01-que-es
-    tipo: multiple_choice
-    enunciado: "¿Qué es una corriente de malla?"
-    opciones:
-      - "La corriente más grande del circuito"
-      - "Una corriente imaginaria que recorre toda una malla y sirve como incógnita"
-      - "La corriente que entrega la fuente principal"
-      - "La corriente que pasa por un nodo"
-    correcta: 1
-    explicacion: "Se imagina una corriente que da la vuelta completa a cada malla. La corriente real de una rama compartida es la diferencia de las dos corrientes de malla que pasan por ella."
-    pistas:
-      - "Se dibuja como una flecha circular dentro de cada malla."
-      - "En una rama que comparten dos mallas, la corriente real es una resta."
-    pasos:
-      - 'En R2 compartida: $I_{R2} = I_1 - I_2$'
-
-  - id: mal-01-ley
-    tipo: fill_pattern
-    enunciado: "En el análisis de mallas se escribe, en cada malla, la Ley de ___ de Kirchhoff."
-    respuestas_aceptadas: ["voltajes", "voltaje", "tensiones", "LVK"]
-    explicacion: "Cada ecuación de malla dice que la suma de los voltajes alrededor de la malla es cero (LVK)."
-    pistas:
-      - "No es la ley de los nodos."
-      - "Es la ley que suma caídas y subidas alrededor de un camino cerrado."
-    pasos:
-      - '$\text{Σ} V = 0$ alrededor de cada malla'
-
 ---
 
 El **análisis de mallas** organiza la Ley de Voltajes de Kirchhoff (LVK). Funciona en circuitos **planos** (que se pueden dibujar sin cables cruzados).

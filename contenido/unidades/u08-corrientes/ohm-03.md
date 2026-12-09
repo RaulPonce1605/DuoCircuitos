@@ -26,6 +26,17 @@ ejercicios:
     pasos:
       - '$I = \frac{V}{R}$, así que $\frac{3V}{R} = 3I$'
 
+  - id: ohm-03-formula
+    tipo: fill_pattern
+    enunciado: "Completa la Ley de Ohm: V = I · ___"
+    respuestas_aceptadas: ["R", "resistencia"]
+    explicacion: "El voltaje sobre un resistor es la corriente que lo atraviesa por su resistencia: V = I · R."
+    pistas:
+      - "Falta la magnitud que se opone al paso de la corriente."
+      - "Se mide en ohms."
+    pasos:
+      - '$V = I \cdot R$'
+
   - id: ohm-03-voltaje
     tipo: numeric
     enunciado: "Por un resistor de {R} Ω circula una corriente de {I} A. ¿Qué voltaje tiene entre sus terminales?"
@@ -93,18 +104,6 @@ ejercicios:
         - { id: w1, tipo: cable, desde: [0, 0], hasta: [2, 0] }
         - { id: r1, tipo: resistor, desde: [2, 0], hasta: [2, 2], etiqueta: "[[R]] kΩ" }
         - { id: w2, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: ohm-03-formula
-    tipo: fill_pattern
-    enunciado: "Completa la Ley de Ohm: V = I · ___"
-    respuestas_aceptadas: ["R", "resistencia"]
-    explicacion: "El voltaje sobre un resistor es la corriente que lo atraviesa por su resistencia: V = I · R."
-    pistas:
-      - "Falta la magnitud que se opone al paso de la corriente."
-      - "Se mide en ohms."
-    pasos:
-      - '$V = I \cdot R$'
-
 ---
 
 La **Ley de Ohm** relaciona las tres magnitudes básicas de un resistor:

@@ -160,7 +160,45 @@ Se usan corchetes dobles porque las llaves ya son de las fórmulas. El validador
 
 ### 2.4 Cuerpo
 
-Debajo del frontmatter va la **teoría** de la lección en Markdown. Es lo que el tutor usa como fuente y lo que puede mostrarse como introducción. Debe cubrir todos los `conceptos`.
+Debajo del frontmatter va la **teoría** de la lección en Markdown. Es lo que el tutor usa como fuente y lo que la app muestra en la pantalla "Aprende" cuando la lección no tiene tarjetas. Debe cubrir todos los `conceptos`.
+
+### 2.5 Tarjetas "Aprende"
+
+Antes del primer ejercicio, la app muestra la pantalla **Aprende**: una tarjeta por concepto, con un robot que la explica. También se abre con el botón "Repasar teoría" durante la lección. Se escriben en el frontmatter, en el campo opcional `aprende`, antes de `ejercicios`:
+
+```yaml
+aprende:
+  - titulo: Calcular la corriente
+    texto: 'Con una fuente de voltaje y un resistor, la corriente es el voltaje entre la resistencia.'
+    formula: 'I = \frac{V}{R}'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "0.5 V" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "4.7 kΩ" }
+        - { id: w2, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+    ejemplo:
+      enunciado: 'Una fuente de 0.5 V alimenta un resistor de 4.7 kΩ. ¿Cuánta corriente circula?'
+      pasos:
+        - 'Pasa la resistencia a ohms: $R = 4700 \text{ Ω}$'
+        - '$I = \frac{0.5}{4700} = 106 \text{ µA}$'
+```
+
+| Campo | Obligatorio | Descripción |
+|---|---|---|
+| `titulo` | sí | El concepto, en pocas palabras. |
+| `texto` | sí | De 1 a 3 frases. Puede llevar fórmulas entre `$...$`. |
+| `formula` | no | La fórmula clave, sin `$`; se dibuja grande. |
+| `diagrama` | no | Un circuito con el mismo formato de los ejercicios (sección 2.2), con valores fijos. |
+| `ejemplo` | no | Un ejemplo resuelto: `enunciado` y `pasos` (con `$...$`). |
+
+- Las tarjetas usan **valores fijos**: nada de `[[...]]` ni `{parametros}`.
+- Orden recomendado: de lo más simple a lo más difícil, y en el mismo orden en que aparecen los ejercicios.
+- Fórmulas siempre entre comillas simples (como en `pasos`).
+
+### 2.6 Orden de los ejercicios
+
+El alumno ve los ejercicios en el orden del archivo. Primero los de **concepto** (`multiple_choice`, `fill_pattern`), después los de **diagrama** (`circuit_diagram`) y al final los de **cálculo** (`numeric`), del más fácil (menos datos) al más difícil.
 
 ---
 

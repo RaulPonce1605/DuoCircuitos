@@ -11,6 +11,33 @@ conceptos:
   - Variable de control
   - Análisis de nodos con fuentes dependientes
 ejercicios:
+  - id: nod-02-que-es
+    tipo: multiple_choice
+    enunciado: "¿Qué tiene de especial una fuente dependiente?"
+    opciones:
+      - "Siempre entrega 0 V"
+      - "Su valor depende de un voltaje o de una corriente de otra parte del circuito"
+      - "Solo funciona en corriente alterna"
+      - "Se apaga sola cuando el circuito se calienta"
+    correcta: 1
+    explicacion: "Una fuente dependiente (o controlada) no tiene un valor fijo: es una constante por una variable de control, que es un voltaje o una corriente de otro elemento. Así se modelan transistores y amplificadores."
+    pistas:
+      - "La palabra clave es dependiente: ¿de qué depende?"
+      - "Su valor se escribe como una constante por otra magnitud del circuito."
+    pasos:
+      - 'Ejemplos: $g V_x$, $a V_x$, $b I_x$, $r I_x$'
+
+  - id: nod-02-simbolo
+    tipo: fill_pattern
+    enunciado: "En los diagramas, una fuente dependiente se dibuja con la forma de un ___."
+    respuestas_aceptadas: ["rombo", "diamante"]
+    explicacion: "Las fuentes independientes se dibujan con un círculo y las dependientes con un rombo, para distinguirlas a simple vista."
+    pistas:
+      - "No es un círculo como las fuentes independientes."
+      - "Es un cuadrado girado 45°."
+    pasos:
+      - 'Círculo: fuente independiente. La otra figura: fuente dependiente.'
+
   - id: nod-02-transconductancia
     tipo: numeric
     enunciado: "Una fuente de {Is} A inyecta corriente al nodo A. De A a tierra hay R1 = {R1} Ω y una fuente de corriente dependiente que saca de A una corriente de {g} · VA (g en A/V). ¿Cuál es el voltaje del nodo A?"
@@ -99,34 +126,6 @@ ejercicios:
         - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
       nodos:
         - { punto: [2, 0], etiqueta: "A" }
-
-  - id: nod-02-que-es
-    tipo: multiple_choice
-    enunciado: "¿Qué tiene de especial una fuente dependiente?"
-    opciones:
-      - "Siempre entrega 0 V"
-      - "Su valor depende de un voltaje o de una corriente de otra parte del circuito"
-      - "Solo funciona en corriente alterna"
-      - "Se apaga sola cuando el circuito se calienta"
-    correcta: 1
-    explicacion: "Una fuente dependiente (o controlada) no tiene un valor fijo: es una constante por una variable de control, que es un voltaje o una corriente de otro elemento. Así se modelan transistores y amplificadores."
-    pistas:
-      - "La palabra clave es dependiente: ¿de qué depende?"
-      - "Su valor se escribe como una constante por otra magnitud del circuito."
-    pasos:
-      - 'Ejemplos: $g V_x$, $a V_x$, $b I_x$, $r I_x$'
-
-  - id: nod-02-simbolo
-    tipo: fill_pattern
-    enunciado: "En los diagramas, una fuente dependiente se dibuja con la forma de un ___."
-    respuestas_aceptadas: ["rombo", "diamante"]
-    explicacion: "Las fuentes independientes se dibujan con un círculo y las dependientes con un rombo, para distinguirlas a simple vista."
-    pistas:
-      - "No es un círculo como las fuentes independientes."
-      - "Es un cuadrado girado 45°."
-    pasos:
-      - 'Círculo: fuente independiente. La otra figura: fuente dependiente.'
-
 ---
 
 Una **fuente dependiente** (o controlada) es una fuente cuyo valor depende de un voltaje o de una corriente de otra parte del circuito: la **variable de control**. Se dibuja con forma de rombo. Hay cuatro tipos:

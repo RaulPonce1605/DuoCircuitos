@@ -10,6 +10,51 @@ conceptos:
   - Resistor en corto
   - Resistencia vista desde una fuente
 ejercicios:
+  - id: mix-02-corto
+    tipo: multiple_choice
+    enunciado: "En un circuito, un cable une directamente los dos extremos de un resistor. ¿Qué aporta ese resistor a la resistencia equivalente?"
+    opciones:
+      - "Su valor completo"
+      - "La mitad de su valor"
+      - "Nada: la corriente se va por el cable"
+      - "El doble de su valor"
+    correcta: 2
+    explicacion: "Un cable en paralelo con un resistor lo pone en corto: los dos extremos quedan al mismo potencial, no circula corriente por el resistor y es como si no estuviera."
+    pistas:
+      - "Un cable ideal tiene 0 Ω."
+      - "Calcula un paralelo entre 0 Ω y cualquier resistencia."
+    pasos:
+      - '$R \parallel 0 = \frac{R \cdot 0}{R + 0} = 0$: el resistor en corto desaparece del cálculo.'
+
+  - id: mix-02-tres-iguales
+    tipo: numeric
+    enunciado: "Tres resistores iguales de {R} Ω: dos en paralelo y ese paralelo en serie con el tercero. ¿Cuál es la resistencia equivalente?"
+    parametros:
+      R: { min: 10, max: 200, paso: 10 }
+    solucion: "R + R / 2"
+    unidad: Ω
+    tolerancia: { tipo: relativa, valor: 0.01 }
+    explicacion: "Dos iguales en paralelo dan R / 2. En serie con el tercero: R + R / 2 = 1.5 R."
+    pistas:
+      - "Dos resistores iguales en paralelo dan la mitad de uno."
+      - "Luego suma el tercero."
+    pasos:
+      - '$R \parallel R = \frac{R}{2} = [[= R / 2 | Ω]]$'
+      - '$R_{eq} = R + \frac{R}{2} = [[= R * 1.5 | Ω]]$'
+    diagrama:
+      elementos:
+        - { id: r1, tipo: resistor, desde: [0, 1], hasta: [2, 1], etiqueta: "R1 = [[R | Ω]]" }
+        - { id: w1, tipo: cable, desde: [2, 1], hasta: [2, 0] }
+        - { id: w2, tipo: cable, desde: [2, 1], hasta: [2, 2] }
+        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "R2 = [[R | Ω]]" }
+        - { id: r3, tipo: resistor, desde: [2, 2], hasta: [4, 2], etiqueta: "R3 = [[R | Ω]]" }
+        - { id: w3, tipo: cable, desde: [4, 0], hasta: [4, 1] }
+        - { id: w4, tipo: cable, desde: [4, 2], hasta: [4, 1] }
+        - { id: w5, tipo: cable, desde: [4, 1], hasta: [5, 1] }
+      nodos:
+        - { punto: [0, 1], etiqueta: "a" }
+        - { punto: [5, 1], etiqueta: "b" }
+
   - id: mix-02-escalera
     tipo: numeric
     enunciado: "Una fuente ve R1 = {R1} Ω en serie con un paralelo de R2 = {R2} Ω y la rama formada por R3 = {R3} Ω en serie con R4 = {R4} Ω. ¿Qué resistencia equivalente ve la fuente?"
@@ -79,22 +124,6 @@ ejercicios:
         - { punto: [0, 1], etiqueta: "a" }
         - { punto: [7, 1], etiqueta: "b" }
 
-  - id: mix-02-corto
-    tipo: multiple_choice
-    enunciado: "En un circuito, un cable une directamente los dos extremos de un resistor. ¿Qué aporta ese resistor a la resistencia equivalente?"
-    opciones:
-      - "Su valor completo"
-      - "La mitad de su valor"
-      - "Nada: la corriente se va por el cable"
-      - "El doble de su valor"
-    correcta: 2
-    explicacion: "Un cable en paralelo con un resistor lo pone en corto: los dos extremos quedan al mismo potencial, no circula corriente por el resistor y es como si no estuviera."
-    pistas:
-      - "Un cable ideal tiene 0 Ω."
-      - "Calcula un paralelo entre 0 Ω y cualquier resistencia."
-    pasos:
-      - '$R \parallel 0 = \frac{R \cdot 0}{R + 0} = 0$: el resistor en corto desaparece del cálculo.'
-
   - id: mix-02-corriente-fuente
     tipo: numeric
     enunciado: "Una fuente de {V} V alimenta R1 = {R1} Ω en serie con un paralelo de R2 = {R2} Ω y R3 = {R3} Ω. ¿Qué corriente entrega la fuente?"
@@ -123,36 +152,6 @@ ejercicios:
         - { id: r3, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R3 = [[R3 | Ω]]" }
         - { id: w2, tipo: cable, desde: [4, 2], hasta: [2, 2] }
         - { id: w3, tipo: cable, desde: [2, 2], hasta: [0, 2] }
-
-  - id: mix-02-tres-iguales
-    tipo: numeric
-    enunciado: "Tres resistores iguales de {R} Ω: dos en paralelo y ese paralelo en serie con el tercero. ¿Cuál es la resistencia equivalente?"
-    parametros:
-      R: { min: 10, max: 200, paso: 10 }
-    solucion: "R + R / 2"
-    unidad: Ω
-    tolerancia: { tipo: relativa, valor: 0.01 }
-    explicacion: "Dos iguales en paralelo dan R / 2. En serie con el tercero: R + R / 2 = 1.5 R."
-    pistas:
-      - "Dos resistores iguales en paralelo dan la mitad de uno."
-      - "Luego suma el tercero."
-    pasos:
-      - '$R \parallel R = \frac{R}{2} = [[= R / 2 | Ω]]$'
-      - '$R_{eq} = R + \frac{R}{2} = [[= R * 1.5 | Ω]]$'
-    diagrama:
-      elementos:
-        - { id: r1, tipo: resistor, desde: [0, 1], hasta: [2, 1], etiqueta: "R1 = [[R | Ω]]" }
-        - { id: w1, tipo: cable, desde: [2, 1], hasta: [2, 0] }
-        - { id: w2, tipo: cable, desde: [2, 1], hasta: [2, 2] }
-        - { id: r2, tipo: resistor, desde: [2, 0], hasta: [4, 0], etiqueta: "R2 = [[R | Ω]]" }
-        - { id: r3, tipo: resistor, desde: [2, 2], hasta: [4, 2], etiqueta: "R3 = [[R | Ω]]" }
-        - { id: w3, tipo: cable, desde: [4, 0], hasta: [4, 1] }
-        - { id: w4, tipo: cable, desde: [4, 2], hasta: [4, 1] }
-        - { id: w5, tipo: cable, desde: [4, 1], hasta: [5, 1] }
-      nodos:
-        - { punto: [0, 1], etiqueta: "a" }
-        - { punto: [5, 1], etiqueta: "b" }
-
 ---
 
 Los circuitos mixtos grandes se resuelven igual que los chicos: **un grupo a la vez**. Lo importante es no saltarse pasos y volver a dibujar el circuito después de cada reducción.
