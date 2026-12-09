@@ -44,12 +44,14 @@ Nunca se hace commit directo a `main`.
 
 | Parte | Servicio de Azure | Costo aproximado |
 |---|---|---|
-| Base de datos | PostgreSQL Flexible Server B1ms, 32 GB | $12 a $16 USD al mes |
+| Base de datos | PostgreSQL Flexible Server (B1ms; si la suscripción no lo permite, B2s), 32 GB, East US 2 | $12 a $30 USD al mes |
 | Backend | Container Apps (imagen de `backend/Dockerfile`: migraciones, temario y API) | $0 a $5 USD al mes |
 | Imágenes | Container Registry Basic | unos $5 USD al mes |
 | App web | Static Web Apps, plan Free | $0 |
 
-Todo queda en el grupo de recursos `duocircuitos-rg`.
+Todo queda en el grupo de recursos `duocircuitos-rg`. Azure cobra por hora: un día cuesta alrededor de $1 USD.
+
+Despliegue actual: app web en https://brave-beach-0aad2d70f.6.azurestaticapps.net y API en https://duocircuitos-api.mangohill-90e63eb0.eastus2.azurecontainerapps.io (docs en `/docs`).
 
 1. Instala Azure CLI (`winget install -e --id Microsoft.AzureCLI`), abre Docker Desktop e inicia sesión con `az login`.
 2. Desde la raíz del repo: `powershell -ExecutionPolicy Bypass -File infra/azure/deploy.ps1`
