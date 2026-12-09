@@ -19,7 +19,7 @@ $stateFile = Join-Path $PSScriptRoot ".env"
 
 function Invoke-Az {
     $out = & az @args --only-show-errors
-    if ($LASTEXITCODE -ne 0) { throw "Falló: az $($args -join ' ')" }
+    if ($LASTEXITCODE -ne 0) { throw "Falló: az $($args[0..2] -join ' ')" }
     return $out
 }
 
@@ -60,7 +60,9 @@ foreach ($p in "Microsoft.App", "Microsoft.OperationalInsights", "Microsoft.Cont
 }
 
 Step "Grupo de recursos $ResourceGroup"
-Invoke-Az group create -n $ResourceGroup -l $Location | Out-Null
+if (-not (Test-Az group show -n $ResourceGroup)) {
+    Invoke-Az group create -n $ResourceGroup -l $Location | Out-Null
+}
 
 Step "App web (Static Web Apps, plan Free)"
 if (-not (Test-Az staticwebapp show -n $webName -g $ResourceGroup)) {
@@ -70,11 +72,21 @@ $webHost = Invoke-Az staticwebapp show -n $webName -g $ResourceGroup --query def
 $webUrl = "https://$webHost"
 
 Step "PostgreSQL Flexible Server B1ms (tarda 5 a 10 minutos)"
+# Algunas suscripciones tienen regiones bloqueadas para PostgreSQL: se prueban varias
 if (-not (Test-Az postgres flexible-server show -n $pgServer -g $ResourceGroup)) {
-    Invoke-Az postgres flexible-server create -n $pgServer -g $ResourceGroup -l $Location `
-        --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 17 `
-        --admin-user $pgUser --admin-password $state.POSTGRES_PASSWORD `
-        --public-access 0.0.0.0 --yes | Out-Null
+    $pgRegions = @($state.PG_LOCATION, $Location, "centralus", "westus3", "southcentralus", "eastus2", "westus2", "canadacentral", "mexicocentral") |
+        Where-Object { $_ } | Select-Object -Unique
+    $created = $false
+    foreach ($region in $pgRegions) {
+        Write-Host "Probando región $region..."
+        & az postgres flexible-server create -n $pgServer -g $ResourceGroup -l $region `
+            --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 17 `
+            --admin-user $pgUser --admin-password $state.POSTGRES_PASSWORD `
+            --public-access 0.0.0.0 --yes --only-show-errors 2>&1 | Select-Object -Last 1 | Out-Host
+        if ($LASTEXITCODE -eq 0) { $created = $true; $state.PG_LOCATION = $region; break }
+    }
+    if (-not $created) { throw "Ninguna región permitió crear PostgreSQL" }
+    $state.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" } | Set-Content $stateFile
 }
 if (-not (Test-Az postgres flexible-server db show -s $pgServer -g $ResourceGroup -d $pgDb)) {
     Invoke-Az postgres flexible-server db create -s $pgServer -g $ResourceGroup -d $pgDb | Out-Null
