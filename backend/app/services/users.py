@@ -39,6 +39,8 @@ def user_read(user: User, now: datetime | None = None) -> UserRead:
         coins=user.coins or 0,
         streak_freezes=user.streak_freezes or 0,
         practiced_today=user.streak_last_date == local_date(now, user.timezone),
+        placement_done=user.placement_completed_at is not None,
+        is_superuser=bool(user.is_superuser),
     )
 
 

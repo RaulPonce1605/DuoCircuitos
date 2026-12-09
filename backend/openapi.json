@@ -324,12 +324,20 @@
           },
           "progress": {
             "$ref": "#/components/schemas/LessonProgressRead"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
           }
         },
         "required": [
           "correct",
           "correct_answer",
           "explanation",
+          "steps",
           "progress",
           "next_exercise",
           "attempt_completed",
@@ -486,7 +494,9 @@
               "ammeter",
               "voltmeter",
               "switch",
-              "lamp"
+              "lamp",
+              "dependent_voltage_source",
+              "dependent_current_source"
             ],
             "title": "Kind",
             "type": "string"
@@ -531,6 +541,31 @@
           "label"
         ],
         "title": "DiagramNodePublic",
+        "type": "object"
+      },
+      "DiagramPublic": {
+        "description": "Un circuito para mostrar (en los ejercicios de cálculo).",
+        "properties": {
+          "elements": {
+            "items": {
+              "$ref": "#/components/schemas/DiagramElementPublic"
+            },
+            "title": "Elements",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/DiagramNodePublic"
+            },
+            "title": "Nodes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "elements",
+          "nodes"
+        ],
+        "title": "DiagramPublic",
         "type": "object"
       },
       "EnergyRead": {
@@ -873,6 +908,79 @@
         "title": "LeagueResultRead",
         "type": "object"
       },
+      "LearnCardRead": {
+        "properties": {
+          "diagram": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagramPublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "example": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LearnExampleRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "formula": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Formula"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "formula",
+          "diagram",
+          "example"
+        ],
+        "title": "LearnCardRead",
+        "type": "object"
+      },
+      "LearnExampleRead": {
+        "properties": {
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "prompt",
+          "steps"
+        ],
+        "title": "LearnExampleRead",
+        "type": "object"
+      },
       "LessonAttemptRead": {
         "properties": {
           "attempt_id": {
@@ -1000,6 +1108,46 @@
           "new_badges"
         ],
         "title": "LessonAttemptSummaryRead",
+        "type": "object"
+      },
+      "LessonLearnRead": {
+        "description": "La pantalla \"Aprende\" de una lección: se ve antes del primer ejercicio y no gasta energía.\n\nSi el temario aún no tiene tarjetas para la lección, `cards` viene vacía y la app muestra\n`theory` (Markdown con fórmulas entre `$...$`).",
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/LearnCardRead"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "objectives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Objectives",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "theory": {
+            "title": "Theory",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "objectives",
+          "cards",
+          "theory"
+        ],
+        "title": "LessonLearnRead",
         "type": "object"
       },
       "LessonProgressRead": {
@@ -1259,6 +1407,16 @@
       },
       "NumericPublic": {
         "properties": {
+          "diagram": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagramPublic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "prompt": {
             "title": "Prompt",
             "type": "string"
@@ -1295,6 +1453,157 @@
           "stages"
         ],
         "title": "PathRead",
+        "type": "object"
+      },
+      "PlacementAnswer": {
+        "properties": {
+          "option": {
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Option",
+            "type": "integer"
+          },
+          "question_id": {
+            "maxLength": 200,
+            "title": "Question Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "option"
+        ],
+        "title": "PlacementAnswer",
+        "type": "object"
+      },
+      "PlacementQuestionRead": {
+        "properties": {
+          "exercise": {
+            "$ref": "#/components/schemas/MultipleChoicePublic"
+          },
+          "question_id": {
+            "title": "Question Id",
+            "type": "string"
+          },
+          "unit_title": {
+            "title": "Unit Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "unit_title",
+          "exercise"
+        ],
+        "title": "PlacementQuestionRead",
+        "type": "object"
+      },
+      "PlacementQuizRead": {
+        "properties": {
+          "level": {
+            "enum": [
+              "little",
+              "some",
+              "lots"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/PlacementQuestionRead"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "level",
+          "questions"
+        ],
+        "title": "PlacementQuizRead",
+        "type": "object"
+      },
+      "PlacementResultRead": {
+        "properties": {
+          "correct": {
+            "title": "Correct",
+            "type": "integer"
+          },
+          "level": {
+            "enum": [
+              "little",
+              "some",
+              "lots"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "placed_unit": {
+            "$ref": "#/components/schemas/PlacementUnitRead"
+          },
+          "skipped_units": {
+            "title": "Skipped Units",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "level",
+          "correct",
+          "total",
+          "placed_unit",
+          "skipped_units"
+        ],
+        "title": "PlacementResultRead",
+        "type": "object"
+      },
+      "PlacementSubmit": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/PlacementAnswer"
+            },
+            "maxItems": 20,
+            "title": "Answers",
+            "type": "array"
+          },
+          "level": {
+            "enum": [
+              "little",
+              "some",
+              "lots"
+            ],
+            "title": "Level",
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "answers"
+        ],
+        "title": "PlacementSubmit",
+        "type": "object"
+      },
+      "PlacementUnitRead": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title"
+        ],
+        "title": "PlacementUnitRead",
         "type": "object"
       },
       "RefreshRequest": {
@@ -1574,6 +1883,11 @@
           "title": {
             "title": "Title",
             "type": "string"
+          },
+          "walkthrough_count": {
+            "default": 0,
+            "title": "Walkthrough Count",
+            "type": "integer"
           }
         },
         "required": [
@@ -1582,6 +1896,32 @@
           "nodes"
         ],
         "title": "UnitRead",
+        "type": "object"
+      },
+      "UnitWalkthroughsRead": {
+        "properties": {
+          "unit_slug": {
+            "title": "Unit Slug",
+            "type": "string"
+          },
+          "unit_title": {
+            "title": "Unit Title",
+            "type": "string"
+          },
+          "walkthroughs": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughRead"
+            },
+            "title": "Walkthroughs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "unit_slug",
+          "unit_title",
+          "walkthroughs"
+        ],
+        "title": "UnitWalkthroughsRead",
         "type": "object"
       },
       "UserCardRead": {
@@ -1668,6 +2008,10 @@
             "title": "Id",
             "type": "string"
           },
+          "is_superuser": {
+            "title": "Is Superuser",
+            "type": "boolean"
+          },
           "league_tier": {
             "title": "League Tier",
             "type": "integer"
@@ -1682,6 +2026,10 @@
           },
           "notify_streak_reminder": {
             "title": "Notify Streak Reminder",
+            "type": "boolean"
+          },
+          "placement_done": {
+            "title": "Placement Done",
             "type": "boolean"
           },
           "practiced_today": {
@@ -1730,7 +2078,9 @@
           "league_tier_id",
           "coins",
           "streak_freezes",
-          "practiced_today"
+          "practiced_today",
+          "placement_done",
+          "is_superuser"
         ],
         "title": "UserRead",
         "type": "object"
@@ -1854,6 +2204,199 @@
           "type"
         ],
         "title": "ValidationIssue",
+        "type": "object"
+      },
+      "WalkthroughBarRead": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "WalkthroughBarRead",
+        "type": "object"
+      },
+      "WalkthroughChartRead": {
+        "properties": {
+          "bars": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughBarRead"
+            },
+            "title": "Bars",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "bars"
+        ],
+        "title": "WalkthroughChartRead",
+        "type": "object"
+      },
+      "WalkthroughRead": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughStepRead"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "description",
+          "steps"
+        ],
+        "title": "WalkthroughRead",
+        "type": "object"
+      },
+      "WalkthroughStateRead": {
+        "description": "Lo que ya se sabe de un elemento en ese paso. Cada valor trae su unidad (\"2 A\").",
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "power": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Power"
+          },
+          "resistance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resistance"
+          },
+          "voltage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voltage"
+          }
+        },
+        "required": [
+          "name",
+          "resistance",
+          "voltage",
+          "current",
+          "power",
+          "note"
+        ],
+        "title": "WalkthroughStateRead",
+        "type": "object"
+      },
+      "WalkthroughStepRead": {
+        "properties": {
+          "chart": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WalkthroughChartRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diagram": {
+            "$ref": "#/components/schemas/DiagramPublic"
+          },
+          "highlighted": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Highlighted",
+            "type": "array"
+          },
+          "state": {
+            "items": {
+              "$ref": "#/components/schemas/WalkthroughStateRead"
+            },
+            "title": "State",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "diagram",
+          "highlighted",
+          "state",
+          "chart"
+        ],
+        "title": "WalkthroughStepRead",
         "type": "object"
       }
     },
@@ -2616,6 +3159,84 @@
         ]
       }
     },
+    "/lessons/{lesson_slug}/learn": {
+      "get": {
+        "description": "La teoría de la lección en tarjetas (\"Aprende\"). No crea intento ni gasta energía.",
+        "operationId": "getLessonLearn",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lesson_slug",
+            "required": true,
+            "schema": {
+              "title": "Lesson Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonLearnRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "not_found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "node_locked, node_not_playable"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Lesson Learn",
+        "tags": [
+          "lessons"
+        ]
+      }
+    },
     "/me": {
       "get": {
         "operationId": "getCurrentUser",
@@ -2956,6 +3577,144 @@
         ]
       }
     },
+    "/placement": {
+      "get": {
+        "description": "Las preguntas del test de nivel para lo que el alumno dice saber (sin las respuestas).",
+        "operationId": "getPlacementQuiz",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "level",
+            "required": true,
+            "schema": {
+              "enum": [
+                "little",
+                "some",
+                "lots"
+              ],
+              "title": "Level",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementQuizRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "placement_already_done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Placement Quiz",
+        "tags": [
+          "placement"
+        ]
+      },
+      "post": {
+        "description": "Califica el test y ubica al alumno en el camino. Con \"sé poco\" se manda sin respuestas.",
+        "operationId": "submitPlacement",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlacementSubmit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementResultRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "placement_already_done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error, invalid_answer"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Placement",
+        "tags": [
+          "placement"
+        ]
+      }
+    },
     "/shop": {
       "get": {
         "description": "Monedas, artículos con su precio y si se pueden comprar ahora.",
@@ -3072,6 +3831,74 @@
         "summary": "Buy Shop Item",
         "tags": [
           "shop"
+        ]
+      }
+    },
+    "/units/{unit_slug}/walkthroughs": {
+      "get": {
+        "description": "Los ejemplos resueltos paso a paso de la unidad. Solo se leen: no gastan energía.",
+        "operationId": "getUnitWalkthroughs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "unit_slug",
+            "required": true,
+            "schema": {
+              "title": "Unit Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitWalkthroughsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Unit Walkthroughs",
+        "tags": [
+          "walkthroughs"
         ]
       }
     },

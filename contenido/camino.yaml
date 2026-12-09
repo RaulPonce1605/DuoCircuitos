@@ -1,39 +1,78 @@
 # Orden del camino de aprendizaje. El orden de cada lista ES el orden de desbloqueo.
 # Formato: contenido/README.md. Validar: cd backend && uv run python -m app.content_import.validate
+#
+# Tres secciones; cada unidad está pensada para una semana de práctica.
+# Los ids de unidades y lecciones no se cambian nunca (el progreso de los alumnos se liga a ellos):
+# por eso los números de las unidades no siguen el orden del camino.
 
 etapas:
   - id: e1-fundamentos
-    titulo: Fundamentos
+    titulo: Corriente directa
     secciones:
-      - id: s1-magnitudes
-        titulo: Magnitudes y Ley de Ohm
+      - id: s1-cd-basica
+        titulo: CD básica
         unidades:
           - id: u01-ley-de-ohm
-            titulo: Ley de Ohm
+            titulo: Resistencias, fuentes y potencia
             nodos:
               - { tipo: leccion, leccion: ohm-01 }
-              - { tipo: leccion, leccion: ohm-02 }
+              - { tipo: leccion, leccion: res-01 }
+              - { tipo: leccion, leccion: pot-00 }
               - { tipo: repaso }
               - { tipo: cofre }
               - { tipo: evaluacion }
 
-      - id: s2-circuitos-resistivos
-        titulo: Circuitos resistivos
-        unidades:
           - id: u02-serie-y-paralelo
             titulo: Serie y paralelo
             nodos:
+              - { tipo: leccion, leccion: ser-01 }
+              - { tipo: leccion, leccion: par-01 }
               - { tipo: leccion, leccion: sp-01 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u06-circuitos-mixtos
+            titulo: Circuitos mixtos
+            nodos:
+              - { tipo: leccion, leccion: mix-01 }
+              - { tipo: leccion, leccion: mix-02 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u07-conversiones
+            titulo: Conversión de unidades y magnitudes
+            nodos:
+              - { tipo: leccion, leccion: conv-01 }
+              - { tipo: leccion, leccion: conv-02 }
+              - { tipo: leccion, leccion: mag-01 }
+              - { tipo: leccion, leccion: res-02 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u08-corrientes
+            titulo: Ley de Ohm y corrientes
+            nodos:
+              - { tipo: leccion, leccion: ohm-03 }
+              - { tipo: leccion, leccion: ohm-04 }
               - { tipo: leccion, leccion: sp-02 }
               - { tipo: repaso }
               - { tipo: cofre }
               - { tipo: evaluacion }
 
-  - id: e2-analisis
-    titulo: Análisis de circuitos
-    secciones:
-      - id: s3-metodos-de-analisis
-        titulo: Leyes y métodos de análisis
+          - id: u09-potencia
+            titulo: Potencia
+            nodos:
+              - { tipo: leccion, leccion: ohm-02 }
+              - { tipo: leccion, leccion: pot-01 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+      - id: s2-cd-analisis
+        titulo: CD análisis
         unidades:
           - id: u03-kirchhoff
             titulo: Leyes de Kirchhoff
@@ -44,23 +83,86 @@ etapas:
               - { tipo: cofre }
               - { tipo: evaluacion }
 
+          - id: u10-nodos
+            titulo: Análisis de nodos
+            nodos:
+              - { tipo: leccion, leccion: nod-01 }
+              - { tipo: leccion, leccion: nod-02 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u11-mallas
+            titulo: Análisis de mallas
+            nodos:
+              - { tipo: leccion, leccion: mal-01 }
+              - { tipo: leccion, leccion: mal-02 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u12-superposicion
+            titulo: Superposición y transformación de fuentes
+            nodos:
+              - { tipo: leccion, leccion: sup-01 }
+              - { tipo: leccion, leccion: tf-01 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u13-estrella-delta
+            titulo: Estrella y delta
+            nodos:
+              - { tipo: leccion, leccion: yd-01 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
           - id: u04-thevenin
             titulo: Thévenin y Norton
             nodos:
               - { tipo: leccion, leccion: thev-01 }
               - { tipo: leccion, leccion: thev-02 }
+              - { tipo: leccion, leccion: thev-03 }
               - { tipo: repaso }
               - { tipo: cofre }
               - { tipo: evaluacion }
 
-      - id: s4-circuitos-con-capacitores
-        titulo: Circuitos con capacitores
+  - id: e2-analisis
+    titulo: Transitorios y corriente alterna
+    secciones:
+      - id: s3-rc-rl-ca
+        titulo: RC, RL y CA
         unidades:
           - id: u05-circuitos-rc
             titulo: Circuitos RC
             nodos:
               - { tipo: leccion, leccion: rc-01 }
               - { tipo: leccion, leccion: rc-02 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u14-circuitos-rl
+            titulo: Circuitos RL
+            nodos:
+              - { tipo: leccion, leccion: rl-01 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u15-fasores
+            titulo: Fasores e impedancia
+            nodos:
+              - { tipo: leccion, leccion: ca-01 }
+              - { tipo: repaso }
+              - { tipo: cofre }
+              - { tipo: evaluacion }
+
+          - id: u16-potencia-ca
+            titulo: Potencia en corriente alterna
+            nodos:
+              - { tipo: leccion, leccion: ca-02 }
               - { tipo: repaso }
               - { tipo: cofre }
               - { tipo: evaluacion }

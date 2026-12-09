@@ -1,0 +1,149 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u05-circuitos-rc
+recorridos:
+  - id: u05-carga-del-capacitor
+    titulo: Carga de un capacitor
+    descripcion: 'Una fuente de 10 V carga un capacitor de 100 µF a través de 10 kΩ. Avanza en el tiempo y mira cómo sube su voltaje.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 10 V" }
+        - { id: s1, tipo: interruptor, desde: [0, 0], hasta: [3, 0], etiqueta: "S" }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R = 10 kΩ" }
+        - { id: c1, tipo: capacitor, desde: [6, 0], hasta: [6, 3], etiqueta: "C = 100 µF" }
+        - { id: w1, tipo: cable, desde: [6, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Primero la constante de tiempo: $\tau = R \cdot C = 10000 \cdot 0.0001 = 1 \text{ s}$. Atajo: kΩ por µF da milisegundos, $10 \cdot 100 = 1000 \text{ ms}$.'
+        resaltar: [r1, c1]
+        estado:
+          - { nombre: Vs, voltaje: 10 V }
+          - { nombre: R, resistencia: 10 kΩ }
+          - { nombre: τ, nota: 1 s }
+      - texto: 'En $t = 0$ se cierra el interruptor. El capacitor está descargado (0 V) y actúa como un corto: todo el voltaje cae en R y la corriente es la máxima, $\frac{10}{10 \text{ kΩ}} = 1 \text{ mA}$.'
+        resaltar: [s1, r1]
+        estado:
+          - { nombre: C, voltaje: 0 V, corriente: 1 mA }
+          - { nombre: R, voltaje: 10 V, corriente: 1 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+      - texto: 'En $t = \tau = 1 \text{ s}$: $v_C = 10(1 - e^{-1}) = 6.32 \text{ V}$, el 63 %. La corriente bajó a $1 \cdot e^{-1} = 0.37 \text{ mA}$.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, voltaje: 6.32 V, corriente: 0.37 mA }
+          - { nombre: R, voltaje: 3.68 V, corriente: 0.37 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 6.32 }
+      - texto: 'En $t = 2\tau$: $v_C = 10(1 - e^{-2}) = 8.65 \text{ V}$ (86 %). Cada τ cierra el 63 % de lo que falta.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, voltaje: 8.65 V, corriente: 0.14 mA }
+          - { nombre: R, voltaje: 1.35 V, corriente: 0.14 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 6.32 }
+            - { etiqueta: t = 2τ, valor: 8.65 }
+      - texto: 'En $t = 3\tau$: $v_C = 9.50 \text{ V}$ (95 %), y la corriente es apenas 0.05 mA.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, voltaje: 9.50 V, corriente: 0.05 mA }
+          - { nombre: R, voltaje: 0.50 V, corriente: 0.05 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 6.32 }
+            - { etiqueta: t = 2τ, valor: 8.65 }
+            - { etiqueta: t = 3τ, valor: 9.50 }
+      - texto: 'En $t = 5\tau = 5 \text{ s}$: $v_C = 9.93 \text{ V}$, más del 99 %. Se considera cargado: ya no pasa corriente y el capacitor se comporta como circuito abierto.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, voltaje: 9.93 V, corriente: 0 mA }
+          - { nombre: R, voltaje: 0 V, corriente: 0 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 0 }
+            - { etiqueta: t = 1τ, valor: 6.32 }
+            - { etiqueta: t = 2τ, valor: 8.65 }
+            - { etiqueta: t = 3τ, valor: 9.50 }
+            - { etiqueta: t = 5τ, valor: 9.93 }
+      - texto: 'Energía guardada al final: $E = \frac{1}{2} C V^2 = \frac{1}{2} \cdot 0.0001 \cdot 10^2 = 0.005 \text{ J} = 5 \text{ mJ}$.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, nota: guarda 5 mJ }
+
+  - id: u05-descarga-del-capacitor
+    titulo: Descarga de un capacitor
+    descripcion: 'Un capacitor de 500 µF cargado a 12 V se descarga por un resistor de 2 kΩ al cerrar el interruptor.'
+    diagrama:
+      elementos:
+        - { id: c1, tipo: capacitor, desde: [0, 3], hasta: [0, 0], etiqueta: "C = 500 µF" }
+        - { id: s1, tipo: interruptor, desde: [0, 0], hasta: [4, 0], etiqueta: "S" }
+        - { id: r1, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R = 2 kΩ" }
+        - { id: w1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Antes de cerrar, el capacitor guarda $E = \frac{1}{2} \cdot 0.0005 \cdot 12^2 = 36 \text{ mJ}$. La constante de tiempo es $\tau = 2 \text{ kΩ} \cdot 500 \text{ µF} = 1000 \text{ ms} = 1 \text{ s}$.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, voltaje: 12 V, nota: guarda 36 mJ }
+          - { nombre: R, resistencia: 2 kΩ }
+          - { nombre: τ, nota: 1 s }
+      - texto: 'En $t = 0$ se cierra el interruptor. El voltaje del capacitor no puede saltar: sigue en 12 V, y queda aplicado al resistor. $i = \frac{12}{2 \text{ kΩ}} = 6 \text{ mA}$.'
+        resaltar: [s1, r1]
+        estado:
+          - { nombre: C, corriente: 6 mA }
+          - { nombre: R, voltaje: 12 V, corriente: 6 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 12 }
+      - texto: 'En $t = \tau$: $v_C = 12 e^{-1} = 4.41 \text{ V}$, le queda el 37 %. La corriente baja igual: 2.21 mA.'
+        resaltar: [c1, r1]
+        estado:
+          - { nombre: C, voltaje: 4.41 V, corriente: 2.21 mA }
+          - { nombre: R, voltaje: 4.41 V, corriente: 2.21 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 12 }
+            - { etiqueta: t = 1τ, valor: 4.41 }
+      - texto: 'En $t = 2\tau$: $v_C = 12 e^{-2} = 1.62 \text{ V}$; en $3\tau$: 0.60 V.'
+        resaltar: [c1]
+        estado:
+          - { nombre: C, voltaje: 0.60 V, corriente: 0.30 mA }
+          - { nombre: R, voltaje: 0.60 V, corriente: 0.30 mA }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 12 }
+            - { etiqueta: t = 1τ, valor: 4.41 }
+            - { etiqueta: t = 2τ, valor: 1.62 }
+            - { etiqueta: t = 3τ, valor: 0.60 }
+      - texto: 'En $t = 5\tau$: $v_C = 0.08 \text{ V}$, menos del 1 %. Los 36 mJ que guardaba se convirtieron en calor en el resistor.'
+        resaltar: [r1]
+        estado:
+          - { nombre: C, voltaje: 0.08 V, corriente: 0 mA, nota: ya casi no guarda energía }
+          - { nombre: R, voltaje: 0.08 V, corriente: 0 mA, nota: convirtió 36 mJ en calor }
+        grafica:
+          titulo: Voltaje del capacitor
+          unidad: V
+          barras:
+            - { etiqueta: t = 0, valor: 12 }
+            - { etiqueta: t = 1τ, valor: 4.41 }
+            - { etiqueta: t = 2τ, valor: 1.62 }
+            - { etiqueta: t = 3τ, valor: 0.60 }
+            - { etiqueta: t = 5τ, valor: 0.08 }

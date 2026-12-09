@@ -1,0 +1,150 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u02-serie-y-paralelo
+recorridos:
+  - id: u02-dos-en-serie
+    titulo: Dos resistores en serie
+    descripcion: 'Una fuente de 24 V con R1 = 2 Ω y R2 = 4 Ω en serie. Reducimos, calculamos la corriente y volvemos al circuito original.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 24 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "R1 = 2 Ω" }
+        - { id: r2, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R2 = 4 Ω" }
+        - { id: c1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'R1 y R2 están uno tras otro, sin ninguna rama en medio: están en serie y les pasa la misma corriente.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: V1, voltaje: 24 V }
+          - { nombre: R1, resistencia: 2 Ω }
+          - { nombre: R2, resistencia: 4 Ω }
+      - texto: 'En serie, las resistencias se suman: $R_{eq} = R_1 + R_2 = 2 + 4 = 6 \text{ Ω}$. El circuito queda con un solo resistor.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 24 V" }
+            - { id: c2, tipo: cable, desde: [0, 0], hasta: [4, 0] }
+            - { id: req, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "Req = 6 Ω" }
+            - { id: c1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+        resaltar: [req]
+        estado:
+          - { nombre: Req, resistencia: 6 Ω }
+      - texto: 'Ley de Ohm con el equivalente: $I = \frac{24}{6} = 4 \text{ A}$.'
+        resaltar: [req, v1]
+        estado:
+          - { nombre: Req, corriente: 4 A, voltaje: 24 V }
+          - { nombre: V1, corriente: 4 A }
+      - texto: 'Regresamos al circuito original. Como están en serie, los 4 A pasan por R1 y por R2.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 24 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "R1 = 2 Ω" }
+            - { id: r2, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R2 = 4 Ω" }
+            - { id: c1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: R1, corriente: 4 A }
+          - { nombre: R2, corriente: 4 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: V1, valor: 4 }
+            - { etiqueta: R1, valor: 4 }
+            - { etiqueta: R2, valor: 4 }
+      - texto: 'Cada resistor se queda con una parte del voltaje: $V_1 = 4 \cdot 2 = 8 \text{ V}$ y $V_2 = 4 \cdot 4 = 16 \text{ V}$. El resistor más grande se lleva más voltaje.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: R1, voltaje: 8 V }
+          - { nombre: R2, voltaje: 16 V }
+        grafica:
+          titulo: Voltaje
+          unidad: V
+          barras:
+            - { etiqueta: V1, valor: 24 }
+            - { etiqueta: R1, valor: 8 }
+            - { etiqueta: R2, valor: 16 }
+      - texto: 'Comprobación: $8 + 16 = 24 \text{ V}$, igual a la fuente. Potencias: R1 absorbe 32 W, R2 absorbe 64 W y la fuente entrega $24 \cdot 4 = 96 \text{ W}$.'
+        resaltar: [v1, r1, r2]
+        estado:
+          - { nombre: R1, potencia: 32 W }
+          - { nombre: R2, potencia: 64 W }
+          - { nombre: V1, potencia: 96 W (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: V1 entrega, valor: 96 }
+            - { etiqueta: R1, valor: 32 }
+            - { etiqueta: R2, valor: 64 }
+
+  - id: u02-dos-en-paralelo
+    titulo: Dos resistores en paralelo
+    descripcion: 'Una fuente de 12 V con R1 = 6 Ω y R2 = 3 Ω en paralelo. Mira cómo se reparte la corriente.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 6 Ω" }
+        - { id: c2, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r2, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R2 = 3 Ω" }
+        - { id: c3, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c4, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "a" }
+        - { punto: [3, 3], etiqueta: "b" }
+    pasos:
+      - texto: 'R1 y R2 se conectan a los mismos dos nodos, a y b: están en paralelo y comparten el mismo voltaje.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 6 Ω }
+          - { nombre: R2, resistencia: 3 Ω }
+      - texto: 'Los nodos a y b están unidos a la fuente, así que cada resistor tiene 12 V.'
+        resaltar: [v1, r1, r2]
+        estado:
+          - { nombre: R1, voltaje: 12 V }
+          - { nombre: R2, voltaje: 12 V }
+      - texto: 'Cada rama calcula su corriente por separado: $I_1 = \frac{12}{6} = 2 \text{ A}$ y $I_2 = \frac{12}{3} = 4 \text{ A}$. Por el resistor menor pasa más corriente.'
+        resaltar: [r1, r2]
+        estado:
+          - { nombre: R1, corriente: 2 A }
+          - { nombre: R2, corriente: 4 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: R1, valor: 2 }
+            - { etiqueta: R2, valor: 4 }
+      - texto: 'En el nodo a, la corriente de la fuente se divide: $I = I_1 + I_2 = 2 + 4 = 6 \text{ A}$.'
+        resaltar: [c1, c2, v1]
+        estado:
+          - { nombre: V1, corriente: 6 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: V1, valor: 6 }
+            - { etiqueta: R1, valor: 2 }
+            - { etiqueta: R2, valor: 4 }
+      - texto: 'El equivalente da lo mismo: $R_{eq} = \frac{6 \cdot 3}{6 + 3} = 2 \text{ Ω}$ y $\frac{12}{2} = 6 \text{ A}$. Fíjate que $R_{eq}$ es menor que el resistor más chico.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+            - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: req, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Req = 2 Ω" }
+            - { id: c4, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [req]
+        estado:
+          - { nombre: Req, resistencia: 2 Ω, voltaje: 12 V, corriente: 6 A }
+      - texto: 'Potencias: R1 absorbe $12 \cdot 2 = 24 \text{ W}$, R2 absorbe $12 \cdot 4 = 48 \text{ W}$ y la fuente entrega $12 \cdot 6 = 72 \text{ W}$.'
+        resaltar: [v1, req]
+        estado:
+          - { nombre: R1, potencia: 24 W }
+          - { nombre: R2, potencia: 48 W }
+          - { nombre: V1, potencia: 72 W (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: V1 entrega, valor: 72 }
+            - { etiqueta: R1, valor: 24 }
+            - { etiqueta: R2, valor: 48 }

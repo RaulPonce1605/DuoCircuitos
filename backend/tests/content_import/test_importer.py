@@ -36,12 +36,12 @@ async def test_imports_real_syllabus(db: AsyncSession) -> None:
     summary = await import_syllabus(db, DEFAULT_SYLLABUS_DIR)
 
     assert await _count(db, Stage) == 2
-    assert await _count(db, Section) == 4
-    assert await _count(db, Unit) == 5
-    assert await _count(db, Lesson) == 10
-    assert await _count(db, Node) == 25
-    assert await _count(db, Exercise) == 55
-    assert summary.created["exercises"] == 55
+    assert await _count(db, Section) == 3
+    assert await _count(db, Unit) == 16
+    assert await _count(db, Lesson) == 34
+    assert await _count(db, Node) == 82
+    assert await _count(db, Exercise) == 183
+    assert summary.created["exercises"] == 183
     assert not summary.updated and not summary.archived
 
 
@@ -55,12 +55,13 @@ async def test_node_keys_order_and_types(db: AsyncSession) -> None:
     ).all()
     assert [(n.key, n.type) for n in nodes] == [
         ("ohm-01", "lesson"),
-        ("ohm-02", "lesson"),
+        ("res-01", "lesson"),
+        ("pot-00", "lesson"),
         ("u01-ley-de-ohm:review:1", "review"),
         ("u01-ley-de-ohm:chest:1", "chest"),
         ("u01-ley-de-ohm:assessment:1", "assessment"),
     ]
-    assert nodes[0].lesson_id is not None and nodes[2].lesson_id is None
+    assert nodes[0].lesson_id is not None and nodes[3].lesson_id is None
 
 
 async def test_exercise_spec_round_trips_to_the_syllabus_model(db: AsyncSession) -> None:
@@ -91,7 +92,7 @@ async def test_changes_update_rows_in_place(db: AsyncSession, syllabus_copy: Pat
     _edit(
         syllabus_copy,
         "unidades/u01-ley-de-ohm/ohm-01.md",
-        "titulo: Voltaje, corriente y resistencia",
+        "titulo: Resistencias y fuentes",
         "titulo: Magnitudes básicas",
     )
 

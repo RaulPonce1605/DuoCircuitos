@@ -3,7 +3,7 @@ import uuid
 from pydantic import BaseModel
 
 from app.schemas.achievements import BadgeRead
-from app.schemas.exercises import ExerciseAnswer, ExercisePublic
+from app.schemas.exercises import DiagramPublic, ExerciseAnswer, ExercisePublic
 from app.schemas.path import NodeType
 from app.schemas.user import EnergyRead
 
@@ -19,6 +19,36 @@ class NodeRefRead(BaseModel):
     key: str
     type: NodeType
     unit_title: str
+
+
+class LearnExampleRead(BaseModel):
+    prompt: str
+    # Pasos con fórmulas entre `$...$` y valores fijos.
+    steps: list[str]
+
+
+class LearnCardRead(BaseModel):
+    title: str
+    # Texto con fórmulas entre `$...$`.
+    text: str
+    # La fórmula clave sin `$`; null si la tarjeta no lleva.
+    formula: str | None
+    diagram: DiagramPublic | None
+    example: LearnExampleRead | None
+
+
+class LessonLearnRead(BaseModel):
+    """La pantalla "Aprende" de una lección: se ve antes del primer ejercicio y no gasta energía.
+
+    Si el temario aún no tiene tarjetas para la lección, `cards` viene vacía y la app muestra
+    `theory` (Markdown con fórmulas entre `$...$`).
+    """
+
+    slug: str
+    title: str
+    objectives: list[str]
+    cards: list[LearnCardRead]
+    theory: str
 
 
 class LessonProgressRead(BaseModel):
@@ -51,6 +81,8 @@ class CheckResultRead(BaseModel):
     # Se muestran DESPUÉS de Comprobar, nunca antes (CLAUDE.md 5.4).
     correct_answer: str
     explanation: str
+    # Solución paso a paso (fórmulas entre `$...$`), con los valores de esta instancia.
+    steps: list[str]
     progress: LessonProgressRead
     # El siguiente ejercicio de la cola; null si la lección terminó.
     next_exercise: ExerciseInstanceRead | None

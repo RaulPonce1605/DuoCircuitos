@@ -51,7 +51,7 @@ def state(user: User, now: datetime) -> EnergyState:
     """La energía como la ve el alumno ahora (no modifica la fila)."""
     settings = get_settings()
     used = min(user.energy_used or 0, settings.energy_max)
-    if used == 0:
+    if used == 0 or user.is_superuser:  # el superusuario de demo nunca se queda sin energía
         return EnergyState(
             current=settings.energy_max, max=settings.energy_max, next_refill_at=None
         )
@@ -78,7 +78,7 @@ def require(user: User, now: datetime) -> None:
 
 def spend(user: User, amount: int, now: datetime) -> None:
     """Gasta energía (sin bajar de 0). La fila del usuario debe estar bloqueada."""
-    if amount <= 0:
+    if amount <= 0 or user.is_superuser:
         return
     _settle(user, now)
     if user.energy_used == 0:

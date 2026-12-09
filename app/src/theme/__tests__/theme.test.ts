@@ -33,6 +33,9 @@ const PAIRS: [keyof ColorTokens, keyof ColorTokens, number][] = [
   ["coins", "surface", 3],
   ["warning", "surface", 3],
   ["locked", "surface", 2],
+  ["textOnPrimary", "success", 4.5],
+  ["textOnPrimary", "error", 4.5],
+  ["accent", "accentSoft", 4.5],
 ];
 
 describe.each([

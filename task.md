@@ -124,6 +124,27 @@ Esta fase es para que todo lo hecho funcione sin fallas, no para empezar funcion
 - [ ] **R** — README final: cómo levantar el proyecto y cómo agregar una lección
 - [ ] **Todos** — Guion de la demo y presentación; ensayarla al menos 2 veces
 
+## Rediseño DuoCircuitos
+
+Identidad propia, onboarding con test de nivel, temario nuevo en tres secciones y superusuario
+para la demo. Alex tomó estas tareas; Ali no participa por ahora. Las decisiones quedan en
+[`docs/bitacora-decisiones.md`](docs/bitacora-decisiones.md).
+
+- [x] **Alex** — Bitácora de decisiones y tareas del rediseño en `task.md`
+- [x] **Alex** — Identidad DuoCircuitos: nombre, logo SVG, paleta más viva y mascota robot con estados
+- [x] **Alex** — Componente de fórmulas (fracciones apiladas, subíndices, unidades) y animaciones suaves
+- [x] **Alex** — Backend del test de nivel: preguntas del temario y ubicación del alumno en el camino
+- [x] **Alex** — Diagramas y pasos de solución en ejercicios numéricos (formato del temario y backend)
+- [x] **Alex** — Onboarding en la app: bienvenida, "sé poco / algo / mucho" y test de nivel
+- [x] **Alex** — Temario nuevo: CD básica, CD análisis, RC/RL y CA, con diagramas en cada cálculo
+- [x] **Alex** — Superusuario de demo: desbloquea todo el camino y no gasta energía
+- [x] **Alex** — Retroalimentación paso a paso, robots que reaccionan y personajes en los ejercicios
+- [x] **Alex** — Pantalla "Aprende" con teoría, fórmula, dibujo y ejemplo resuelto antes de cada lección
+- [x] **Alex** — Unidad 1 desde los apuntes de clase (resistencias, fuentes, Ley de Ohm, potencia) y ejercicios de concepto antes que de cálculo
+- [x] **Alex** — Ejemplos resueltos paso a paso (timelapse) en unidad 1, serie y paralelo, LCK y LVK, estrella-delta y Thévenin
+- [x] **Alex** — Tarjetas "Aprende" para las demás lecciones
+- [x] **Alex** — Ejemplos resueltos para las demás unidades (nodos, mallas, superposición, RC, RL y CA)
+
 ## El proyecto está terminado cuando
 
 - Un alumno nuevo se registra y completa al menos 3 unidades en web y en el celular.

@@ -50,3 +50,10 @@ class User(CreatedAtMixin, Base):
     # Tienda (docs/diseno/tienda.md).
     coins: Mapped[int] = mapped_column(default=0, server_default="0")
     streak_freezes: Mapped[int] = mapped_column(default=0, server_default="0")
+
+    # Cuándo terminó el test de nivel del onboarding; null = aún no lo hace.
+    placement_completed_at: Mapped[datetime | None]
+
+    # Superusuario de demo: ve todo el camino desbloqueado y no gasta energía. Solo lo activa
+    # `app.seed_superuser` con los datos del .env; no se puede pedir desde la API.
+    is_superuser: Mapped[bool] = mapped_column(default=False, server_default="false")

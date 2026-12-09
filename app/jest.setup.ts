@@ -26,3 +26,7 @@ jest.mock("@/services/query-client", () => {
       }),
   };
 });
+
+// Reanimated necesita el motor nativo de worklets, que Jest no tiene (y su mock oficial también
+// lo carga). Este mock cubre lo que usa la app: las animaciones saltan a su valor final.
+jest.mock("react-native-reanimated", () => jest.requireActual("./jest/reanimated-mock"));

@@ -1,0 +1,109 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u09-potencia
+recorridos:
+  - id: u09-potencia-en-serie
+    titulo: Potencia de tres resistores en serie
+    descripcion: 'Una fuente de 18 V con R1 = 1 Ω, R2 = 2 Ω y R3 = 3 Ω en serie. Calculamos la potencia de cada uno y el balance.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 18 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "R1 = 1 Ω" }
+        - { id: r2, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R2 = 2 Ω" }
+        - { id: r3, tipo: resistor, desde: [4, 3], hasta: [0, 3], etiqueta: "R3 = 3 Ω" }
+    pasos:
+      - texto: 'Los tres están en serie: $R_{eq} = 1 + 2 + 3 = 6 \text{ Ω}$.'
+        resaltar: [r1, r2, r3]
+        estado:
+          - { nombre: V1, voltaje: 18 V }
+          - { nombre: R1, resistencia: 1 Ω }
+          - { nombre: R2, resistencia: 2 Ω }
+          - { nombre: R3, resistencia: 3 Ω }
+      - texto: 'Corriente: $I = \frac{18}{6} = 3 \text{ A}$, la misma en los tres.'
+        resaltar: [r1, r2, r3, v1]
+        estado:
+          - { nombre: R1, corriente: 3 A }
+          - { nombre: R2, corriente: 3 A }
+          - { nombre: R3, corriente: 3 A }
+          - { nombre: V1, corriente: 3 A }
+      - texto: 'En serie conviene $P = I^2 R$ porque la corriente es la misma: $P_1 = 9 \cdot 1 = 9 \text{ W}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, potencia: 9 W }
+      - texto: '$P_2 = 9 \cdot 2 = 18 \text{ W}$ y $P_3 = 9 \cdot 3 = 27 \text{ W}$. En serie, el resistor más grande disipa más.'
+        resaltar: [r2, r3]
+        estado:
+          - { nombre: R2, potencia: 18 W }
+          - { nombre: R3, potencia: 27 W }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: R1, valor: 9 }
+            - { etiqueta: R2, valor: 18 }
+            - { etiqueta: R3, valor: 27 }
+      - texto: 'Balance: $9 + 18 + 27 = 54 \text{ W}$ y la fuente entrega $18 \cdot 3 = 54 \text{ W}$. También $\frac{18^2}{6} = 54 \text{ W}$.'
+        resaltar: [v1]
+        estado:
+          - { nombre: V1, potencia: 54 W (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: V1 entrega, valor: 54 }
+            - { etiqueta: Suma de R, valor: 54 }
+
+  - id: u09-potencia-en-paralelo
+    titulo: Potencia de tres resistores en paralelo
+    descripcion: 'Una fuente de 12 V con R1 = 4 Ω, R2 = 6 Ω y R3 = 12 Ω en paralelo.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 4 Ω" }
+        - { id: c2, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r2, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R2 = 6 Ω" }
+        - { id: c3, tipo: cable, desde: [6, 0], hasta: [9, 0] }
+        - { id: r3, tipo: resistor, desde: [9, 0], hasta: [9, 3], etiqueta: "R3 = 12 Ω" }
+        - { id: c4, tipo: cable, desde: [9, 3], hasta: [6, 3] }
+        - { id: c5, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c6, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'En paralelo todos tienen el voltaje de la fuente, 12 V. Por eso conviene $P = \frac{V^2}{R}$.'
+        resaltar: [r1, r2, r3]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 4 Ω, voltaje: 12 V }
+          - { nombre: R2, resistencia: 6 Ω, voltaje: 12 V }
+          - { nombre: R3, resistencia: 12 Ω, voltaje: 12 V }
+      - texto: '$P_1 = \frac{144}{4} = 36 \text{ W}$, $P_2 = \frac{144}{6} = 24 \text{ W}$ y $P_3 = \frac{144}{12} = 12 \text{ W}$. En paralelo, el resistor más chico disipa más.'
+        resaltar: [r1, r2, r3]
+        estado:
+          - { nombre: R1, potencia: 36 W }
+          - { nombre: R2, potencia: 24 W }
+          - { nombre: R3, potencia: 12 W }
+        grafica:
+          titulo: Potencia
+          unidad: W
+          barras:
+            - { etiqueta: R1, valor: 36 }
+            - { etiqueta: R2, valor: 24 }
+            - { etiqueta: R3, valor: 12 }
+      - texto: 'Corrientes: $\frac{12}{4} = 3 \text{ A}$, $\frac{12}{6} = 2 \text{ A}$ y $\frac{12}{12} = 1 \text{ A}$. La fuente da $3 + 2 + 1 = 6 \text{ A}$.'
+        resaltar: [c1, v1]
+        estado:
+          - { nombre: R1, corriente: 3 A }
+          - { nombre: R2, corriente: 2 A }
+          - { nombre: R3, corriente: 1 A }
+          - { nombre: V1, corriente: 6 A }
+      - texto: 'Balance: $36 + 24 + 12 = 72 \text{ W}$ y la fuente entrega $12 \cdot 6 = 72 \text{ W}$.'
+        resaltar: [v1]
+        estado:
+          - { nombre: V1, potencia: 72 W (entrega) }
+      - texto: 'Si el voltaje se triplicara a 36 V, cada potencia se multiplicaría por $3^2 = 9$: R1 pasaría de 36 W a 324 W.'
+        resaltar: [r1]
+        grafica:
+          titulo: Potencia de R1
+          unidad: W
+          barras:
+            - { etiqueta: Con 12 V, valor: 36 }
+            - { etiqueta: Con 36 V, valor: 324 }

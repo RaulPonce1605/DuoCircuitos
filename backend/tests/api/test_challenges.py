@@ -56,10 +56,10 @@ async def test_finishing_a_lesson_moves_the_challenges(
     daily = {c["kind"]: c for c in data["daily"]}
     assert daily["complete_lessons"]["completed_at"] is not None
     assert daily["perfect_lessons"]["completed_at"] is not None
-    assert daily["first_try_correct"]["progress"] == 5
-    assert data["monthly"][0]["progress"] == 55  # la EXP de la lección
+    assert daily["first_try_correct"]["progress"] == 7
+    assert data["monthly"][0]["progress"] == 75  # la EXP de la lección
     me = (await client.get("/me", headers=auth_headers)).json()
-    assert me["xp_total"] == 55 + 10 + 15
+    assert me["xp_total"] == 75 + 10 + 15
 
 
 async def test_challenges_require_login(client: AsyncClient) -> None:

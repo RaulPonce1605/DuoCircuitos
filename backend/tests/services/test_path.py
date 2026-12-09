@@ -47,7 +47,7 @@ async def test_new_user_only_has_the_first_lesson(
     nodes = _nodes(path)
 
     assert len(path.stages) == 2
-    assert len(nodes) == 25
+    assert len(nodes) == 82
     assert nodes[0].key == "ohm-01"
     assert nodes[0].status == "available" and nodes[0].is_current
     assert all(node.status == "locked" for node in nodes[1:])
@@ -62,15 +62,15 @@ async def test_completing_a_lesson_unlocks_the_next(
     status = _status(await path_service.get_path(db, user_session.user))
 
     assert status["ohm-01"] == "completed"
-    assert status["ohm-02"] == "available"
+    assert status["res-01"] == "available"
     assert status["u01-ley-de-ohm:review:1"] == "locked"
-    assert status["sp-01"] == "locked"
+    assert status["ser-01"] == "locked"
 
 
 async def test_finishing_unit_lessons_opens_extras_and_next_unit(
     db: AsyncSession, user_session: auth_service.Session
 ) -> None:
-    await _complete(db, user_session.user, "ohm-01", "ohm-02")
+    await _complete(db, user_session.user, "ohm-01", "res-01", "pot-00")
     path = await path_service.get_path(db, user_session.user)
     status = _status(path)
 
@@ -78,7 +78,7 @@ async def test_finishing_unit_lessons_opens_extras_and_next_unit(
     assert status["u01-ley-de-ohm:review:1"] == "available"
     assert status["u01-ley-de-ohm:chest:1"] == "locked"
     assert status["u01-ley-de-ohm:assessment:1"] == "locked"
-    assert status["sp-01"] == "locked"
+    assert status["ser-01"] == "locked"
     current = [node.key for node in _nodes(path) if node.is_current]
     assert current == ["u01-ley-de-ohm:review:1"]
 
@@ -91,12 +91,12 @@ async def test_finishing_unit_lessons_opens_extras_and_next_unit(
     await _complete(db, user_session.user, "u01-ley-de-ohm:chest:1")
     status = _status(await path_service.get_path(db, user_session.user))
     assert status["u01-ley-de-ohm:assessment:1"] == "available"
-    assert status["sp-01"] == "locked"
+    assert status["ser-01"] == "locked"
 
     await _complete(db, user_session.user, "u01-ley-de-ohm:assessment:1")
     status = _status(await path_service.get_path(db, user_session.user))
-    assert status["sp-01"] == "available"
-    assert status["sp-02"] == "locked"
+    assert status["ser-01"] == "available"
+    assert status["par-01"] == "locked"
 
 
 async def test_progress_is_per_user(db: AsyncSession, user_session: auth_service.Session) -> None:
@@ -109,7 +109,7 @@ async def test_progress_is_per_user(db: AsyncSession, user_session: auth_service
     )
     await _complete(db, user_session.user, "ohm-01")
 
-    assert _status(await path_service.get_path(db, other.user))["ohm-02"] == "locked"
+    assert _status(await path_service.get_path(db, other.user))["res-01"] == "locked"
 
 
 async def test_archived_nodes_are_hidden(
@@ -129,13 +129,13 @@ async def test_get_unlocked_node(db: AsyncSession, user_session: auth_service.Se
     user = user_session.user
     assert (await path_service.get_unlocked_node(db, user, "ohm-01")).key == "ohm-01"
     with pytest.raises(NodeLocked):
-        await path_service.get_unlocked_node(db, user, "ohm-02")
+        await path_service.get_unlocked_node(db, user, "res-01")
     with pytest.raises(NodeLocked):
         await path_service.get_unlocked_node(db, user, "u01-ley-de-ohm:review:1")
     with pytest.raises(NotFound):
         await path_service.get_unlocked_node(db, user, "no-existe")
 
-    await _complete(db, user, "ohm-01", "ohm-02")
+    await _complete(db, user, "ohm-01", "res-01", "pot-00")
     review = await path_service.get_unlocked_node(db, user, "u01-ley-de-ohm:review:1")
     assert (review.type, review.lesson) == ("review", None)
     # Un nodo completado se puede repetir.

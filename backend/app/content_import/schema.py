@@ -64,6 +64,9 @@ class ExerciseBase(SyllabusModel):
     prompt: NonEmptyStr = Field(alias="enunciado")
     explanation: NonEmptyStr = Field(alias="explicacion")
     hints: list[NonEmptyStr] = Field(alias="pistas", min_length=2)
+    # Solución paso a paso con fórmulas (`$...$`). Se muestra solo DESPUÉS de Comprobar, como la
+    # explicación. En `numeric` puede usar `[[param]]` y `[[= expr | unidad]]`.
+    steps: list[NonEmptyStr] = Field(default_factory=list, alias="pasos")
 
 
 class MultipleChoiceExercise(ExerciseBase):
@@ -117,6 +120,9 @@ class NumericExercise(ExerciseBase):
     solution: NonEmptyStr = Field(alias="solucion")
     unit: NonEmptyStr = Field(alias="unidad")
     tolerance: Tolerance = Field(alias="tolerancia")
+    # Dibujo del circuito del problema (solo se muestra; no se toca). Las etiquetas pueden usar
+    # `[[param | unidad]]` para mostrar los valores sorteados.
+    diagram: "Diagram | None" = Field(default=None, alias="diagrama")
 
     @field_validator("parameters")
     @classmethod
@@ -139,6 +145,8 @@ DiagramKind = Literal[
     "voltimetro",
     "interruptor",
     "foco",
+    "fuente_voltaje_dependiente",
+    "fuente_corriente_dependiente",
 ]
 DIAGRAM_MAX_COORD = 12
 ELEMENT_ID_PATTERN = r"^[a-z][a-z0-9]*$"
@@ -224,10 +232,92 @@ class CircuitDiagramExercise(ExerciseBase):
         return [e.label for e in self.diagram.elements if e.id in chosen and e.label]
 
 
+NumericExercise.model_rebuild()
+
+
 Exercise = Annotated[
     MultipleChoiceExercise | FillPatternExercise | NumericExercise | CircuitDiagramExercise,
     Field(discriminator="type"),
 ]
+
+
+# --- Aprende (teoría antes de los ejercicios) --------------------------------------------------
+
+
+class LearnExample(SyllabusModel):
+    """Un ejemplo resuelto con valores fijos (sin `[[...]]`): enunciado y pasos con `$...$`."""
+
+    prompt: NonEmptyStr = Field(alias="enunciado")
+    steps: list[NonEmptyStr] = Field(alias="pasos", min_length=1)
+
+
+class LearnCard(SyllabusModel):
+    """Una tarjeta de la pantalla "Aprende": un concepto, su fórmula, un dibujo y un ejemplo."""
+
+    title: NonEmptyStr = Field(alias="titulo")
+    # Texto corto con fórmulas entre `$...$`.
+    text: NonEmptyStr = Field(alias="texto")
+    # La fórmula clave de la tarjeta, sin `$` (se dibuja grande).
+    formula: NonEmptyStr | None = None
+    diagram: Diagram | None = Field(default=None, alias="diagrama")
+    example: LearnExample | None = Field(default=None, alias="ejemplo")
+
+
+# --- Ejemplos resueltos paso a paso (`recorridos/<unidad>.yaml`) -------------------------------
+
+
+class WalkthroughState(SyllabusModel):
+    """Lo que ya se sabe de un elemento (o de un equivalente como "Req") en ese paso."""
+
+    name: NonEmptyStr = Field(alias="nombre")
+    resistance: NonEmptyStr | None = Field(default=None, alias="resistencia")
+    voltage: NonEmptyStr | None = Field(default=None, alias="voltaje")
+    current: NonEmptyStr | None = Field(default=None, alias="corriente")
+    power: NonEmptyStr | None = Field(default=None, alias="potencia")
+    # Otro dato que no es R, V, I ni P: constante de tiempo, carga, energía, factor de potencia...
+    note: NonEmptyStr | None = Field(default=None, alias="nota")
+
+
+class WalkthroughBar(SyllabusModel):
+    label: NonEmptyStr = Field(alias="etiqueta")
+    value: float = Field(alias="valor")
+
+
+class WalkthroughChart(SyllabusModel):
+    """Gráfica de barras de una magnitud (voltajes, corrientes o potencias) en ese paso."""
+
+    title: NonEmptyStr = Field(alias="titulo")
+    unit: NonEmptyStr = Field(alias="unidad")
+    bars: list[WalkthroughBar] = Field(alias="barras", min_length=1)
+
+
+class WalkthroughStep(SyllabusModel):
+    # Lo que pasa en este paso, con fórmulas entre `$...$`.
+    text: NonEmptyStr = Field(alias="texto")
+    # Si el circuito cambia (se reduce o se transforma), el nuevo dibujo desde este paso.
+    diagram: Diagram | None = Field(default=None, alias="diagrama")
+    # Ids de los elementos del dibujo actual que se iluminan en este paso.
+    highlight: list[Annotated[str, Field(pattern=ELEMENT_ID_PATTERN)]] = Field(
+        default_factory=list, alias="resaltar"
+    )
+    # Valores nuevos: se suman a los de los pasos anteriores (por `nombre`).
+    state: list[WalkthroughState] = Field(default_factory=list, alias="estado")
+    # Borra la tabla de estado antes de agregar la de este paso.
+    reset_state: bool = Field(default=False, alias="limpiar")
+    chart: WalkthroughChart | None = Field(default=None, alias="grafica")
+
+
+class Walkthrough(SyllabusModel):
+    id: SyllabusId
+    title: NonEmptyStr = Field(alias="titulo")
+    description: NonEmptyStr = Field(alias="descripcion")
+    diagram: Diagram = Field(alias="diagrama")
+    steps: list[WalkthroughStep] = Field(alias="pasos", min_length=2)
+
+
+class UnitWalkthroughs(SyllabusModel):
+    unit: SyllabusId = Field(alias="unidad")
+    walkthroughs: list[Walkthrough] = Field(alias="recorridos", min_length=1)
 
 
 # --- Lección ---------------------------------------------------------------------------------
@@ -239,6 +329,8 @@ class LessonFrontmatter(SyllabusModel):
     title: NonEmptyStr = Field(alias="titulo")
     objectives: list[NonEmptyStr] = Field(alias="objetivos", min_length=1)
     concepts: list[NonEmptyStr] = Field(alias="conceptos", min_length=1)
+    # Tarjetas que se ven antes del primer ejercicio. Si no hay, la app muestra la teoría.
+    learn: list[LearnCard] = Field(default_factory=list, alias="aprende")
     exercises: list[Exercise] = Field(alias="ejercicios", min_length=1)
 
 

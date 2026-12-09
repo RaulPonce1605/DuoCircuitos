@@ -11,13 +11,14 @@ async def test_get_path(client: AsyncClient, auth_headers: dict[str, str]) -> No
     data = response.json()
     first_unit = data["stages"][0]["sections"][0]["units"][0]
     assert first_unit["slug"] == "u01-ley-de-ohm"
+    assert first_unit["walkthrough_count"] == 2
     first = first_unit["nodes"][0]
     assert first == {
         "key": "ohm-01",
         "type": "lesson",
         "status": "available",
         "is_current": True,
-        "lesson": {"slug": "ohm-01", "title": "Voltaje, corriente y resistencia"},
+        "lesson": {"slug": "ohm-01", "title": "Resistencias y fuentes"},
     }
     # Nada de la solución ni del contenido de los ejercicios viaja en el camino.
     assert "correcta" not in response.text and "solucion" not in response.text

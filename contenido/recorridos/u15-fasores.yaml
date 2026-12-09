@@ -1,0 +1,86 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u15-fasores
+recorridos:
+  - id: u15-rl-en-ca
+    titulo: Un RL en serie con corriente alterna
+    descripcion: 'Una fuente de $100 \angle 0° \text{ V}$ con ω = 1000 rad/s alimenta R = 40 Ω en serie con L = 30 mH.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V = 100∠0° V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "R = 40 Ω" }
+        - { id: l1, tipo: inductor, desde: [4, 0], hasta: [4, 3], etiqueta: "L = 30 mH" }
+        - { id: w1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Reactancia del inductor: $X_L = \omega L = 1000 \cdot 0.030 = 30 \text{ Ω}$.'
+        resaltar: [l1]
+        estado:
+          - { nombre: V, voltaje: 100∠0° V }
+          - { nombre: R, resistencia: 40 Ω }
+          - { nombre: L, resistencia: j30 Ω }
+      - texto: 'Impedancia en serie: $Z = 40 + j30 \text{ Ω}$. Magnitud $|Z| = \sqrt{40^2 + 30^2} = 50 \text{ Ω}$ y ángulo $\theta = \text{arctan} \frac{30}{40} = 36.87°$.'
+        resaltar: [r1, l1]
+        estado:
+          - { nombre: Z, resistencia: 50∠36.87° Ω }
+      - texto: 'Ley de Ohm con fasores: $I = \frac{100 \angle 0°}{50 \angle 36.87°} = 2 \angle -36.87° \text{ A}$. La corriente va detrás del voltaje, como en todo inductor.'
+        resaltar: [v1, r1, l1]
+        estado:
+          - { nombre: V, corriente: 2∠−36.87° A }
+          - { nombre: R, corriente: 2∠−36.87° A }
+          - { nombre: L, corriente: 2∠−36.87° A }
+      - texto: 'Voltaje del resistor (en fase con la corriente): $V_R = 2 \cdot 40 = 80 \angle -36.87° \text{ V}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R, voltaje: 80∠−36.87° V }
+      - texto: 'Voltaje del inductor (90° adelante de la corriente): $V_L = 2 \cdot 30 = 60 \angle 53.13° \text{ V}$.'
+        resaltar: [l1]
+        estado:
+          - { nombre: L, voltaje: 60∠53.13° V }
+        grafica:
+          titulo: Magnitud del voltaje
+          unidad: V
+          barras:
+            - { etiqueta: Fuente, valor: 100 }
+            - { etiqueta: R, valor: 80 }
+            - { etiqueta: L, valor: 60 }
+      - texto: 'Ojo: $80 + 60 ≠ 100$. Los fasores se suman con su ángulo: $\sqrt{80^2 + 60^2} = 100 \text{ V}$. La LVK se cumple como suma de fasores.'
+        resaltar: [v1]
+
+  - id: u15-rc-en-ca
+    titulo: Un RC en serie con corriente alterna
+    descripcion: 'Una fuente de $50 \angle 0° \text{ V}$ con ω = 1000 rad/s alimenta R = 30 Ω en serie con C = 25 µF.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V = 50∠0° V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "R = 30 Ω" }
+        - { id: c1, tipo: capacitor, desde: [4, 0], hasta: [4, 3], etiqueta: "C = 25 µF" }
+        - { id: w1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Reactancia del capacitor: $X_C = \frac{1}{\omega C} = \frac{1}{1000 \cdot 0.000025} = 40 \text{ Ω}$.'
+        resaltar: [c1]
+        estado:
+          - { nombre: V, voltaje: 50∠0° V }
+          - { nombre: R, resistencia: 30 Ω }
+          - { nombre: C, resistencia: −j40 Ω }
+      - texto: 'En un capacitor la reactancia va con signo menos: $Z = 30 - j40 \text{ Ω}$, con $|Z| = 50 \text{ Ω}$ y $\theta = -53.13°$.'
+        resaltar: [r1, c1]
+        estado:
+          - { nombre: Z, resistencia: 50∠−53.13° Ω }
+      - texto: '$I = \frac{50 \angle 0°}{50 \angle -53.13°} = 1 \angle 53.13° \text{ A}$. Ahora la corriente va adelante del voltaje.'
+        resaltar: [v1, r1, c1]
+        estado:
+          - { nombre: R, corriente: 1∠53.13° A }
+          - { nombre: C, corriente: 1∠53.13° A }
+      - texto: '$V_R = 30 \angle 53.13° \text{ V}$ y $V_C = 40 \angle -36.87° \text{ V}$ (90° detrás de la corriente).'
+        resaltar: [r1, c1]
+        estado:
+          - { nombre: R, voltaje: 30∠53.13° V }
+          - { nombre: C, voltaje: 40∠−36.87° V }
+        grafica:
+          titulo: Magnitud del voltaje
+          unidad: V
+          barras:
+            - { etiqueta: Fuente, valor: 50 }
+            - { etiqueta: R, valor: 30 }
+            - { etiqueta: C, valor: 40 }
+      - texto: 'Comprobación: $\sqrt{30^2 + 40^2} = 50 \text{ V}$. Si la frecuencia subiera, $X_C$ bajaría y el capacitor dejaría pasar más corriente.'
+        resaltar: [c1]

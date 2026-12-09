@@ -44,7 +44,7 @@ async def test_finishing_a_lesson_joins_the_league_with_its_xp(
 
     assert data["joined"] is True
     assert data["members"] == [
-        {"rank": 1, "display_name": "Alumna", "xp": 55, "is_me": True, "zone": "promotion"}
+        {"rank": 1, "display_name": "Alumna", "xp": 75, "is_me": True, "zone": "promotion"}
     ]
 
 

@@ -39,6 +39,11 @@ class ExerciseValidator[SpecT: BaseModel](ABC):
     def check(self, spec: SpecT, state: dict[str, Any], answer: ExerciseAnswer) -> CheckOutcome:
         """Valida la respuesta. Lanza `InvalidAnswer` si no es del tipo esperado."""
 
+    def solution_steps(self, spec: SpecT, state: dict[str, Any]) -> list[str]:
+        """Los pasos de la solución para mostrar DESPUÉS de Comprobar (`pasos` del temario)."""
+        steps: list[str] = getattr(spec, "steps", [])
+        return list(steps)
+
     @abstractmethod
     def solution_spans(
         self, spec: SpecT, state: dict[str, Any], text: str

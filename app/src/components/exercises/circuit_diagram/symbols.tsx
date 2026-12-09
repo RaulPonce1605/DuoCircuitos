@@ -4,6 +4,7 @@ import type { ExerciseOf } from "@/components/exercises/types";
 import { fonts } from "@/theme";
 
 export type DiagramElement = ExerciseOf<"circuit_diagram">["elements"][number];
+export type DiagramNode = ExerciseOf<"circuit_diagram">["nodes"][number];
 
 /** Píxeles por unidad de la cuadrícula del temario y margen alrededor del dibujo. */
 export const GRID = 64;
@@ -130,6 +131,41 @@ export function ElementSymbol({ element, stroke, strokeWidth, textColor }: Symbo
         </>
       );
       break;
+    case "dependent_current_source":
+    case "dependent_voltage_source": {
+      // Rombo: así se distinguen las fuentes dependientes de las independientes (círculo).
+      const diamond = `M ${mid - radius} 0 L ${mid} ${-radius} L ${mid + radius} 0 L ${mid} ${radius} Z`;
+      if (element.kind === "dependent_current_source") {
+        body = (
+          <>
+            {leads}
+            <Path d={diamond} {...common} />
+            <Line x1={mid - radius / 2} y1={0} x2={mid + radius / 2} y2={0} {...common} />
+            <Path d={`M ${mid + radius / 2 - 6} -5 L ${mid + radius / 2} 0 L ${mid + radius / 2 - 6} 5`} {...common} />
+          </>
+        );
+      } else {
+        body = (
+          <>
+            {leads}
+            <Path d={diamond} {...common} />
+          </>
+        );
+        const font = { fill: textColor, fontSize: 13, fontFamily: fonts.heading, textAnchor: "middle" as const };
+        const offset = radius / 2;
+        centered = (
+          <>
+            <SvgText x={center.x + unit.x * offset} y={center.y + unit.y * offset + 5} {...font}>
+              {PLUS}
+            </SvgText>
+            <SvgText x={center.x - unit.x * offset} y={center.y - unit.y * offset + 5} {...font}>
+              {MINUS}
+            </SvgText>
+          </>
+        );
+      }
+      break;
+    }
     case "voltage_source":
     case "ammeter":
     case "voltmeter": {

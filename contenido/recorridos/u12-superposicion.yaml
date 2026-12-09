@@ -1,0 +1,164 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u12-superposicion
+recorridos:
+  - id: u12-superposicion-dos-fuentes
+    titulo: Superposición con dos fuentes
+    descripcion: 'V1 = 12 V con R1 = 4 Ω, R2 = 4 Ω a tierra y una fuente de 1.5 A que entra al nodo a. Calculamos el voltaje de a con una fuente a la vez.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+        - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: i1, tipo: fuente_corriente, desde: [6, 3], hasta: [6, 0], etiqueta: "I1 = 1.5 A" }
+        - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "a" }
+    pasos:
+      - texto: 'Superposición: la respuesta total es la suma de lo que produce cada fuente sola. Las demás se apagan: la de voltaje se vuelve cable y la de corriente, circuito abierto.'
+        resaltar: [v1, i1]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: I1, corriente: 1.5 A }
+          - { nombre: R1, resistencia: 4 Ω }
+          - { nombre: R2, resistencia: 4 Ω }
+      - texto: 'Solo V1: apagamos I1 (queda abierta). R1 y R2 forman un divisor: $V_a'' = 12 \cdot \frac{4}{4 + 4} = 6 \text{ V}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [3, 0], etiqueta: "a" }
+        resaltar: [v1, r1, r2]
+        estado:
+          - { nombre: Va por V1, voltaje: 6 V }
+      - texto: 'Solo I1: apagamos V1 (se vuelve cable). R1 y R2 quedan en paralelo: $2 \text{ Ω}$, y $V_a'''' = 1.5 \cdot 2 = 3 \text{ V}$.'
+        diagrama:
+          elementos:
+            - { id: c0, tipo: cable, desde: [0, 3], hasta: [0, 0] }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: i1, tipo: fuente_corriente, desde: [6, 3], hasta: [6, 0], etiqueta: "I1 = 1.5 A" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [3, 0], etiqueta: "a" }
+        resaltar: [c0, i1, r1, r2]
+        estado:
+          - { nombre: Va por I1, voltaje: 3 V }
+      - texto: 'Sumamos las dos partes: $V_a = 6 + 3 = 9 \text{ V}$.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: i1, tipo: fuente_corriente, desde: [6, 3], hasta: [6, 0], etiqueta: "I1 = 1.5 A" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+          nodos:
+            - { punto: [3, 0], etiqueta: "a" }
+        resaltar: [r2]
+        estado:
+          - { nombre: Va, voltaje: 9 V }
+          - { nombre: R2, voltaje: 9 V, corriente: 2.25 A }
+        grafica:
+          titulo: Voltaje del nodo a
+          unidad: V
+          barras:
+            - { etiqueta: Por V1, valor: 6 }
+            - { etiqueta: Por I1, valor: 3 }
+            - { etiqueta: Total, valor: 9 }
+      - texto: 'Comprobación con LCK en a: por R1 llegan $\frac{12 - 9}{4} = 0.75 \text{ A}$, I1 mete 1.5 A y por R2 bajan $\frac{9}{4} = 2.25 \text{ A}$. $0.75 + 1.5 = 2.25$.'
+        resaltar: [r1, i1, r2]
+        estado:
+          - { nombre: R1, voltaje: 3 V, corriente: 0.75 A }
+
+  - id: u12-transformar-fuentes
+    titulo: Transformación de fuentes
+    descripcion: 'V1 = 12 V con R1 = 3 Ω alimenta R2 = 6 Ω y una carga RL = 2 Ω. Transformamos fuentes hasta que el circuito queda en serie.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 3 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+        - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 2 Ω" }
+        - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'Una fuente de voltaje con un resistor en serie equivale a una fuente de corriente con el mismo resistor en paralelo, con $I = \frac{V}{R}$.'
+        resaltar: [v1, r1]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 3 Ω }
+          - { nombre: R2, resistencia: 6 Ω }
+          - { nombre: RL, resistencia: 2 Ω }
+      - texto: 'Transformamos V1 y R1: $I_s = \frac{12}{3} = 4 \text{ A}$ en paralelo con 3 Ω.'
+        diagrama:
+          elementos:
+            - { id: is, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "Is = 4 A" }
+            - { id: c4, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R1 = 3 Ω" }
+            - { id: c5, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: r2, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: c1, tipo: cable, desde: [6, 0], hasta: [9, 0] }
+            - { id: rl, tipo: resistor, desde: [9, 0], hasta: [9, 3], etiqueta: "RL = 2 Ω" }
+            - { id: c2, tipo: cable, desde: [9, 3], hasta: [6, 3] }
+            - { id: c6, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [is, r1]
+        estado:
+          - { nombre: Is, corriente: 4 A }
+      - texto: 'Ahora R1 y R2 están en paralelo: $3 \parallel 6 = \frac{18}{9} = 2 \text{ Ω}$.'
+        diagrama:
+          elementos:
+            - { id: is, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "Is = 4 A" }
+            - { id: c4, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+            - { id: rp, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rp = 2 Ω" }
+            - { id: c5, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 2 Ω" }
+            - { id: c6, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [rp]
+        estado:
+          - { nombre: Rp, resistencia: 2 Ω }
+      - texto: 'Transformamos de regreso: 4 A en paralelo con 2 Ω es una fuente de $4 \cdot 2 = 8 \text{ V}$ con 2 Ω en serie.'
+        diagrama:
+          elementos:
+            - { id: vs, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "Vs = 8 V" }
+            - { id: rp, tipo: resistor, desde: [0, 0], hasta: [4, 0], etiqueta: "Rp = 2 Ω" }
+            - { id: rl, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "RL = 2 Ω" }
+            - { id: c7, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+        resaltar: [vs, rp]
+        estado:
+          - { nombre: Vs, voltaje: 8 V }
+      - texto: 'Queda un circuito en serie: $I_L = \frac{8}{2 + 2} = 2 \text{ A}$ y $V_L = 2 \cdot 2 = 4 \text{ V}$.'
+        resaltar: [rl]
+        estado:
+          - { nombre: RL, corriente: 2 A, voltaje: 4 V, potencia: 8 W }
+      - texto: 'Comprobación con el original: $6 \parallel 2 = 1.5 \text{ Ω}$, total 4.5 Ω, la fuente da $\frac{12}{4.5} \approx 2.67 \text{ A}$ y el voltaje en la carga es $2.67 \cdot 1.5 = 4 \text{ V}$. Coincide.'
+        diagrama:
+          elementos:
+            - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+            - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 3 Ω" }
+            - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+            - { id: c1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+            - { id: rl, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "RL = 2 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+            - { id: c3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        resaltar: [r2, rl]
+        estado:
+          - { nombre: R2, voltaje: 4 V, corriente: 0.67 A }
+          - { nombre: R1, voltaje: 8 V, corriente: 2.67 A }
+        grafica:
+          titulo: Corriente
+          unidad: A
+          barras:
+            - { etiqueta: R1, valor: 2.67 }
+            - { etiqueta: R2, valor: 0.67 }
+            - { etiqueta: RL, valor: 2 }

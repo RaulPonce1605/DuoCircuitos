@@ -10,6 +10,7 @@ from app.schemas.lessons import (
     CheckResultRead,
     LessonAttemptRead,
     LessonAttemptSummaryRead,
+    LessonLearnRead,
 )
 from app.services import lessons as lesson_service
 from app.services.errors import (
@@ -36,6 +37,17 @@ router = APIRouter(tags=["lessons"], responses=VALIDATION_ERROR_RESPONSES)
 )
 async def start_lesson(lesson_slug: str, db: DbSession, user: CurrentUser) -> LessonAttemptRead:
     return await lesson_service.start_attempt(db, user, lesson_slug)
+
+
+@router.get(
+    "/lessons/{lesson_slug}/learn",
+    response_model=LessonLearnRead,
+    operation_id="getLessonLearn",
+    responses=error_responses(InvalidToken, NotFound, NodeLocked, NodeNotPlayable),
+)
+async def get_lesson_learn(lesson_slug: str, db: DbSession, user: CurrentUser) -> LessonLearnRead:
+    """La teoría de la lección en tarjetas ("Aprende"). No crea intento ni gasta energía."""
+    return await lesson_service.get_learn(db, user, lesson_slug)
 
 
 @router.post(

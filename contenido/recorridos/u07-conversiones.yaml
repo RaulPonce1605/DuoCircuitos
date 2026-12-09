@@ -1,0 +1,79 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u07-conversiones
+recorridos:
+  - id: u07-kiloohms-y-miliamperes
+    titulo: Kiloohms, miliamperes y miliwatts
+    descripcion: 'Una fuente de 12 V con un resistor de 2.4 kΩ. Pasamos todo a unidades base, calculamos y regresamos al prefijo más cómodo.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: c1, tipo: cable, desde: [0, 0], hasta: [4, 0] }
+        - { id: r1, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R1 = 2.4 kΩ" }
+        - { id: c2, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'El prefijo k (kilo) significa por mil. Antes de usar la Ley de Ohm pasamos la resistencia a ohms: $2.4 \text{ kΩ} = 2.4 \times 1000 = 2400 \text{ Ω}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 2400 Ω }
+      - texto: 'Ley de Ohm con unidades base: $I = \frac{12}{2400} = 0.005 \text{ A}$.'
+        resaltar: [r1, c1, c2]
+        estado:
+          - { nombre: R1, corriente: 0.005 A, voltaje: 12 V }
+      - texto: 'Un número con tantos ceros se lee mejor con prefijo. m (mili) es una milésima: $0.005 \text{ A} = 5 \text{ mA}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, corriente: 5 mA }
+          - { nombre: V1, corriente: 5 mA }
+      - texto: 'Atajo útil: volts entre kiloohms da miliamperes directo: $\frac{12 \text{ V}}{2.4 \text{ kΩ}} = 5 \text{ mA}$.'
+        resaltar: [r1]
+      - texto: 'Potencia: $P = V \cdot I = 12 \cdot 0.005 = 0.06 \text{ W} = 60 \text{ mW}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, potencia: 60 mW }
+          - { nombre: V1, potencia: 60 mW (entrega) }
+        grafica:
+          titulo: Potencia
+          unidad: mW
+          barras:
+            - { etiqueta: V1 entrega, valor: 60 }
+            - { etiqueta: R1 absorbe, valor: 60 }
+
+  - id: u07-carga-y-energia
+    titulo: Carga y energía en un tiempo
+    descripcion: 'Un resistor de 3 kΩ conectado a 12 V durante 2 minutos. ¿Cuánta carga pasa y cuánta energía se convierte en calor?'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 12 V" }
+        - { id: a1, tipo: amperimetro, desde: [0, 0], hasta: [4, 0], etiqueta: "A" }
+        - { id: r1, tipo: resistor, desde: [4, 0], hasta: [4, 3], etiqueta: "R1 = 3 kΩ" }
+        - { id: c1, tipo: cable, desde: [4, 3], hasta: [0, 3] }
+    pasos:
+      - texto: 'El amperímetro va en serie para medir la corriente. Primero, $I = \frac{12 \text{ V}}{3 \text{ kΩ}} = 4 \text{ mA} = 0.004 \text{ A}$.'
+        resaltar: [a1, r1]
+        estado:
+          - { nombre: V1, voltaje: 12 V }
+          - { nombre: R1, resistencia: 3 kΩ, corriente: 4 mA }
+          - { nombre: A, corriente: 4 mA }
+      - texto: 'El tiempo también va en unidad base, segundos: $t = 2 \text{ min} = 2 \times 60 = 120 \text{ s}$.'
+        resaltar: [r1]
+      - texto: 'La corriente es carga por segundo, así que $Q = I \cdot t = 0.004 \cdot 120 = 0.48 \text{ C}$. Es lo que pasa por el amperímetro en esos 2 minutos.'
+        resaltar: [a1]
+        estado:
+          - { nombre: Carga, nota: Q = 0.48 C en 2 min }
+      - texto: 'Potencia del resistor: $P = V \cdot I = 12 \cdot 0.004 = 0.048 \text{ W} = 48 \text{ mW}$.'
+        resaltar: [r1]
+        estado:
+          - { nombre: R1, potencia: 48 mW }
+      - texto: 'Energía es potencia por tiempo: $E = P \cdot t = 0.048 \cdot 120 = 5.76 \text{ J}$. En watts y segundos, el resultado sale en joules.'
+        resaltar: [r1]
+        estado:
+          - { nombre: Energía, nota: E = 5.76 J en 2 min }
+        grafica:
+          titulo: Energía acumulada
+          unidad: J
+          barras:
+            - { etiqueta: 30 s, valor: 1.44 }
+            - { etiqueta: 60 s, valor: 2.88 }
+            - { etiqueta: 90 s, valor: 4.32 }
+            - { etiqueta: 120 s, valor: 5.76 }

@@ -23,8 +23,8 @@ const PALETTE: Record<
 > = {
   primary: { background: "primary", pressed: "primaryPressed", text: "textOnPrimary" },
   secondary: { background: "surface", pressed: "surfaceMuted", text: "primary" },
-  success: { background: "success", pressed: "success", text: "textOnPrimary" },
-  danger: { background: "error", pressed: "error", text: "textOnPrimary" },
+  success: { background: "success", pressed: "successPressed", text: "textOnPrimary" },
+  danger: { background: "error", pressed: "errorPressed", text: "textOnPrimary" },
 };
 
 export function Button({

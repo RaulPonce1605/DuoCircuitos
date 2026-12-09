@@ -6,3 +6,4 @@ export { ListRow } from "./list-row";
 export { ProgressBar } from "./progress-bar";
 export { Screen } from "./screen";
 export { TextField } from "./text-field";
+export { Appear, Pulse, Shake } from "./motion";

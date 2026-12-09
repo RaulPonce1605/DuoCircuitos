@@ -238,6 +238,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/lessons/{lesson_slug}/learn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Lesson Learn
+         * @description La teoría de la lección en tarjetas ("Aprende"). No crea intento ni gasta energía.
+         */
+        get: operations["getLessonLearn"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;
@@ -336,6 +356,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/placement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Placement Quiz
+         * @description Las preguntas del test de nivel para lo que el alumno dice saber (sin las respuestas).
+         */
+        get: operations["getPlacementQuiz"];
+        put?: never;
+        /**
+         * Submit Placement
+         * @description Califica el test y ubica al alumno en el camino. Con "sé poco" se manda sin respuestas.
+         */
+        post: operations["submitPlacement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/shop": {
         parameters: {
             query?: never;
@@ -371,6 +415,26 @@ export interface paths {
          *     práctica.
          */
         post: operations["buyShopItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/units/{unit_slug}/walkthroughs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Unit Walkthroughs
+         * @description Los ejemplos resueltos paso a paso de la unidad. Solo se leen: no gastan energía.
+         */
+        get: operations["getUnitWalkthroughs"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -546,6 +610,8 @@ export interface components {
             explanation: string;
             next_exercise: components["schemas"]["ExerciseInstanceRead"] | null;
             progress: components["schemas"]["LessonProgressRead"];
+            /** Steps */
+            steps: string[];
         };
         /** ChestRead */
         ChestRead: {
@@ -606,7 +672,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "wire" | "resistor" | "capacitor" | "inductor" | "voltage_source" | "current_source" | "ammeter" | "voltmeter" | "switch" | "lamp";
+            kind: "wire" | "resistor" | "capacitor" | "inductor" | "voltage_source" | "current_source" | "ammeter" | "voltmeter" | "switch" | "lamp" | "dependent_voltage_source" | "dependent_current_source";
             /** Label */
             label: string | null;
             start: components["schemas"]["GridPoint"];
@@ -616,6 +682,16 @@ export interface components {
             /** Label */
             label: string;
             point: components["schemas"]["GridPoint"];
+        };
+        /**
+         * DiagramPublic
+         * @description Un circuito para mostrar (en los ejercicios de cálculo).
+         */
+        DiagramPublic: {
+            /** Elements */
+            elements: components["schemas"]["DiagramElementPublic"][];
+            /** Nodes */
+            nodes: components["schemas"]["DiagramNodePublic"][];
         };
         /** EnergyRead */
         EnergyRead: {
@@ -750,6 +826,24 @@ export interface components {
              */
             week_start: string;
         };
+        /** LearnCardRead */
+        LearnCardRead: {
+            diagram: components["schemas"]["DiagramPublic"] | null;
+            example: components["schemas"]["LearnExampleRead"] | null;
+            /** Formula */
+            formula: string | null;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+        };
+        /** LearnExampleRead */
+        LearnExampleRead: {
+            /** Prompt */
+            prompt: string;
+            /** Steps */
+            steps: string[];
+        };
         /** LessonAttemptRead */
         LessonAttemptRead: {
             /**
@@ -790,6 +884,25 @@ export interface components {
             streak_extended: boolean;
             /** Xp Awarded */
             xp_awarded: number;
+        };
+        /**
+         * LessonLearnRead
+         * @description La pantalla "Aprende" de una lección: se ve antes del primer ejercicio y no gasta energía.
+         *
+         *     Si el temario aún no tiene tarjetas para la lección, `cards` viene vacía y la app muestra
+         *     `theory` (Markdown con fórmulas entre `$...$`).
+         */
+        LessonLearnRead: {
+            /** Cards */
+            cards: components["schemas"]["LearnCardRead"][];
+            /** Objectives */
+            objectives: string[];
+            /** Slug */
+            slug: string;
+            /** Theory */
+            theory: string;
+            /** Title */
+            title: string;
         };
         /** LessonProgressRead */
         LessonProgressRead: {
@@ -905,6 +1018,7 @@ export interface components {
         };
         /** NumericPublic */
         NumericPublic: {
+            diagram?: components["schemas"]["DiagramPublic"] | null;
             /** Prompt */
             prompt: string;
             /**
@@ -919,6 +1033,63 @@ export interface components {
         PathRead: {
             /** Stages */
             stages: components["schemas"]["StageRead"][];
+        };
+        /** PlacementAnswer */
+        PlacementAnswer: {
+            /** Option */
+            option: number;
+            /** Question Id */
+            question_id: string;
+        };
+        /** PlacementQuestionRead */
+        PlacementQuestionRead: {
+            exercise: components["schemas"]["MultipleChoicePublic"];
+            /** Question Id */
+            question_id: string;
+            /** Unit Title */
+            unit_title: string;
+        };
+        /** PlacementQuizRead */
+        PlacementQuizRead: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "little" | "some" | "lots";
+            /** Questions */
+            questions: components["schemas"]["PlacementQuestionRead"][];
+        };
+        /** PlacementResultRead */
+        PlacementResultRead: {
+            /** Correct */
+            correct: number;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "little" | "some" | "lots";
+            placed_unit: components["schemas"]["PlacementUnitRead"];
+            /** Skipped Units */
+            skipped_units: number;
+            /** Total */
+            total: number;
+        };
+        /** PlacementSubmit */
+        PlacementSubmit: {
+            /** Answers */
+            answers: components["schemas"]["PlacementAnswer"][];
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "little" | "some" | "lots";
+        };
+        /** PlacementUnitRead */
+        PlacementUnitRead: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
         };
         /**
          * RefreshRequest
@@ -1037,6 +1208,20 @@ export interface components {
             slug: string;
             /** Title */
             title: string;
+            /**
+             * Walkthrough Count
+             * @default 0
+             */
+            walkthrough_count: number;
+        };
+        /** UnitWalkthroughsRead */
+        UnitWalkthroughsRead: {
+            /** Unit Slug */
+            unit_slug: string;
+            /** Unit Title */
+            unit_title: string;
+            /** Walkthroughs */
+            walkthroughs: components["schemas"]["WalkthroughRead"][];
         };
         /**
          * UserCardRead
@@ -1082,6 +1267,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Is Superuser */
+            is_superuser: boolean;
             /** League Tier */
             league_tier: number;
             /** League Tier Id */
@@ -1090,6 +1277,8 @@ export interface components {
             notify_challenges: boolean;
             /** Notify Streak Reminder */
             notify_streak_reminder: boolean;
+            /** Placement Done */
+            placement_done: boolean;
             /** Practiced Today */
             practiced_today: boolean;
             /** Profile Public */
@@ -1143,6 +1332,62 @@ export interface components {
             msg: string;
             /** Type */
             type: string;
+        };
+        /** WalkthroughBarRead */
+        WalkthroughBarRead: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: number;
+        };
+        /** WalkthroughChartRead */
+        WalkthroughChartRead: {
+            /** Bars */
+            bars: components["schemas"]["WalkthroughBarRead"][];
+            /** Title */
+            title: string;
+            /** Unit */
+            unit: string;
+        };
+        /** WalkthroughRead */
+        WalkthroughRead: {
+            /** Description */
+            description: string;
+            /** Slug */
+            slug: string;
+            /** Steps */
+            steps: components["schemas"]["WalkthroughStepRead"][];
+            /** Title */
+            title: string;
+        };
+        /**
+         * WalkthroughStateRead
+         * @description Lo que ya se sabe de un elemento en ese paso. Cada valor trae su unidad ("2 A").
+         */
+        WalkthroughStateRead: {
+            /** Current */
+            current: string | null;
+            /** Name */
+            name: string;
+            /** Note */
+            note: string | null;
+            /** Power */
+            power: string | null;
+            /** Resistance */
+            resistance: string | null;
+            /** Voltage */
+            voltage: string | null;
+        };
+        /** WalkthroughStepRead */
+        WalkthroughStepRead: {
+            chart: components["schemas"]["WalkthroughChartRead"] | null;
+            diagram: components["schemas"]["DiagramPublic"];
+            /** Highlighted */
+            highlighted: string[];
+            /** State */
+            state: components["schemas"]["WalkthroughStateRead"][];
+            /** Text */
+            text: string;
         };
     };
     responses: never;
@@ -1726,6 +1971,64 @@ export interface operations {
             };
         };
     };
+    getLessonLearn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonLearnRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description node_locked, node_not_playable */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
     getCurrentUser: {
         parameters: {
             query?: never;
@@ -1989,6 +2292,106 @@ export interface operations {
             };
         };
     };
+    getPlacementQuiz: {
+        parameters: {
+            query: {
+                level: "little" | "some" | "lots";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementQuizRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description placement_already_done */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
+    submitPlacement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlacementSubmit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementResultRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description placement_already_done */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error, invalid_answer */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
     getShop: {
         parameters: {
             query?: never;
@@ -2058,6 +2461,55 @@ export interface operations {
             };
             /** @description not_enough_coins, energy_already_full, streak_freeze_limit */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
+    getUnitWalkthroughs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unit_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnitWalkthroughsRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description not_found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

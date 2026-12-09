@@ -107,3 +107,9 @@ class StreakFreezeLimit(DomainError):
 
 class CannotFollowSelf(DomainError):
     code = "cannot_follow_self"
+
+
+class PlacementAlreadyDone(DomainError):
+    """El test de nivel se hace una sola vez, al empezar."""
+
+    code = "placement_already_done"

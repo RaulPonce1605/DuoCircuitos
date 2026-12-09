@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Circuitos",
-    "tagline": "Aprende circuitos eléctricos paso a paso"
+    "name": "DuoCircuitos",
+    "tagline": "Aprende circuitos eléctricos paso a paso, con Volti"
   },
   "tabs": {
     "home": "Inicio",
@@ -71,7 +71,67 @@
     "willRepeat": "Este ejercicio volverá al final de la lección.",
     "chooseAnswer": "Elige o escribe una respuesta para comprobar.",
     "help": "Pedir ayuda",
-    "helpHint": "Un tutor te da pistas paso a paso, sin darte la respuesta."
+    "helpHint": "Un tutor te da pistas paso a paso, sin darte la respuesta.",
+    "askedBy": "{{name}} pregunta",
+    "steps": "Paso a paso",
+    "stepNumber": "{{number}}.",
+    "cheer": {
+      "correct_0": "¡Así se hace! Ese circuito no tuvo secretos para ti.",
+      "correct_1": "¡Bien! Vas agarrando corriente.",
+      "correct_2": "¡Exacto! Tus cálculos están bien conectados.",
+      "correct_3": "¡Muy bien! Sigue con esa energía.",
+      "incorrect_0": "Casi. Revisa los pasos y la próxima te sale.",
+      "incorrect_1": "No pasa nada: equivocarse también es practicar.",
+      "incorrect_2": "Mira la solución paso a paso; ese ejercicio volverá y lo vas a resolver.",
+      "incorrect_3": "Respira, revisa las unidades y vuelve a intentarlo."
+    }
+  },
+  "learn": {
+    "loading": "Preparando la teoría",
+    "progress": "Tarjeta {{current}} de {{total}}",
+    "kicker": "Aprende · {{current}} de {{total}}",
+    "objectives": "Al terminar podrás:",
+    "bullet": "• {{text}}",
+    "formula": "Fórmula clave",
+    "example": "Ejemplo resuelto",
+    "robotExplains": "{{name}} te lo explica",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "start": "¡A practicar!",
+    "skip": "Saltar teoría",
+    "skipHint": "Empieza los ejercicios sin terminar de leer.",
+    "open": "Repasar teoría",
+    "backToExercise": "Volver al ejercicio"
+  },
+  "walkthroughs": {
+    "title": "Ejemplos resueltos",
+    "kicker": "Ejemplos resueltos paso a paso",
+    "loading": "Cargando los ejemplos",
+    "empty": "Esta unidad todavía no tiene ejemplos resueltos.",
+    "open_one": "Ver {{count}} ejemplo resuelto",
+    "open_other": "Ver {{count}} ejemplos resueltos",
+    "back": "Volver al camino",
+    "exampleNumber": "{{number}}. {{title}}",
+    "stepOf": "Paso {{current}} de {{total}}",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "restart": "Ir al primer paso",
+    "previous": "Paso anterior",
+    "next": "Paso siguiente",
+    "goTo": "Ir al paso {{number}}",
+    "stateTitle": "Estado del circuito",
+    "stateEmpty": "Todavía no se conoce ningún valor.",
+    "unknown": "—",
+    "columns": {
+      "name": "Elemento",
+      "resistance": "R",
+      "voltage": "V",
+      "current": "I",
+      "power": "P"
+    },
+    "chartTitle": "{{title}} ({{unit}})",
+    "value": "{{value}} {{unit}}",
+    "barLabel": "{{label}}: {{value}}"
   },
   "tutor": {
     "title": "Ayuda paso a paso",
@@ -152,7 +212,9 @@
       "ammeter": "amperímetro",
       "voltmeter": "voltímetro",
       "switch": "interruptor",
-      "lamp": "foco"
+      "lamp": "foco",
+      "dependent_voltage_source": "fuente de voltaje dependiente",
+      "dependent_current_source": "fuente de corriente dependiente"
     }
   },
   "challenges": {
@@ -265,7 +327,8 @@
     "not_enough_coins": "No te alcanzan las monedas.",
     "energy_already_full": "Tu energía ya está llena.",
     "streak_freeze_limit": "Ya tienes el máximo de protectores de racha.",
-    "cannot_follow_self": "No puedes seguirte a ti mismo."
+    "cannot_follow_self": "No puedes seguirte a ti mismo.",
+    "placement_already_done": "Ya hiciste el test de nivel."
   },
   "achievements": {
     "title": "Logros",
@@ -396,5 +459,56 @@
     "startBody": "Una lección corta hoy y empiezas una racha.",
     "challengesTitle": "Desafíos nuevos",
     "challengesBody": "Ya tienes los desafíos de hoy. ¿Cuántos completas?"
+  },
+  "characters": {
+    "volti": "Volti",
+    "ohmi": "Ohmi",
+    "capi": "Capi",
+    "indu": "Indu",
+    "faradia": "Faradia",
+    "mascotLabel": "{{name}}, la mascota de DuoCircuitos",
+    "moods": {
+      "happy": "{{name}} está feliz",
+      "thinking": "{{name}} está pensando",
+      "sad": "{{name}} está triste",
+      "celebrating": "{{name}} está celebrando"
+    }
+  },
+  "formula": {
+    "over": "entre"
+  },
+  "onboarding": {
+    "welcomeTitle": "¡Hola! Soy {{name}}",
+    "welcomeBody": "Te voy a acompañar a entender los circuitos eléctricos, de lo más básico a la corriente alterna, con lecciones cortas y muchos cálculos.",
+    "start": "Empezar",
+    "levelTitle": "¿Cuánto sabes de circuitos?",
+    "levelBody": "Así te pongo donde más te sirve. Si eliges \"algo\" o \"mucho\" te haré unas preguntas rápidas.",
+    "levels": {
+      "little": {
+        "title": "Sé poco",
+        "body": "Empiezo desde cero: qué es una resistencia."
+      },
+      "some": {
+        "title": "Sé algo",
+        "body": "Conozco la Ley de Ohm y serie y paralelo."
+      },
+      "lots": {
+        "title": "Sé mucho",
+        "body": "Ya resuelvo mallas, nodos o Thévenin."
+      }
+    },
+    "loading": "Preparando tus preguntas…",
+    "placing": "Buscando tu lugar en el camino…",
+    "progress": "Avance del test de nivel",
+    "questionOf": "Pregunta {{current}} de {{total}} · {{topic}}",
+    "askedBy": "{{name}} te pregunta:",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "resultTitle": "¡Listo! Ya tienes tu lugar",
+    "resultScore": "Acertaste {{correct}} de {{total}}.",
+    "startsAt": "Empiezas en",
+    "skipped_one": "Saltaste {{count}} unidad que ya dominas.",
+    "skipped_other": "Saltaste {{count}} unidades que ya dominas.",
+    "goToPath": "Ir a mi camino"
   }
 }

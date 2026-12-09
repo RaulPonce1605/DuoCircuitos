@@ -10,6 +10,13 @@ export const fonts = {
   body: undefined,
 } as const;
 
+/** Duraciones de las animaciones (ms). Cortas: acompañan, no hacen esperar. */
+export const motion = {
+  fast: 160,
+  normal: 260,
+  slow: 420,
+} as const;
+
 /** Escala de 4 pt. */
 export const spacing = {
   xxs: 2,
@@ -45,7 +52,7 @@ export const sizes = {
 } as const;
 
 type Typography = Record<
-  "display" | "title" | "subtitle" | "body" | "bodyStrong" | "caption" | "button",
+  "display" | "title" | "subtitle" | "body" | "bodyStrong" | "caption" | "button" | "math",
   TextStyle
 >;
 
@@ -57,6 +64,8 @@ export const typography: Typography = {
   bodyStrong: { fontSize: 16, lineHeight: 23, fontWeight: "700" },
   caption: { fontSize: 13, lineHeight: 18 },
   button: { fontFamily: fonts.heading, fontSize: 16, lineHeight: 20, letterSpacing: 0.4 },
+  /** Fórmulas: geométrica y un poco más grande que el cuerpo para que se lean los subíndices. */
+  math: { fontFamily: fonts.headingMedium, fontSize: 18, lineHeight: 24 },
 };
 
 export type Theme = {
@@ -67,11 +76,14 @@ export type Theme = {
   borders: typeof borders;
   sizes: typeof sizes;
   typography: Typography;
+  motion: typeof motion;
 };
 
-const shared = { spacing, radii, borders, sizes, typography };
+const shared = { spacing, radii, borders, sizes, typography, motion };
 
 export const lightTheme: Theme = { dark: false, colors: lightColors, ...shared };
 export const darkTheme: Theme = { dark: true, colors: darkColors, ...shared };
 
 export type { ColorTokens };
+export { characters, QUESTION_CHARACTERS } from "./characters";
+export type { Character, CharacterColors, CharacterId, CharacterShape } from "./characters";

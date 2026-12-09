@@ -9,14 +9,20 @@ import type { LessonAttempt } from "@/services/lesson-service";
 const mockStart = jest.fn();
 const mockCheck = jest.fn();
 const mockAsk = jest.fn();
+const mockLearn = jest.fn();
 
 jest.mock("expo-router", () => ({
-  useRouter: () => ({ replace: jest.fn(), back: jest.fn(), canGoBack: () => true }),
+  useRouter: () => ({
+    replace: jest.fn(),
+    back: jest.fn(),
+    canGoBack: () => true,
+  }),
 }));
 jest.mock("@/services/lesson-service", () => ({
   lessonService: {
     start: (...args: unknown[]) => mockStart(...args),
     check: (...args: unknown[]) => mockCheck(...args),
+    learn: (...args: unknown[]) => mockLearn(...args),
   },
 }));
 jest.mock("@/services/tutor-service", () => ({
@@ -30,7 +36,11 @@ const ATTEMPT: LessonAttempt = {
   progress: { completed: 0, total: 1 },
   current_exercise: {
     instance_id: "i-1",
-    exercise: { type: "numeric", prompt: "Un resistor de 220 Ω a 5 V. ¿Corriente?", unit: "A" },
+    exercise: {
+      type: "numeric",
+      prompt: "Un resistor de 220 Ω a 5 V. ¿Corriente?",
+      unit: "A",
+    },
   },
   energy: { current: 5, max: 5, next_refill_at: null },
 };
@@ -38,6 +48,21 @@ const ATTEMPT: LessonAttempt = {
 beforeEach(() => {
   jest.clearAllMocks();
   mockStart.mockResolvedValue(ATTEMPT);
+  mockLearn.mockResolvedValue({
+    slug: "ohm-01",
+    title: "Resistencias y fuentes",
+    objectives: [],
+    theory: "",
+    cards: [
+      {
+        title: "El resistor",
+        text: "Se opone a la corriente.",
+        formula: null,
+        diagram: null,
+        example: null,
+      },
+    ],
+  });
 });
 
 async function openTutor() {
@@ -46,13 +71,19 @@ async function openTutor() {
       <LessonView lessonSlug="ohm-01" />
     </AppProviders>,
   );
+  await fireEvent.press(await screen.findByRole("button", { name: es.learn.start }));
   await fireEvent.press(await screen.findByRole("button", { name: es.lesson.help }));
   expect(screen.getByText(es.tutor.intro)).toBeOnTheScreen();
 }
 
 describe("Tutor en la lección", () => {
   it("pide una pista sin escribir nada y muestra la respuesta del tutor", async () => {
-    mockAsk.mockResolvedValue({ reply: "Usa la Ley de Ohm.", source: "llm", help_level: 1, remaining_requests: 5 });
+    mockAsk.mockResolvedValue({
+      reply: "Usa la Ley de Ohm.",
+      source: "llm",
+      help_level: 1,
+      remaining_requests: 5,
+    });
     await openTutor();
 
     await fireEvent.press(screen.getByRole("button", { name: es.tutor.ask }));
@@ -65,7 +96,12 @@ describe("Tutor en la lección", () => {
   });
 
   it("manda la duda del alumno y marca cuando la respuesta es una pista del temario", async () => {
-    mockAsk.mockResolvedValue({ reply: "Despeja I.", source: "hint", help_level: 1, remaining_requests: 1 });
+    mockAsk.mockResolvedValue({
+      reply: "Despeja I.",
+      source: "hint",
+      help_level: 1,
+      remaining_requests: 1,
+    });
     await openTutor();
 
     await fireEvent.changeText(screen.getByLabelText(es.tutor.questionLabel), "  ¿qué fórmula uso?  ");
@@ -79,7 +115,12 @@ describe("Tutor en la lección", () => {
   });
 
   it("cuando se acaba la ayuda ya no deja pedir más", async () => {
-    mockAsk.mockResolvedValue({ reply: "Última pista.", source: "hint", help_level: 6, remaining_requests: 0 });
+    mockAsk.mockResolvedValue({
+      reply: "Última pista.",
+      source: "hint",
+      help_level: 6,
+      remaining_requests: 0,
+    });
     await openTutor();
 
     await fireEvent.press(screen.getByRole("button", { name: es.tutor.ask }));

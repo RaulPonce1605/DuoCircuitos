@@ -9,10 +9,12 @@ from app.api import (
     leagues,
     lessons,
     path,
+    placement,
     shop,
     social,
     tutor,
     users,
+    walkthroughs,
 )
 from app.api.errors import register_error_handlers
 from app.core.config import get_settings
@@ -33,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(users.router)
     app.include_router(path.router)
+    app.include_router(placement.router)
     app.include_router(lessons.router)
     app.include_router(tutor.router)
     app.include_router(chests.router)
@@ -40,6 +43,7 @@ def create_app() -> FastAPI:
     app.include_router(leagues.router)
     app.include_router(shop.router)
     app.include_router(social.router)
+    app.include_router(walkthroughs.router)
     return app
 
 

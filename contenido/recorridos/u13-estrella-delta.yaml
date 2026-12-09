@@ -1,0 +1,128 @@
+# Ejemplos resueltos paso a paso de la unidad (formato: contenido/README.md, sección 4).
+unidad: u13-estrella-delta
+recorridos:
+  - id: u13-delta-a-estrella
+    titulo: De delta a estrella
+    descripcion: 'Una delta con Rab = 6 Ω, Rbc = 3 Ω y Rca = 9 Ω se cambia por una estrella equivalente entre los mismos nodos a, b y c.'
+    diagrama:
+      elementos:
+        - { id: rab, tipo: resistor, desde: [0, 0], hasta: [6, 0], etiqueta: "Rab = 6 Ω" }
+        - { id: rca, tipo: resistor, desde: [0, 0], hasta: [0, 4], etiqueta: "Rca = 9 Ω" }
+        - { id: c1, tipo: cable, desde: [0, 4], hasta: [3, 4] }
+        - { id: rbc, tipo: resistor, desde: [6, 0], hasta: [6, 4], etiqueta: "Rbc = 3 Ω" }
+        - { id: c2, tipo: cable, desde: [6, 4], hasta: [3, 4] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [6, 0], etiqueta: "b" }
+        - { punto: [3, 4], etiqueta: "c" }
+    pasos:
+      - texto: 'En una delta (Δ) cada resistor une dos de los tres nodos. Queremos una estrella (Y): tres resistores que salen de un punto central hacia a, b y c.'
+        resaltar: [rab, rbc, rca]
+        estado:
+          - { nombre: Rab, resistencia: 6 Ω }
+          - { nombre: Rbc, resistencia: 3 Ω }
+          - { nombre: Rca, resistencia: 9 Ω }
+      - texto: 'Primero sumamos las tres: $R_{ab} + R_{bc} + R_{ca} = 6 + 3 + 9 = 18 \text{ Ω}$.'
+        resaltar: [rab, rbc, rca]
+      - texto: 'El resistor de la estrella que llega a a usa los dos resistores de la delta que tocan a a: $R_a = \frac{R_{ab} \cdot R_{ca}}{18} = \frac{6 \cdot 9}{18} = 3 \text{ Ω}$.'
+        resaltar: [rab, rca]
+        estado:
+          - { nombre: Ra, resistencia: 3 Ω }
+      - texto: 'Igual para b, con los que tocan a b: $R_b = \frac{R_{ab} \cdot R_{bc}}{18} = \frac{6 \cdot 3}{18} = 1 \text{ Ω}$.'
+        resaltar: [rab, rbc]
+        estado:
+          - { nombre: Rb, resistencia: 1 Ω }
+      - texto: 'Y para c: $R_c = \frac{R_{bc} \cdot R_{ca}}{18} = \frac{3 \cdot 9}{18} = 1.5 \text{ Ω}$.'
+        resaltar: [rbc, rca]
+        estado:
+          - { nombre: Rc, resistencia: 1.5 Ω }
+      - texto: 'Esta es la estrella equivalente: desde afuera, entre a, b y c, se comporta igual que la delta.'
+        diagrama:
+          elementos:
+            - { id: ra, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "Ra = 3 Ω" }
+            - { id: rb, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "Rb = 1 Ω" }
+            - { id: rc, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rc = 1.5 Ω" }
+          nodos:
+            - { punto: [0, 0], etiqueta: "a" }
+            - { punto: [6, 0], etiqueta: "b" }
+            - { punto: [3, 3], etiqueta: "c" }
+        resaltar: [ra, rb, rc]
+        limpiar: true
+        estado:
+          - { nombre: Ra, resistencia: 3 Ω }
+          - { nombre: Rb, resistencia: 1 Ω }
+          - { nombre: Rc, resistencia: 1.5 Ω }
+        grafica:
+          titulo: Resistencia
+          unidad: Ω
+          barras:
+            - { etiqueta: Ra, valor: 3 }
+            - { etiqueta: Rb, valor: 1 }
+            - { etiqueta: Rc, valor: 1.5 }
+      - texto: 'Comprobación entre a y b, con c sin conectar. En la delta: $6 \parallel (3 + 9) = \frac{6 \cdot 12}{18} = 4 \text{ Ω}$. En la estrella: $R_a + R_b = 3 + 1 = 4 \text{ Ω}$. Coinciden.'
+        resaltar: [ra, rb]
+        estado:
+          - { nombre: Entre a y b, resistencia: 4 Ω }
+
+  - id: u13-estrella-a-delta
+    titulo: De estrella a delta
+    descripcion: 'Una estrella con Ra = 2 Ω, Rb = 4 Ω y Rc = 4 Ω se cambia por una delta equivalente.'
+    diagrama:
+      elementos:
+        - { id: ra, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "Ra = 2 Ω" }
+        - { id: rb, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "Rb = 4 Ω" }
+        - { id: rc, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "Rc = 4 Ω" }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [6, 0], etiqueta: "b" }
+        - { punto: [3, 3], etiqueta: "c" }
+    pasos:
+      - texto: 'Tenemos una estrella: Ra, Rb y Rc salen del punto central hacia a, b y c.'
+        resaltar: [ra, rb, rc]
+        estado:
+          - { nombre: Ra, resistencia: 2 Ω }
+          - { nombre: Rb, resistencia: 4 Ω }
+          - { nombre: Rc, resistencia: 4 Ω }
+      - texto: 'Calculamos la suma de productos de dos en dos: $R_a R_b + R_b R_c + R_c R_a = 8 + 16 + 8 = 32 \text{ Ω²}$.'
+        resaltar: [ra, rb, rc]
+      - texto: 'Cada resistor de la delta divide esa suma entre el resistor de la estrella que queda enfrente. Entre a y b, enfrente está Rc: $R_{ab} = \frac{32}{4} = 8 \text{ Ω}$.'
+        resaltar: [rc]
+        estado:
+          - { nombre: Rab, resistencia: 8 Ω }
+      - texto: 'Entre b y c, enfrente está Ra: $R_{bc} = \frac{32}{2} = 16 \text{ Ω}$.'
+        resaltar: [ra]
+        estado:
+          - { nombre: Rbc, resistencia: 16 Ω }
+      - texto: 'Entre c y a, enfrente está Rb: $R_{ca} = \frac{32}{4} = 8 \text{ Ω}$.'
+        resaltar: [rb]
+        estado:
+          - { nombre: Rca, resistencia: 8 Ω }
+      - texto: 'Esta es la delta equivalente. Nota que sus resistores son más grandes que los de la estrella.'
+        diagrama:
+          elementos:
+            - { id: rab, tipo: resistor, desde: [0, 0], hasta: [6, 0], etiqueta: "Rab = 8 Ω" }
+            - { id: rca, tipo: resistor, desde: [0, 0], hasta: [0, 4], etiqueta: "Rca = 8 Ω" }
+            - { id: c1, tipo: cable, desde: [0, 4], hasta: [3, 4] }
+            - { id: rbc, tipo: resistor, desde: [6, 0], hasta: [6, 4], etiqueta: "Rbc = 16 Ω" }
+            - { id: c2, tipo: cable, desde: [6, 4], hasta: [3, 4] }
+          nodos:
+            - { punto: [0, 0], etiqueta: "a" }
+            - { punto: [6, 0], etiqueta: "b" }
+            - { punto: [3, 4], etiqueta: "c" }
+        resaltar: [rab, rbc, rca]
+        limpiar: true
+        estado:
+          - { nombre: Rab, resistencia: 8 Ω }
+          - { nombre: Rbc, resistencia: 16 Ω }
+          - { nombre: Rca, resistencia: 8 Ω }
+        grafica:
+          titulo: Resistencia
+          unidad: Ω
+          barras:
+            - { etiqueta: Rab, valor: 8 }
+            - { etiqueta: Rbc, valor: 16 }
+            - { etiqueta: Rca, valor: 8 }
+      - texto: 'Comprobación entre a y b, con c sin conectar. En la estrella: $R_a + R_b = 6 \text{ Ω}$. En la delta: $8 \parallel (16 + 8) = \frac{8 \cdot 24}{32} = 6 \text{ Ω}$. Coinciden.'
+        resaltar: [rab, rbc, rca]
+        estado:
+          - { nombre: Entre a y b, resistencia: 6 Ω }
