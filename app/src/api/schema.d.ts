@@ -4,6 +4,44 @@
  */
 
 export interface paths {
+    "/advisor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Advisor */
+        get: operations["getAdvisor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/advisor/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send Advisor Message */
+        post: operations["sendAdvisorMessage"];
+        /**
+         * Clear Advisor Messages
+         * @description Vacía la conversación y devuelve el diagnóstico ya sin mensajes.
+         */
+        delete: operations["clearAdvisorMessages"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/login": {
         parameters: {
             query?: never;
@@ -507,6 +545,86 @@ export interface components {
             achievements: components["schemas"]["AchievementRead"][];
             /** Badges */
             badges: components["schemas"]["BadgeRead"][];
+        };
+        /**
+         * AdvisorExchangeRead
+         * @description La pregunta del alumno ya guardada y la respuesta del asesor.
+         */
+        AdvisorExchangeRead: {
+            advisor: components["schemas"]["AdvisorMessageRead"];
+            /** Remaining Requests */
+            remaining_requests: number;
+            student: components["schemas"]["AdvisorMessageRead"];
+        };
+        /** AdvisorMessageCreate */
+        AdvisorMessageCreate: {
+            /** Message */
+            message: string;
+        };
+        /** AdvisorMessageRead */
+        AdvisorMessageRead: {
+            /** Content */
+            content: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "student" | "advisor";
+            /** Source */
+            source: ("llm" | "blocked") | null;
+        };
+        /**
+         * AdvisorOverviewRead
+         * @description Lo que el asesor sabe del alumno (el diagnóstico) y la conversación guardada.
+         */
+        AdvisorOverviewRead: {
+            /** Accuracy */
+            accuracy: number | null;
+            /** Available */
+            available: boolean;
+            /** Current Section */
+            current_section: string | null;
+            /** Current Unit */
+            current_unit: string | null;
+            /** Focus */
+            focus: components["schemas"]["AdvisorTopicRead"][];
+            /** Lessons Completed */
+            lessons_completed: number;
+            /** Lessons Total */
+            lessons_total: number;
+            /** Messages */
+            messages: components["schemas"]["AdvisorMessageRead"][];
+            next_lesson: components["schemas"]["AdvisorTopicRead"] | null;
+            /** Remaining Requests */
+            remaining_requests: number;
+            /** Streak Current */
+            streak_current: number;
+            /** Strengths */
+            strengths: components["schemas"]["AdvisorTopicRead"][];
+            /** Xp Total */
+            xp_total: number;
+        };
+        /**
+         * AdvisorTopicRead
+         * @description Una lección del temario que el asesor menciona en el diagnóstico.
+         */
+        AdvisorTopicRead: {
+            /** Concepts */
+            concepts: string[];
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
         };
         /** AuthRead */
         AuthRead: {
@@ -1398,6 +1516,142 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getAdvisor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisorOverviewRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
+    sendAdvisorMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdvisorMessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisorExchangeRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+            /** @description advisor_rate_limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description advisor_unavailable, advisor_failed */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+        };
+    };
+    clearAdvisorMessages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisorOverviewRead"];
+                };
+            };
+            /** @description invalid_token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorRead"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorRead"];
+                };
+            };
+        };
+    };
     loginUser: {
         parameters: {
             query?: never;
