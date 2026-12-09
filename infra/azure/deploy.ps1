@@ -106,6 +106,11 @@ $envVars = @(
     "REFRESH_COOKIE_SECURE=true", "REFRESH_COOKIE_SAMESITE=none"
 )
 $secrets = @("pg-password=$($state.POSTGRES_PASSWORD)", "jwt-secret=$($state.JWT_SECRET)")
+# Tutor y asesor con IA: opcional. Pon LLM_PROVIDER, LLM_MODEL y LLM_API_KEY en infra/azure/.env
+if ($state.LLM_API_KEY) {
+    $secrets += "llm-api-key=$($state.LLM_API_KEY)"
+    $envVars += "LLM_PROVIDER=$($state.LLM_PROVIDER)", "LLM_MODEL=$($state.LLM_MODEL)", "LLM_API_KEY=secretref:llm-api-key"
+}
 if (-not (Test-Az containerapp show -n $apiName -g $ResourceGroup)) {
     Invoke-Az containerapp create -n $apiName -g $ResourceGroup --environment $envName `
         --image $image --registry-server $acrServer --registry-username $acr --registry-password $acrPass `

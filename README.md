@@ -56,6 +56,7 @@ Todo queda en el grupo de recursos `duocircuitos-rg`.
 3. Al final imprime la URL de la app web y de la API.
 
 - La contraseña de la base y el `JWT_SECRET` se generan solos y se guardan en `infra/azure/.env` (no se versiona) y como secretos del Container App. Nunca en el repo.
+- Tutor y asesor con IA (opcional): agrega `LLM_PROVIDER`, `LLM_MODEL` y `LLM_API_KEY` a `infra/azure/.env` antes de correr el script; la llave se guarda como secreto del Container App.
 - El script se puede volver a correr para publicar cambios: reutiliza los mismos recursos.
 - La app en el celular (Expo Go) usa la API desplegada con `EXPO_PUBLIC_API_URL=<URL de la API>` en `app/.env`.
 - Para dejar de pagar: `az group delete -n duocircuitos-rg --yes`
