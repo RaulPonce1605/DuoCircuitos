@@ -1,0 +1,65 @@
+# Despliegue gratis en Render (render.com → New → Blueprint, con este repo y esta rama).
+# Crea la base de datos, el backend y la app web. Los secretos los genera Render o se
+# escriben en su panel (sync: false); nunca van en este archivo.
+# Si Render te cambia los nombres (p. ej. duocircuitos-api-xyz), corrige CORS_ORIGINS y
+# EXPO_PUBLIC_API_URL en el panel con las URL reales.
+
+databases:
+  - name: duocircuitos-db
+    plan: free
+    databaseName: duocircuitos
+    user: duoadmin
+
+services:
+  - type: web
+    name: duocircuitos-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: POSTGRES_HOST
+        fromDatabase: { name: duocircuitos-db, property: host }
+      - key: POSTGRES_PORT
+        fromDatabase: { name: duocircuitos-db, property: port }
+      - key: POSTGRES_USER
+        fromDatabase: { name: duocircuitos-db, property: user }
+      - key: POSTGRES_PASSWORD
+        fromDatabase: { name: duocircuitos-db, property: password }
+      - key: POSTGRES_DB
+        fromDatabase: { name: duocircuitos-db, property: database }
+      - key: POSTGRES_SSL
+        value: prefer
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: '["https://duocircuitos-web.onrender.com"]'
+      - key: REFRESH_COOKIE_SECURE
+        value: "true"
+      - key: REFRESH_COOKIE_SAMESITE
+        value: none
+      # Tutor y asesor con IA: Render los pide al crear el Blueprint (puedes dejarlos vacíos)
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+
+  - type: web
+    name: duocircuitos-web
+    runtime: static
+    buildCommand: cd app && npm ci && npx expo export -p web
+    staticPublishPath: ./app/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: EXPO_PUBLIC_API_URL
+        value: https://duocircuitos-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
