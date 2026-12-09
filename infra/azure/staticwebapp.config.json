@@ -1,0 +1,6 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/_expo/*", "/assets/*", "*.{js,css,png,jpg,svg,ico,ttf,woff,woff2,json}"]
+  }
+}

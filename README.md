@@ -40,6 +40,26 @@ La guía completa del producto, el stack y las reglas está en [`CLAUDE.md`](CLA
 
 Nunca se hace commit directo a `main`.
 
+## Despliegue en Azure
+
+| Parte | Servicio de Azure | Costo aproximado |
+|---|---|---|
+| Base de datos | PostgreSQL Flexible Server B1ms, 32 GB | $12 a $16 USD al mes |
+| Backend | Container Apps (imagen de `backend/Dockerfile`: migraciones, temario y API) | $0 a $5 USD al mes |
+| Imágenes | Container Registry Basic | unos $5 USD al mes |
+| App web | Static Web Apps, plan Free | $0 |
+
+Todo queda en el grupo de recursos `duocircuitos-rg`.
+
+1. Instala Azure CLI (`winget install -e --id Microsoft.AzureCLI`), abre Docker Desktop e inicia sesión con `az login`.
+2. Desde la raíz del repo: `powershell -ExecutionPolicy Bypass -File infra/azure/deploy.ps1`
+3. Al final imprime la URL de la app web y de la API.
+
+- La contraseña de la base y el `JWT_SECRET` se generan solos y se guardan en `infra/azure/.env` (no se versiona) y como secretos del Container App. Nunca en el repo.
+- El script se puede volver a correr para publicar cambios: reutiliza los mismos recursos.
+- La app en el celular (Expo Go) usa la API desplegada con `EXPO_PUBLIC_API_URL=<URL de la API>` en `app/.env`.
+- Para dejar de pagar: `az group delete -n duocircuitos-rg --yes`
+
 ## Instalación del entorno
 
 ### 1. Qué hay que instalar
