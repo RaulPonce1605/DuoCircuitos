@@ -41,6 +41,7 @@ Cada respuesta del tutor se guarda en `tutor_messages`; los límites cuentan esa
 ## 5. Proveedores
 
 - `anthropic`: Claude, con el SDK oficial, en `services/tutor/anthropic_provider.py`. Esfuerzo `LLM_EFFORT=low` (las pistas son cortas). Con `LLM_SERVER_FALLBACKS=true`, si el modelo rechaza una petición, la API la repite con otro modelo.
+- `openai`: modelos GPT, con el SDK oficial (Chat Completions), en `services/tutor/openai_provider.py`. `LLM_EFFORT` solo aplica a modelos de razonamiento; si el modelo no lo acepta, el adaptador repite la petición sin él. Un rechazo o el filtro de contenido de OpenAI cuentan como falla del proveedor.
 - Para agregar otro proveedor: un adaptador que implemente `TutorProvider` y su valor en `LLM_PROVIDER` (ver el checklist de `backend/CLAUDE.md`).
 
 ## 6. Pruebas
