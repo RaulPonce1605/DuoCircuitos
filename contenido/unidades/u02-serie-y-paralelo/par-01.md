@@ -10,6 +10,42 @@ conceptos:
   - Conexión en paralelo
   - Resistencia equivalente en paralelo
   - Producto entre suma
+aprende:
+  - titulo: ¿Qué es estar en paralelo?
+    texto: 'Dos resistores están en paralelo cuando sus dos extremos se conectan a los mismos dos nodos. La corriente llega al nodo a, se reparte entre los dos caminos y se vuelve a juntar en b.'
+    diagrama:
+      elementos:
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: w2, tipo: cable, desde: [1, 0], hasta: [4, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [1, 2], etiqueta: "R1" }
+        - { id: r2, tipo: resistor, desde: [4, 0], hasta: [4, 2], etiqueta: "R2" }
+        - { id: w3, tipo: cable, desde: [0, 2], hasta: [1, 2] }
+        - { id: w4, tipo: cable, desde: [1, 2], hasta: [4, 2] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [0, 2], etiqueta: "b" }
+
+  - titulo: Mismo voltaje, la corriente se reparte
+    texto: 'Como comparten los mismos nodos, los dos resistores tienen el mismo voltaje. Lo que se reparte es la corriente. Para la equivalente se suman los inversos.'
+    formula: '\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2}'
+
+  - titulo: Atajo para dos resistores
+    texto: 'Con solo dos resistores en paralelo se usa el producto entre la suma.'
+    formula: 'R_{eq} = \frac{R_1 R_2}{R_1 + R_2}'
+    ejemplo:
+      enunciado: '¿Cuánto dan 6 Ω en paralelo con 3 Ω?'
+      pasos:
+        - 'Producto: $6 \cdot 3 = 18$. Suma: $6 + 3 = 9$'
+        - '$R_{eq} = \frac{18}{9} = 2 \text{ Ω}$'
+
+  - titulo: Siempre menor que el más chico
+    texto: 'Agregar un camino facilita el paso de la corriente, así que la equivalente en paralelo siempre es menor que el resistor más chico. Si los dos son iguales, da exactamente la mitad.'
+    ejemplo:
+      enunciado: 'Dos resistores de 470 Ω en paralelo.'
+      pasos:
+        - 'Son iguales: la equivalente es la mitad de uno'
+        - '$R_{eq} = \frac{470}{2} = 235 \text{ Ω}$'
+
 ejercicios:
   - id: par-01-menor
     tipo: multiple_choice

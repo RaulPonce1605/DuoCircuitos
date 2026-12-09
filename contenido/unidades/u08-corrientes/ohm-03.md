@@ -9,6 +9,42 @@ objetivos:
 conceptos:
   - Ley de Ohm
   - Proporcionalidad entre voltaje y corriente
+aprende:
+  - titulo: La Ley de Ohm
+    texto: 'El voltaje de un resistor es su corriente por su resistencia. V en volts, I en amperes y R en ohms.'
+    formula: 'V = I R'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "9 V" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "3 kΩ" }
+        - { id: w2, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+
+  - titulo: Despejar lo que falte
+    texto: 'De la misma fórmula salen las otras dos. Truco: un triángulo con V arriba e I y R abajo; tapa la que buscas.'
+    ejemplo:
+      enunciado: 'Las tres formas de la Ley de Ohm.'
+      pasos:
+        - '$V = I R$'
+        - '$I = \frac{V}{R}$'
+        - '$R = \frac{V}{I}$'
+
+  - titulo: Proporcional
+    texto: 'Con la resistencia fija, la corriente es proporcional al voltaje: el doble de voltaje da el doble de corriente.'
+    ejemplo:
+      enunciado: 'Un resistor de 3 Ω con 6 V y luego con 12 V.'
+      pasos:
+        - 'Con 6 V: $I = \frac{6}{3} = 2 \text{ A}$'
+        - 'Con 12 V: $I = \frac{12}{3} = 4 \text{ A}$, el doble'
+
+  - titulo: Cuidado con los prefijos
+    texto: 'Pasa todo a la unidad base. Atajo útil: volts entre kiloohms da miliamperes.'
+    ejemplo:
+      enunciado: '9 V sobre 3 kΩ.'
+      pasos:
+        - '$I = \frac{9}{3000} = 0.003 \text{ A}$'
+        - '$0.003 \text{ A} = 3 \text{ mA}$, igual que $\frac{9 \text{ V}}{3 \text{ kΩ}}$'
+
 ejercicios:
   - id: ohm-03-triple
     tipo: multiple_choice

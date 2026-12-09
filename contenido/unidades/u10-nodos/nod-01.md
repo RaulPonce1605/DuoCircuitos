@@ -10,6 +10,45 @@ conceptos:
   - Nodo de referencia
   - Voltaje de nodo
   - Ecuación de nodo
+aprende:
+  - titulo: Paso 1, la referencia
+    texto: 'Elige un nodo de referencia (tierra, 0 V), de preferencia el que toca más elementos. A los demás ponles nombre: $V_A$, $V_B$...'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: i1, tipo: fuente_corriente, desde: [6, 3], hasta: [6, 0], etiqueta: "2 A" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "A" }
+        - { punto: [3, 3], etiqueta: "0 V" }
+
+  - titulo: Paso 2, la LCK
+    texto: 'En cada nodo, la suma de las corrientes que salen es cero. Una fuente de corriente entra directo con su valor: si empuja hacia el nodo, sale con signo menos.'
+    formula: '\sum \frac{V_A - V_{vecino}}{R} = 0'
+    ejemplo:
+      enunciado: 'Escribe la LCK del nodo A del dibujo.'
+      pasos:
+        - 'Por R1 hacia la fuente: $\frac{V_A - 12}{2}$'
+        - 'Por R2 hacia tierra: $\frac{V_A}{6}$'
+        - 'La fuente de 2 A empuja hacia A: $-2$'
+        - '$\frac{V_A - 12}{2} + \frac{V_A}{6} - 2 = 0$'
+
+  - titulo: Paso 3, resolver
+    texto: 'Con N nodos hay N − 1 ecuaciones. Al tener los voltajes, cualquier corriente sale con la Ley de Ohm.'
+    ejemplo:
+      enunciado: 'Resuelve la ecuación anterior.'
+      pasos:
+        - 'Multiplica por 6: $3V_A - 36 + V_A - 12 = 0$'
+        - '$V_A = \frac{48}{4} = 12 \text{ V}$'
+        - 'Por R2 pasan $\frac{12}{6} = 2 \text{ A}$'
+
+  - titulo: Fuente de voltaje a tierra
+    texto: 'Una fuente de voltaje conectada a tierra fija el voltaje de su nodo: ese nodo ya no necesita ecuación.'
+
 ejercicios:
   - id: nod-01-referencia
     tipo: multiple_choice

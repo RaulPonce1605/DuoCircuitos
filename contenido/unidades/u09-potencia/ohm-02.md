@@ -10,6 +10,46 @@ conceptos:
   - Ley de Ohm
   - Potencia eléctrica
   - Fórmulas de potencia
+aprende:
+  - titulo: La Ley de Ohm, de repaso
+    texto: 'La corriente de un resistor es proporcional al voltaje: si el voltaje sube, la corriente sube igual. Si la resistencia sube con el mismo voltaje, la corriente baja.'
+    formula: 'V = I \cdot R'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "12 V" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "4 Ω" }
+        - { id: w2, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+    ejemplo:
+      enunciado: '¿Cuánta corriente pasa por el resistor de 4 Ω?'
+      pasos:
+        - '$I = \frac{12}{4} = 3 \text{ A}$'
+
+  - titulo: ¿Qué es la potencia?
+    texto: 'Es la rapidez con la que un elemento convierte energía eléctrica en calor, luz o movimiento. Se mide en watts (W).'
+    formula: 'P = V \cdot I'
+    ejemplo:
+      enunciado: 'El mismo resistor, con 12 V y 3 A.'
+      pasos:
+        - '$P = 12 \cdot 3 = 36 \text{ W}$'
+
+  - titulo: Tres fórmulas, la misma potencia
+    texto: 'Al combinar P = V · I con la Ley de Ohm salen dos formas más. Usa la que tenga los datos que conoces: sin corriente, $\frac{V^2}{R}$; sin voltaje, $I^2 R$.'
+    formula: 'P = V I = I^2 R = \frac{V^2}{R}'
+    ejemplo:
+      enunciado: 'Comprueba los 36 W con las otras dos fórmulas.'
+      pasos:
+        - '$I^2 R = 3^2 \cdot 4 = 36 \text{ W}$'
+        - '$\frac{V^2}{R} = \frac{144}{4} = 36 \text{ W}$'
+
+  - titulo: El voltaje cuenta al cuadrado
+    texto: 'Con la resistencia fija, la potencia cambia con el cuadrado del voltaje: el doble de voltaje da cuatro veces la potencia, y el triple, nueve veces.'
+    ejemplo:
+      enunciado: 'El resistor de 4 Ω pasa de 12 V a 36 V.'
+      pasos:
+        - '$P = \frac{36^2}{4} = 324 \text{ W}$'
+        - '$\frac{324}{36} = 9$: el triple de voltaje da nueve veces la potencia'
+
 ejercicios:
   - id: ohm-02-potencia-doble-voltaje
     tipo: multiple_choice

@@ -12,6 +12,44 @@ conceptos:
   - Resistencia y resistividad
   - Conductancia
   - Medición con amperímetro
+aprende:
+  - titulo: Voltaje y corriente
+    texto: 'El voltaje (V, en volts) es lo que empuja a las cargas. La corriente (I, en amperes) es cuánta carga pasa por un punto cada segundo.'
+    formula: 'I = \frac{Q}{t}'
+    ejemplo:
+      enunciado: 'Por un cable pasan 30 C en 10 s. ¿Cuál es la corriente?'
+      pasos:
+        - '$I = \frac{30 \text{ C}}{10 \text{ s}} = 3 \text{ A}$'
+
+  - titulo: Resistencia y resistividad
+    texto: 'La resistencia de un conductor depende del material (resistividad ρ), de su longitud L y del área A de su sección. Más largo, más resistencia; más grueso, menos.'
+    formula: 'R = \frac{\rho L}{A}'
+    ejemplo:
+      enunciado: 'Un cable de cobre (ρ = 1.72 × 10⁻⁸ Ω·m) de 100 m y 1 mm² de sección.'
+      pasos:
+        - 'El área en m²: $1 \text{ mm}^2 = 1 \times 10^{-6} \text{ m}^2$'
+        - '$R = \frac{1.72 \times 10^{-8} \cdot 100}{1 \times 10^{-6}} = 1.72 \text{ Ω}$'
+
+  - titulo: Conductancia
+    texto: 'La conductancia es lo contrario de la resistencia: qué tan fácil pasa la corriente. Se mide en siemens (S).'
+    formula: 'G = \frac{1}{R}'
+    ejemplo:
+      enunciado: '¿Cuál es la conductancia de un resistor de 50 Ω?'
+      pasos:
+        - '$G = \frac{1}{50} = 0.02 \text{ S} = 20 \text{ mS}$'
+
+  - titulo: Cómo se mide
+    texto: 'El amperímetro va en serie, para que la corriente lo atraviese. El voltímetro va en paralelo con el elemento cuyo voltaje se quiere medir.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 2], hasta: [0, 0], etiqueta: "12 V" }
+        - { id: a1, tipo: amperimetro, desde: [0, 0], hasta: [3, 0], etiqueta: "A" }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 2], etiqueta: "R" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: m1, tipo: voltimetro, desde: [6, 0], hasta: [6, 2], etiqueta: "V" }
+        - { id: w2, tipo: cable, desde: [6, 2], hasta: [3, 2] }
+        - { id: w3, tipo: cable, desde: [3, 2], hasta: [0, 2] }
+
 ejercicios:
   - id: mag-01-unidad-resistencia
     tipo: multiple_choice

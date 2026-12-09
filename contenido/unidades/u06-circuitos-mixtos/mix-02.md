@@ -9,6 +9,57 @@ conceptos:
   - Circuito mixto
   - Resistor en corto
   - Resistencia vista desde una fuente
+aprende:
+  - titulo: La escalera
+    texto: 'En una escalera los resistores se alejan de las terminales como peldaños. Se empieza por el peldaño más lejano y se avanza hacia a y b.'
+    diagrama:
+      elementos:
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 6 Ω" }
+        - { id: r3, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R3 = 2 Ω" }
+        - { id: r4, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R4 = 4 Ω" }
+        - { id: w1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [0, 3], etiqueta: "b" }
+    ejemplo:
+      enunciado: '¿Cuánto vale la equivalente de esta escalera entre a y b?'
+      pasos:
+        - 'Peldaño lejano, en serie: $2 + 4 = 6 \text{ Ω}$'
+        - 'Ese 6 Ω queda en paralelo con el otro de 6 Ω: $\frac{6 \cdot 6}{12} = 3 \text{ Ω}$'
+        - 'Por último, en serie con 4 Ω: $R_{eq} = 4 + 3 = 7 \text{ Ω}$'
+
+  - titulo: Dos paralelos en serie
+    texto: 'Cuando hay dos grupos en paralelo uno tras otro, cada grupo se reduce por separado y después se suman.'
+    ejemplo:
+      enunciado: '(6 Ω ∥ 3 Ω) en serie con (4 Ω ∥ 4 Ω).'
+      pasos:
+        - 'Primer paralelo: $\frac{18}{9} = 2 \text{ Ω}$'
+        - 'Segundo paralelo, dos iguales: $\frac{4}{2} = 2 \text{ Ω}$'
+        - 'En serie: $R_{eq} = 2 + 2 = 4 \text{ Ω}$'
+
+  - titulo: Un resistor en corto
+    texto: 'Si un cable une los dos extremos de un resistor, la corriente se va por el cable (0 Ω) y el resistor no cuenta. Aquí R1 está en corto: entre a y b solo queda R2.'
+    diagrama:
+      elementos:
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [0, 1] }
+        - { id: w2, tipo: cable, desde: [0, 1], hasta: [3, 1] }
+        - { id: w3, tipo: cable, desde: [3, 1], hasta: [3, 0] }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2" }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [6, 0], etiqueta: "b" }
+
+  - titulo: La resistencia vista desde la fuente
+    texto: 'Es la equivalente de todo lo que está conectado a la fuente. Con ella sale la corriente que entrega.'
+    formula: 'I = \frac{V}{R_{eq}}'
+    ejemplo:
+      enunciado: 'La escalera anterior (7 Ω) conectada a 21 V.'
+      pasos:
+        - '$I = \frac{21}{7} = 3 \text{ A}$'
+
 ejercicios:
   - id: mix-02-corto
     tipo: multiple_choice

@@ -9,6 +9,46 @@ conceptos:
   - Corriente por resistor
   - Voltaje por resistor
   - Regreso desde la equivalente
+aprende:
+  - titulo: Reducir y regresar
+    texto: 'Para saber la corriente o el voltaje de cada resistor, primero se reduce hasta la equivalente para sacar la corriente total, y luego se regresa paso a paso hacia el circuito original.'
+
+  - titulo: En serie
+    texto: 'La corriente es la misma en todos. Cada resistor se queda con $I \cdot R_k$ y esos voltajes suman el de la fuente.'
+    formula: 'V_k = I \cdot R_k'
+    ejemplo:
+      enunciado: '12 V con 2 Ω y 4 Ω en serie.'
+      pasos:
+        - '$I = \frac{12}{2 + 4} = 2 \text{ A}$'
+        - '$V_1 = 2 \cdot 2 = 4 \text{ V}$ y $V_2 = 2 \cdot 4 = 8 \text{ V}$; suman 12 V'
+
+  - titulo: En paralelo
+    texto: 'Cada rama tiene el voltaje completo. La corriente de cada una es V entre su resistencia, y todas suman la total.'
+    formula: 'I_k = \frac{V}{R_k}'
+    ejemplo:
+      enunciado: '12 V con 6 Ω y 3 Ω en paralelo.'
+      pasos:
+        - '$I_1 = \frac{12}{6} = 2 \text{ A}$ e $I_2 = \frac{12}{3} = 4 \text{ A}$'
+        - 'La fuente da $2 + 4 = 6 \text{ A}$'
+
+  - titulo: En un circuito mixto
+    texto: 'La corriente total pasa por lo que está en serie con la fuente. Al llegar a un paralelo, se calcula su voltaje y con él cada rama.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "24 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "2 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "6 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "3 Ω" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+    ejemplo:
+      enunciado: '¿Cuánta corriente pasa por cada resistor?'
+      pasos:
+        - '$6 \parallel 3 = 2 \text{ Ω}$ y $R_{eq} = 2 + 2 = 4 \text{ Ω}$, así que $I_T = \frac{24}{4} = 6 \text{ A}$'
+        - 'Voltaje del paralelo: $6 \cdot 2 = 12 \text{ V}$'
+        - '$I_{6Ω} = \frac{12}{6} = 2 \text{ A}$ e $I_{3Ω} = \frac{12}{3} = 4 \text{ A}$; suman 6 A'
+
 ejercicios:
   - id: ohm-04-quitar-rama
     tipo: multiple_choice

@@ -9,6 +9,44 @@ objetivos:
 conceptos:
   - Conexión en serie
   - Resistencia equivalente en serie
+aprende:
+  - titulo: ¿Qué es estar en serie?
+    texto: 'Dos resistores están en serie cuando van uno detrás del otro y entre ellos no hay ninguna derivación. La corriente no tiene otro camino: la que pasa por R1 es la misma que pasa por R2.'
+    diagrama:
+      elementos:
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [1, 0] }
+        - { id: r1, tipo: resistor, desde: [1, 0], hasta: [3, 0], etiqueta: "R1 = 33 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [5, 0], etiqueta: "R2 = 47 Ω" }
+        - { id: w2, tipo: cable, desde: [5, 0], hasta: [6, 0] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [6, 0], etiqueta: "b" }
+
+  - titulo: La resistencia equivalente
+    texto: 'Como la corriente atraviesa los dos, sus oposiciones se acumulan. Los dos resistores se pueden cambiar por uno solo, la resistencia equivalente, que es la suma.'
+    formula: 'R_{eq} = R_1 + R_2'
+    ejemplo:
+      enunciado: '¿Cuánto vale la equivalente de 33 Ω en serie con 47 Ω?'
+      pasos:
+        - 'Están en serie, así que se suman: $R_{eq} = 33 + 47$'
+        - '$R_{eq} = 80 \text{ Ω}$'
+
+  - titulo: Primero, la misma unidad
+    texto: 'Solo se pueden sumar valores que estén en la misma unidad. Si uno está en kΩ y el otro en Ω, primero pasa todo a ohms: 1 kΩ = 1000 Ω.'
+    ejemplo:
+      enunciado: 'Un resistor de 1.5 kΩ en serie con uno de 330 Ω.'
+      pasos:
+        - 'Pasa a ohms: $1.5 \text{ kΩ} = 1500 \text{ Ω}$'
+        - 'Suma: $R_{eq} = 1500 + 330 = 1830 \text{ Ω}$'
+
+  - titulo: Despejar el resistor que falta
+    texto: 'Si conoces la equivalente y uno de los dos resistores, el otro es la diferencia.'
+    formula: 'R_2 = R_{eq} - R_1'
+    ejemplo:
+      enunciado: 'Dos resistores en serie dan 800 Ω. Uno es de 350 Ω. ¿Cuánto vale el otro?'
+      pasos:
+        - '$R_2 = 800 - 350 = 450 \text{ Ω}$'
+
 ejercicios:
   - id: ser-01-agregar-resistor
     tipo: multiple_choice

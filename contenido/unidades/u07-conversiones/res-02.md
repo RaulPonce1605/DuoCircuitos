@@ -10,6 +10,36 @@ conceptos:
   - Resistencia
   - Conductancia
   - Tolerancia de un resistor
+aprende:
+  - titulo: De qué depende la resistencia
+    texto: 'La resistencia de un alambre depende del material (ρ), de la longitud (L) y del área de su sección (A). El cobre conduce muy bien; el nicromo, mucho peor: por eso se usa en resistencias de calefacción.'
+    formula: 'R = \frac{\rho L}{A}'
+    ejemplo:
+      enunciado: 'Un alambre de nicromo (ρ = 1.1 × 10⁻⁶ Ω·m) de 2 m y 0.5 mm² de sección.'
+      pasos:
+        - 'Área en m²: $0.5 \text{ mm}^2 = 0.5 \times 10^{-6} \text{ m}^2$'
+        - '$R = \frac{1.1 \times 10^{-6} \cdot 2}{0.5 \times 10^{-6}} = 4.4 \text{ Ω}$'
+
+  - titulo: Más largo o más grueso
+    texto: 'Si duplicas la longitud, duplicas la resistencia. Si duplicas el área, la resistencia baja a la mitad. El mismo alambre de 4.4 Ω con 4 m tendría 8.8 Ω.'
+
+  - titulo: Conductancia
+    texto: 'Es el inverso de la resistencia y se mide en siemens (S).'
+    formula: 'G = \frac{1}{R}'
+    ejemplo:
+      enunciado: '¿Cuál es la conductancia del alambre de 4.4 Ω?'
+      pasos:
+        - '$G = \frac{1}{4.4} \approx 0.227 \text{ S}$'
+
+  - titulo: La tolerancia
+    texto: 'Un resistor real no vale exactamente lo que dice. La tolerancia marca cuánto se puede alejar del valor marcado, hacia arriba o hacia abajo.'
+    formula: 'R_{min} = R(1 - t) \; R_{max} = R(1 + t)'
+    ejemplo:
+      enunciado: 'Un resistor de 470 Ω con ±5 %. ¿Entre qué valores puede estar?'
+      pasos:
+        - 'El 5 % de 470 es $0.05 \cdot 470 = 23.5 \text{ Ω}$'
+        - 'Mínimo: $470 - 23.5 = 446.5 \text{ Ω}$; máximo: $470 + 23.5 = 493.5 \text{ Ω}$'
+
 ejercicios:
   - id: res-02-longitud
     tipo: multiple_choice

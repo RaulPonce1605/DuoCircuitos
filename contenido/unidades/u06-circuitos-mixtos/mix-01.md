@@ -8,6 +8,32 @@ objetivos:
 conceptos:
   - Circuito mixto
   - Reducción paso a paso
+aprende:
+  - titulo: Reducir paso a paso
+    texto: 'Un circuito mixto no tiene una fórmula única. Se busca un grupo que esté claramente en serie o en paralelo, se cambia por su equivalente, se vuelve a dibujar y se repite hasta que entre a y b queda un solo resistor.'
+    diagrama:
+      elementos:
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 5 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3 = 12 Ω" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [0, 0], etiqueta: "a" }
+        - { punto: [0, 3], etiqueta: "b" }
+
+  - titulo: ¿De verdad están en serie?
+    texto: 'Dos resistores están en serie solo si toda la corriente que pasa por uno pasa también por el otro. Si en medio hay un nodo con otra rama, ya no lo están. Es el error más común.'
+
+  - titulo: Ejemplo completo
+    texto: 'Se empieza por lo más alejado de las terminales y se avanza hacia ellas.'
+    ejemplo:
+      enunciado: '5 Ω en serie con (12 Ω ∥ 12 Ω). ¿Cuánto vale la equivalente entre a y b?'
+      pasos:
+        - 'Los dos de 12 Ω están entre los mismos nodos: $\frac{12 \cdot 12}{12 + 12} = 6 \text{ Ω}$'
+        - 'Ese 6 Ω queda en serie con el de 5 Ω: $R_{eq} = 5 + 6 = 11 \text{ Ω}$'
+
 ejercicios:
   - id: mix-01-primer-paso
     tipo: multiple_choice

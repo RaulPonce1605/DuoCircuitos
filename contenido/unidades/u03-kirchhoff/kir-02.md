@@ -11,6 +11,38 @@ conceptos:
   - Análisis de nodos
   - Análisis de mallas
   - Corriente de malla
+aprende:
+  - titulo: Métodos ordenados
+    texto: 'Cuando el circuito no se reduce con serie y paralelo, se plantea un sistema de ecuaciones: con LCK en los nodos o con LVK en las mallas.'
+
+  - titulo: Análisis de nodos
+    texto: 'Se elige un nodo de referencia (0 V) y en cada nodo se suman las corrientes que salen, escritas como diferencia de voltajes entre R.'
+    formula: 'I = \frac{V_{nodo} - V_{vecino}}{R}'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "10 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 2 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3 = 4 Ω" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "V1" }
+    ejemplo:
+      enunciado: '¿Cuánto vale V1?'
+      pasos:
+        - 'LCK en V1: $\frac{V_1 - 10}{2} + \frac{V_1}{4} + \frac{V_1}{4} = 0$'
+        - 'Multiplica por 4: $2V_1 - 20 + V_1 + V_1 = 0$'
+        - '$V_1 = 5 \text{ V}$'
+
+  - titulo: Análisis de mallas
+    texto: 'A cada ventana se le asigna una corriente de malla, en sentido horario, y se aplica LVK. Un resistor compartido lleva la diferencia de las dos corrientes.'
+    formula: 'I_{R} = I_1 - I_2'
+
+  - titulo: ¿Cuál conviene?
+    texto: 'El que dé menos ecuaciones. Nodos si hay pocos nodos o fuentes de corriente; mallas si hay pocas mallas o fuentes de voltaje. Con n nodos se necesitan n − 1 ecuaciones.'
+
 ejercicios:
   - id: kir-02-numero-ecuaciones
     tipo: multiple_choice

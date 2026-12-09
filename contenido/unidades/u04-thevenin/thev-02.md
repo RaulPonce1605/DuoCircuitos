@@ -10,6 +10,38 @@ conceptos:
   - Equivalente de Norton
   - Corriente de Norton
   - Máxima transferencia de potencia
+aprende:
+  - titulo: El equivalente de Norton
+    texto: 'Es el mismo circuito visto como una fuente de corriente IN en paralelo con RN. La resistencia es la misma que la de Thévenin.'
+    formula: 'I_N = \frac{V_{th}}{R_{th}} \; R_N = R_{th}'
+    diagrama:
+      elementos:
+        - { id: i1, tipo: fuente_corriente, desde: [0, 3], hasta: [0, 0], etiqueta: "IN" }
+        - { id: w1, tipo: cable, desde: [0, 0], hasta: [3, 0] }
+        - { id: r1, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "RN" }
+        - { id: w2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        - { id: w3, tipo: cable, desde: [3, 0], hasta: [5, 0] }
+        - { id: w4, tipo: cable, desde: [3, 3], hasta: [5, 3] }
+      nodos:
+        - { punto: [5, 0], etiqueta: "a" }
+        - { punto: [5, 3], etiqueta: "b" }
+    ejemplo:
+      enunciado: 'Un Thévenin de 9 V y 3 Ω. ¿Cuál es su Norton?'
+      pasos:
+        - '$I_N = \frac{9}{3} = 3 \text{ A}$ en paralelo con 3 Ω'
+
+  - titulo: Rth con fuentes de corriente
+    texto: 'Una fuente de corriente apagada es un circuito abierto: se quita junto con lo que quede colgando de ella.'
+
+  - titulo: Máxima transferencia de potencia
+    texto: 'La carga recibe la mayor potencia cuando vale lo mismo que Rth. Con una carga muy chica casi no cae voltaje; con una muy grande casi no pasa corriente.'
+    formula: 'P_{max} = \frac{V_{th}^2}{4 R_{th}}'
+    ejemplo:
+      enunciado: 'Con Vth = 12 V y Rth = 6 Ω.'
+      pasos:
+        - 'La carga ideal es $R_L = 6 \text{ Ω}$'
+        - '$P_{max} = \frac{144}{24} = 6 \text{ W}$'
+
 ejercicios:
   - id: thev-02-carga-maxima
     tipo: multiple_choice

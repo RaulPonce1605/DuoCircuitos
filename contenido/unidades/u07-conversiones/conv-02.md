@@ -8,6 +8,40 @@ objetivos:
 conceptos:
   - Prefijos del SI
   - Notación de ingeniería
+aprende:
+  - titulo: Unidades compatibles
+    texto: 'Una fórmula solo da bien si los valores están en unidades compatibles. Lo más seguro es pasar todo a la unidad base, calcular y al final elegir el prefijo más cómodo.'
+    ejemplo:
+      enunciado: 'Un resistor de 4.5 kΩ con 9 V. ¿Cuánta corriente pasa?'
+      pasos:
+        - '$R = 4.5 \text{ kΩ} = 4500 \text{ Ω}$'
+        - '$I = \frac{9}{4500} = 0.002 \text{ A} = 2 \text{ mA}$'
+
+  - titulo: Notación de ingeniería
+    texto: 'Usa potencias de 10 que son múltiplos de 3, justo las de los prefijos.'
+    ejemplo:
+      enunciado: 'Escribe 0.000047 F con prefijo.'
+      pasos:
+        - '$0.000047 = 47 \times 10^{-6}$'
+        - '$47 \times 10^{-6} \text{ F} = 47 \text{ µF}$'
+
+  - titulo: Comparar valores
+    texto: 'Para comparar, pasa los dos a la misma unidad. No te fíes del número: 82 es mayor que 0.2, pero 0.2 MΩ es mayor que 82 kΩ.'
+    ejemplo:
+      enunciado: '¿Cuál es mayor, 0.2 MΩ o 82 kΩ?'
+      pasos:
+        - '$0.2 \text{ MΩ} = 200 000 \text{ Ω}$ y $82 \text{ kΩ} = 82 000 \text{ Ω}$'
+        - 'Es mayor 0.2 MΩ'
+
+  - titulo: El tiempo también se convierte
+    texto: 'En las fórmulas el tiempo va en segundos: 1 min = 60 s y 1 h = 3600 s.'
+    formula: 'Q = I \cdot t'
+    ejemplo:
+      enunciado: 'Pasan 2 mA durante 5 minutos. ¿Cuánta carga es?'
+      pasos:
+        - '$t = 5 \cdot 60 = 300 \text{ s}$ e $I = 0.002 \text{ A}$'
+        - '$Q = 0.002 \cdot 300 = 0.6 \text{ C}$'
+
 ejercicios:
   - id: conv-02-comparar
     tipo: multiple_choice

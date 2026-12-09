@@ -10,6 +10,43 @@ conceptos:
   - Potencia por resistor
   - Potencia total
   - Balance de potencia
+aprende:
+  - titulo: Elegir la fórmula
+    texto: 'En serie la corriente es la misma, así que conviene $I^2 R$. En paralelo el voltaje es el mismo, así que conviene $\frac{V^2}{R}$.'
+    formula: 'P = V I = I^2 R = \frac{V^2}{R}'
+
+  - titulo: Potencia en serie
+    texto: 'Con la misma corriente, el resistor más grande disipa más.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "18 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 1 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R2 = 2 Ω" }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3 = 3 Ω" }
+        - { id: w1, tipo: cable, desde: [6, 3], hasta: [0, 3] }
+    ejemplo:
+      enunciado: '¿Cuánto disipa cada resistor?'
+      pasos:
+        - '$I = \frac{18}{1 + 2 + 3} = 3 \text{ A}$'
+        - '$P_1 = 9 \cdot 1 = 9 \text{ W}$, $P_2 = 9 \cdot 2 = 18 \text{ W}$, $P_3 = 9 \cdot 3 = 27 \text{ W}$'
+
+  - titulo: Potencia en paralelo
+    texto: 'Con el mismo voltaje, el resistor más chico disipa más, porque deja pasar más corriente.'
+    ejemplo:
+      enunciado: '4 Ω, 6 Ω y 12 Ω en paralelo con 12 V.'
+      pasos:
+        - '$P_1 = \frac{144}{4} = 36 \text{ W}$'
+        - '$P_2 = \frac{144}{6} = 24 \text{ W}$ y $P_3 = \frac{144}{12} = 12 \text{ W}$'
+
+  - titulo: Balance de potencia
+    texto: 'La fuente entrega exactamente lo que disipan todos los resistores juntos. Es una buena forma de revisar tus cálculos.'
+    formula: 'P_T = V I_T = \frac{V^2}{R_{eq}}'
+    ejemplo:
+      enunciado: 'Revisa el circuito en serie de 18 V.'
+      pasos:
+        - 'La fuente: $P_T = 18 \cdot 3 = 54 \text{ W}$'
+        - 'Los resistores: $9 + 18 + 27 = 54 \text{ W}$. Coinciden'
+
 ejercicios:
   - id: pot-01-balance
     tipo: multiple_choice

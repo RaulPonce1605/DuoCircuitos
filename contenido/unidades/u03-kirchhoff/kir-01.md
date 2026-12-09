@@ -11,6 +11,47 @@ conceptos:
   - Ley de Corrientes de Kirchhoff (LCK)
   - Ley de Voltajes de Kirchhoff (LVK)
   - Conservación de la carga y de la energía
+aprende:
+  - titulo: Nodos y mallas
+    texto: 'Un nodo es un punto donde se unen dos o más elementos. Una malla es un camino cerrado que no pasa dos veces por el mismo nodo.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: r3, tipo: resistor, desde: [6, 0], hasta: [6, 3], etiqueta: "R3" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "nodo" }
+
+  - titulo: Ley de Corrientes (LCK)
+    texto: 'Toda la corriente que entra a un nodo tiene que salir: la carga no se acumula ni se pierde.'
+    formula: '\sum I_{entran} = \sum I_{salen}'
+    ejemplo:
+      enunciado: 'A un nodo entran 5 A y salen dos ramas. Por una salen 2 A.'
+      pasos:
+        - '$5 = 2 + I_2$'
+        - '$I_2 = 5 - 2 = 3 \text{ A}$'
+
+  - titulo: Ley de Voltajes (LVK)
+    texto: 'Al recorrer una malla cerrada, la suma de los voltajes es cero: lo que suben las fuentes lo bajan los resistores. Es la conservación de la energía.'
+    formula: '\sum V = 0'
+    ejemplo:
+      enunciado: 'Una fuente de 12 V con dos resistores en serie. Uno tiene 5 V.'
+      pasos:
+        - '$12 - 5 - V_2 = 0$'
+        - '$V_2 = 7 \text{ V}$'
+
+  - titulo: Signos al recorrer
+    texto: 'Una fuente que se recorre de − a + suma; un resistor recorrido en el sentido de la corriente resta I · R. Si dos fuentes se oponen, mueve la corriente su diferencia.'
+    ejemplo:
+      enunciado: 'Una malla con 12 V y 4 V enfrentadas y 2 Ω en total.'
+      pasos:
+        - 'Voltaje neto: $12 - 4 = 8 \text{ V}$'
+        - '$I = \frac{8}{2} = 4 \text{ A}$, en el sentido de la fuente de 12 V'
+
 ejercicios:
   - id: kir-01-principio-lck
     tipo: multiple_choice

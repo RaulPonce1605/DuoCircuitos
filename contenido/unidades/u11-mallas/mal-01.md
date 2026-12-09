@@ -10,6 +10,36 @@ conceptos:
   - Corriente de malla
   - Ecuación de malla
   - Resistencia compartida
+aprende:
+  - titulo: Corrientes de malla
+    texto: 'En cada ventana del circuito se dibuja una corriente de malla, todas en el mismo sentido (por ejemplo, horario). Funciona en circuitos que se dibujan sin cables cruzados.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "V1 = 18 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 2 Ω" }
+        - { id: r3, tipo: resistor, desde: [3, 0], hasta: [6, 0], etiqueta: "R3 = 4 Ω" }
+        - { id: v2, tipo: fuente_voltaje, desde: [6, 3], hasta: [6, 0], etiqueta: "V2 = 6 V" }
+        - { id: w1, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+
+  - titulo: El resistor compartido
+    texto: 'Por un resistor que comparten dos mallas pasa la diferencia de sus corrientes. En la malla 1 aparece como $I_1 (R_1 + R_2) - I_2 R_2$.'
+    formula: 'I_{R2} = I_1 - I_2'
+
+  - titulo: Ejemplo de dos mallas
+    texto: 'Una LVK por malla y se resuelve el sistema. Las fuentes que empujan a favor de la corriente de malla van con signo +.'
+    ejemplo:
+      enunciado: 'Resuelve el circuito del dibujo con $I_1$ e $I_2$ en sentido horario.'
+      pasos:
+        - 'Malla 1: $6I_1 - 2I_2 = 18$'
+        - 'Malla 2: V2 empuja en contra: $-2I_1 + 6I_2 = -6$'
+        - 'De la segunda, $I_1 = 3I_2 + 3$. Sustituye: $16I_2 = 0$'
+        - '$I_2 = 0 \text{ A}$ e $I_1 = 3 \text{ A}$'
+
+  - titulo: Fuente de corriente exterior
+    texto: 'Si una fuente de corriente está sola en una rama exterior, fija la corriente de su malla, y esa malla ya no necesita ecuación.'
+
 ejercicios:
   - id: mal-01-que-es
     tipo: multiple_choice

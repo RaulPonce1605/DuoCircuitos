@@ -10,6 +10,26 @@ conceptos:
   - Fuente dependiente
   - Variable de control
   - Análisis de nodos con fuentes dependientes
+aprende:
+  - titulo: Fuentes dependientes
+    texto: 'Su valor depende de un voltaje o de una corriente de otra parte del circuito, la variable de control. Se dibujan como un rombo.'
+    formula: 'a V_x \; r I_x \; g V_x \; b I_x'
+
+  - titulo: Las cuatro clases
+    texto: 'Voltaje controlada por voltaje ($a V_x$, sin unidad), voltaje controlada por corriente ($r I_x$, en Ω), corriente controlada por voltaje ($g V_x$, en A/V) y corriente controlada por corriente ($b I_x$, sin unidad).'
+
+  - titulo: Nodos con fuente dependiente
+    texto: 'Escribe las ecuaciones como si fuera independiente, luego escribe la variable de control con los voltajes de nodo y sustituye.'
+    ejemplo:
+      enunciado: 'En el nodo A entran 6 A de una fuente y bajan a tierra 4 Ω y una fuente dependiente de $0.5 I_x$ A, donde $I_x$ es la corriente del resistor.'
+      pasos:
+        - 'LCK en A: $\frac{V_A}{4} + 0.5 I_x - 6 = 0$'
+        - 'Variable de control: $I_x = \frac{V_A}{4}$'
+        - 'Sustituye: $\frac{V_A}{4} + \frac{V_A}{8} = 6$, así que $V_A = 16 \text{ V}$'
+
+  - titulo: Nunca se apagan
+    texto: 'Las fuentes dependientes no se apagan: su valor lo decide el propio circuito.'
+
 ejercicios:
   - id: nod-02-que-es
     tipo: multiple_choice

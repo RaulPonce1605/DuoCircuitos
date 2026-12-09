@@ -8,6 +8,26 @@ objetivos:
 conceptos:
   - Fuente dependiente en una malla
   - Variable de control
+aprende:
+  - titulo: Fuentes dependientes en mallas
+    texto: 'Se incluyen como cualquier fuente: signo + si empujan a favor de la corriente de malla y − si se oponen.'
+
+  - titulo: La variable de control
+    texto: 'Escríbela con las corrientes de malla. En una rama exterior es directamente una corriente de malla; en una rama compartida es la diferencia; si es un voltaje, usa la Ley de Ohm.'
+    formula: 'I_x = I_1 - I_2 \; V_x = I R'
+
+  - titulo: Ejemplo
+    texto: 'Una fuente dependiente que se opone con valor $r I$ se comporta como una resistencia extra de r ohms.'
+    ejemplo:
+      enunciado: 'Una sola malla: 20 V, un resistor de 4 Ω y una fuente dependiente de $6 I$ V que se opone a la corriente.'
+      pasos:
+        - 'LVK: $20 - 4I - 6I = 0$'
+        - '$I = \frac{20}{10} = 2 \text{ A}$'
+        - 'La fuente dependiente vale $6 \cdot 2 = 12 \text{ V}$'
+
+  - titulo: Nunca se apagan
+    texto: 'Como en el análisis de nodos, las fuentes dependientes se quedan siempre en el circuito.'
+
 ejercicios:
   - id: mal-02-ecuacion-extra
     tipo: multiple_choice

@@ -11,6 +11,45 @@ conceptos:
   - Voltaje de Thévenin
   - Resistencia de Thévenin
   - Apagar fuentes independientes
+aprende:
+  - titulo: Todo un circuito en dos piezas
+    texto: 'Cualquier circuito lineal, visto desde dos terminales a y b, se comporta igual que una fuente Vth en serie con una resistencia Rth.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 12 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [5, 0] }
+        - { id: w2, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [5, 3] }
+      nodos:
+        - { punto: [5, 0], etiqueta: "a" }
+        - { punto: [5, 3], etiqueta: "b" }
+
+  - titulo: El voltaje de Thévenin
+    texto: 'Es el voltaje entre a y b en circuito abierto, sin nada conectado. Muchas veces sale con un divisor de voltaje.'
+    formula: 'V_{th} = V_{ab} \text{ (abierto)}'
+    ejemplo:
+      enunciado: 'Calcula Vth del dibujo.'
+      pasos:
+        - '$V_{th} = 12 \cdot \frac{12}{4 + 12} = 9 \text{ V}$'
+
+  - titulo: La resistencia de Thévenin
+    texto: 'Se apagan las fuentes independientes (voltaje → cable, corriente → abierto) y se calcula la equivalente vista desde a y b.'
+    ejemplo:
+      enunciado: 'Calcula Rth del dibujo.'
+      pasos:
+        - 'La fuente en corto deja R1 y R2 en paralelo'
+        - '$R_{th} = \frac{4 \cdot 12}{16} = 3 \text{ Ω}$'
+
+  - titulo: Conectar la carga
+    texto: 'Con el equivalente, cualquier carga es una sola malla. No hay que resolver todo de nuevo cada vez que cambia.'
+    formula: 'I_L = \frac{V_{th}}{R_{th} + R_L}'
+    ejemplo:
+      enunciado: 'Conectas una carga de 6 Ω entre a y b.'
+      pasos:
+        - '$I_L = \frac{9}{3 + 6} = 1 \text{ A}$'
+
 ejercicios:
   - id: thev-01-apagar-fuente
     tipo: multiple_choice

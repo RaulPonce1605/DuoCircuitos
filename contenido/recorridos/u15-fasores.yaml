@@ -42,7 +42,7 @@ recorridos:
             - { etiqueta: Fuente, valor: 100 }
             - { etiqueta: R, valor: 80 }
             - { etiqueta: L, valor: 60 }
-      - texto: 'Ojo: $80 + 60 \ne 100$. Los fasores se suman con su ángulo: $\sqrt{80^2 + 60^2} = 100 \text{ V}$. La LVK se cumple como suma de fasores.'
+      - texto: 'Ojo: $80 + 60 ≠ 100$. Los fasores se suman con su ángulo: $\sqrt{80^2 + 60^2} = 100 \text{ V}$. La LVK se cumple como suma de fasores.'
         resaltar: [v1]
 
   - id: u15-rc-en-ca

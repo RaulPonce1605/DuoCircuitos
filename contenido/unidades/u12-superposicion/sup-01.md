@@ -10,6 +10,42 @@ conceptos:
   - Principio de superposición
   - Apagar una fuente
   - Circuito lineal
+aprende:
+  - titulo: Una fuente a la vez
+    texto: 'En un circuito con varias fuentes independientes, cualquier voltaje o corriente es la suma de lo que aporta cada fuente actuando sola.'
+    formula: 'V = V'' + V'''''
+
+  - titulo: Cómo apagar una fuente
+    texto: 'Una fuente de voltaje apagada vale 0 V: se cambia por un cable. Una fuente de corriente apagada vale 0 A: se quita y queda abierto. Las dependientes no se apagan.'
+    diagrama:
+      elementos:
+        - { id: v1, tipo: fuente_voltaje, desde: [0, 3], hasta: [0, 0], etiqueta: "12 V" }
+        - { id: r1, tipo: resistor, desde: [0, 0], hasta: [3, 0], etiqueta: "R1 = 4 Ω" }
+        - { id: r2, tipo: resistor, desde: [3, 0], hasta: [3, 3], etiqueta: "R2 = 4 Ω" }
+        - { id: w1, tipo: cable, desde: [3, 0], hasta: [6, 0] }
+        - { id: i1, tipo: fuente_corriente, desde: [6, 3], hasta: [6, 0], etiqueta: "3 A" }
+        - { id: w2, tipo: cable, desde: [6, 3], hasta: [3, 3] }
+        - { id: w3, tipo: cable, desde: [3, 3], hasta: [0, 3] }
+      nodos:
+        - { punto: [3, 0], etiqueta: "a" }
+
+  - titulo: Ejemplo
+    texto: 'Se resuelve un circuito simple por cada fuente y se suman los resultados.'
+    ejemplo:
+      enunciado: '¿Cuánto vale el voltaje del nodo a del dibujo?'
+      pasos:
+        - 'Solo la de 12 V (la de 3 A abierta): divisor, $V'' = 12 \cdot \frac{4}{8} = 6 \text{ V}$'
+        - 'Solo la de 3 A (la de 12 V en corto): R1 y R2 en paralelo, $V'''' = 3 \cdot 2 = 6 \text{ V}$'
+        - 'Suma: $V_a = 6 + 6 = 12 \text{ V}$'
+
+  - titulo: La potencia no se suma
+    texto: 'La potencia depende del cuadrado de la corriente. Primero suma corrientes o voltajes y después calcula la potencia.'
+    ejemplo:
+      enunciado: 'Potencia de R2 en el ejemplo.'
+      pasos:
+        - 'Bien: $\frac{12^2}{4} = 36 \text{ W}$'
+        - 'Mal: $\frac{6^2}{4} + \frac{6^2}{4} = 18 \text{ W}$'
+
 ejercicios:
   - id: sup-01-apagar-corriente
     tipo: multiple_choice

@@ -8,6 +8,29 @@ objetivos:
 conceptos:
   - Thévenin con fuentes dependientes
   - Corriente de corto circuito
+aprende:
+  - titulo: Thévenin con fuentes dependientes
+    texto: 'El equivalente sigue siendo Vth en serie con Rth. Vth se calcula igual, en circuito abierto, incluyendo la fuente dependiente. Lo que cambia es Rth.'
+
+  - titulo: Método del abierto y el corto
+    texto: 'Las dependientes no se apagan. Calcula la corriente de corto IN (a y b unidas con un cable) y divide.'
+    formula: 'R_{th} = \frac{V_{th}}{I_N}'
+    ejemplo:
+      enunciado: 'En circuito abierto mides 10 V y en corto 2 A.'
+      pasos:
+        - '$R_{th} = \frac{10}{2} = 5 \text{ Ω}$'
+
+  - titulo: Método de la fuente de prueba
+    texto: 'Apaga solo las independientes, conecta entre a y b una fuente de prueba (por ejemplo 1 A) y mide el voltaje que aparece.'
+    formula: 'R_{th} = \frac{V_{prueba}}{I_{prueba}}'
+    ejemplo:
+      enunciado: 'Con una fuente de prueba de 1 A aparecen 4 V entre a y b.'
+      pasos:
+        - '$R_{th} = \frac{4}{1} = 4 \text{ Ω}$'
+
+  - titulo: Resultados raros
+    texto: 'Con fuentes dependientes, Rth puede salir menor que los resistores del circuito, o incluso negativa en circuitos activos.'
+
 ejercicios:
   - id: thev-03-metodo
     tipo: multiple_choice

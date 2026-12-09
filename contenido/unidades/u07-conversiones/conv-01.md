@@ -8,6 +8,35 @@ objetivos:
 conceptos:
   - Prefijos del SI
   - Unidad base
+aprende:
+  - titulo: Los prefijos del SI
+    texto: 'Para no escribir tantos ceros se usan prefijos: M (mega) = un millón, k (kilo) = mil, m (mili) = una milésima, µ (micro) = una millonésima, n (nano) y p (pico), cada uno mil veces más chico que el anterior.'
+    formula: 'k = 10^3 \; m = 10^{-3} \; µ = 10^{-6}'
+
+  - titulo: A la unidad base
+    texto: 'Para pasar a la unidad base (Ω, A, V, F) se multiplica por el factor del prefijo.'
+    ejemplo:
+      enunciado: 'Pasa 2.2 kΩ a ohms y 15 mA a amperes.'
+      pasos:
+        - '$2.2 \text{ kΩ} = 2.2 \times 10^3 = 2200 \text{ Ω}$'
+        - '$15 \text{ mA} = 15 \times 10^{-3} = 0.015 \text{ A}$'
+
+  - titulo: De la unidad base a un prefijo
+    texto: 'Al revés, se divide entre el factor. Elige el prefijo que deje un número cómodo, entre 1 y 999.'
+    ejemplo:
+      enunciado: 'Escribe 0.0033 A y 4 700 000 Ω con prefijo.'
+      pasos:
+        - '$0.0033 \text{ A} = \frac{0.0033}{10^{-3}} = 3.3 \text{ mA}$'
+        - '$4 700 000 \text{ Ω} = 4.7 \text{ MΩ}$'
+
+  - titulo: Sumar con la misma unidad
+    texto: 'Antes de sumar o restar, todo debe estar en la misma unidad.'
+    ejemplo:
+      enunciado: 'Suma 1.2 kΩ y 300 Ω.'
+      pasos:
+        - 'Pasa a ohms: $1.2 \text{ kΩ} = 1200 \text{ Ω}$'
+        - '$1200 + 300 = 1500 \text{ Ω} = 1.5 \text{ kΩ}$'
+
 ejercicios:
   - id: conv-01-kilo-a-ohm
     tipo: multiple_choice
