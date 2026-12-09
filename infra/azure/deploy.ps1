@@ -169,6 +169,9 @@ if (-not $ok) { Write-Warning "El backend no respondió aún. Revisa: az contain
 Step "Build de la app web y publicación"
 Push-Location (Join-Path $root "app")
 try {
+    # Instala las dependencias tal como están en package-lock.json (por si llegaron nuevas con un merge)
+    npm install --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { throw "Falló npm install" }
     $env:EXPO_PUBLIC_API_URL = $apiUrl
     npx expo export -p web --clear
     if ($LASTEXITCODE -ne 0) { throw "Falló expo export" }
