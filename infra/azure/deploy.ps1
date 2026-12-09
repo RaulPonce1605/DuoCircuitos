@@ -107,8 +107,8 @@ if (-not (Test-Az postgres flexible-server show -n $pgServer -g $ResourceGroup))
     $state.PG_LOCATION = $region
     $state.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" } | Set-Content $stateFile
 }
-if (-not (Test-Az postgres flexible-server db show -s $pgServer -g $ResourceGroup -d $pgDb)) {
-    Invoke-Az postgres flexible-server db create -s $pgServer -g $ResourceGroup -d $pgDb | Out-Null
+if (-not (Test-Az postgres flexible-server db show --server-name $pgServer -g $ResourceGroup --name $pgDb)) {
+    Invoke-Az postgres flexible-server db create --server-name $pgServer -g $ResourceGroup --name $pgDb | Out-Null
 }
 $pgHost = Invoke-Az postgres flexible-server show -n $pgServer -g $ResourceGroup --query fullyQualifiedDomainName -o tsv
 
