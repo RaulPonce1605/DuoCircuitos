@@ -13,5 +13,5 @@ COPY contenido/ /contenido/
 RUN uv sync --frozen --no-dev
 
 EXPOSE 8000
-# Migraciones → temario → API
-CMD ["sh", "-c", "uv run --no-dev alembic upgrade head && uv run --no-dev python -m app.content_import && exec uv run --no-dev fastapi run app/main.py --host 0.0.0.0 --port 8000"]
+# Migraciones → temario → superusuario de demo (solo si hay SUPERUSER_EMAIL y SUPERUSER_PASSWORD) → API
+CMD ["sh", "-c", "uv run --no-dev alembic upgrade head && uv run --no-dev python -m app.content_import && (uv run --no-dev python -m app.seed_superuser || true) && exec uv run --no-dev fastapi run app/main.py --host 0.0.0.0 --port 8000"]
