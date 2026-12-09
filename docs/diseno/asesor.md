@@ -28,13 +28,13 @@ Sin proveedor de LLM configurado el diagnóstico se ve igual y la barra se cambi
 
 `backend/app/services/advisor/prompt.py`. Incluye reglas, los datos de arriba, todas las lecciones del camino en orden (título, si ya la terminó, si es la siguiente o si aún no llega, y sus conceptos) y la teoría completa **solo** de las lecciones a reforzar y de la siguiente. Nunca incluye enunciados, soluciones, respuestas aceptadas ni explicaciones de ejercicios (hay una prueba que lo revisa con todo el temario).
 
-Reglas principales: usar solo el temario, no resolver ejercicios de las lecciones (enseñar el método con otros valores o mandar a "Pedir ayuda"), respuestas de máximo 120 palabras, solo **negritas** y listas con guion.
+Explica con libertad: analogías, ejemplos completos con sus propios valores, comparaciones y una mini pregunta al final. Reglas principales: enseñar solo temas del temario, no resolver ejercicios de las lecciones (enseñar el método con otros valores o mandar a "Pedir ayuda"), respuestas de hasta 200 palabras, solo **negritas** y listas con guion.
 
 El modelo recibe los últimos `ADVISOR_CONTEXT_MESSAGES` mensajes de la conversación (12 por defecto).
 
 ## Filtro
 
-Toda respuesta del modelo se revisa contra los ejercicios que el alumno tiene **sin responder** (los 40 más recientes de intentos sin terminar) con el mismo `solution_spans` de cada validador que usa el tutor. Si la respuesta trae una solución, se guarda como `blocked` sin contenido y la app muestra su propio aviso. Una respuesta vacía o de más de 2000 caracteres cuenta como fallo (`advisor_failed`) y no se guarda nada.
+Toda respuesta del modelo se revisa contra los ejercicios que el alumno tiene **sin responder** (los 40 más recientes de intentos sin terminar) con `answer_spans` de cada validador. Es más permisivo que el `solution_spans` del tutor: el asesor sí puede nombrar el concepto (decir "corriente" aunque sea la palabra de un hueco pendiente, o explicar la teoría de una opción), pero se bloquea si completa el patrón del hueco ("La corriente se mide..."), señala la opción correcta ("la B") o da el resultado numérico dentro de la tolerancia. Si la respuesta da una solución, se guarda como `blocked` sin contenido y la app muestra su propio aviso. Una respuesta vacía o de más de 3000 caracteres cuenta como fallo (`advisor_failed`) y no se guarda nada.
 
 ## Límites y errores
 

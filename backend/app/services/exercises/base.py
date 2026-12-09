@@ -53,3 +53,12 @@ class ExerciseValidator[SpecT: BaseModel](ABC):
         El tutor lo usa para tachar la solución del material del prompt y para bloquear las
         respuestas del LLM que la contengan. Ante la duda, mejor detectar de más.
         """
+
+    def answer_spans(self, spec: SpecT, state: dict[str, Any], text: str) -> list[tuple[int, int]]:
+        """Dónde `text` DA la solución como respuesta, no donde solo nombra el concepto.
+
+        Lo usa el asesor (docs/diseno/asesor.md), que explica los temas con libertad: puede
+        decir "corriente" aunque sea la palabra de un hueco pendiente, pero no completar el
+        patrón ni señalar la opción correcta. Por omisión es igual a `solution_spans`.
+        """
+        return self.solution_spans(spec, state, text)
