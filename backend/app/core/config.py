@@ -94,17 +94,21 @@ class Settings(BaseSettings):
     refresh_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
     # Tutor (backend/CLAUDE.md 3.9). Sin proveedor, el tutor responde con las pistas del temario.
-    llm_provider: Literal["", "anthropic"] = ""
+    llm_provider: Literal["", "anthropic", "openai"] = ""
     llm_model: str = ""
     llm_api_key: SecretStr = SecretStr("")
     # Esfuerzo de razonamiento del modelo; vacío = el predeterminado del modelo.
     llm_effort: Literal["", "low", "medium", "high"] = "low"
     llm_timeout_seconds: float = Field(default=30, gt=0)
-    # Si el modelo rechaza la petición, el proveedor reintenta con otro modelo (Anthropic).
+    # Si el modelo rechaza la petición, el proveedor reintenta con otro modelo (solo Anthropic).
     llm_server_fallbacks: bool = True
     # Límites para no gastar de más: por usuario por hora y por ejercicio mostrado.
     tutor_requests_per_hour: int = Field(default=30, ge=1)
     tutor_requests_per_exercise: int = Field(default=6, ge=1)
+    # Asesor (pestaña Asesor, docs/diseno/asesor.md): usa el mismo proveedor que el tutor.
+    advisor_requests_per_hour: int = Field(default=20, ge=1)
+    # Cuántos mensajes anteriores de la conversación recibe el modelo como contexto.
+    advisor_context_messages: int = Field(default=12, ge=0)
 
     cors_origins: list[str] = []
 

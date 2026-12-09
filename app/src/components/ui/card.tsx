@@ -11,16 +11,20 @@ type Props = {
   accessibilityLabel?: string;
   tone?: keyof ColorTokens;
   borderTone?: keyof ColorTokens;
+  /** Color del relieve inferior; por defecto la sombra sólida de las superficies. */
+  lipTone?: keyof ColorTokens;
   style?: ViewStyle;
   testID?: string;
 };
 
+/** Tarjeta elevada: borde fino y un "labio" sólido abajo que la despega del fondo. */
 export function Card({
   children,
   onPress,
   accessibilityLabel,
   tone = "surface",
   borderTone = "border",
+  lipTone = "surfaceLip",
   style,
   testID,
 }: Props) {
@@ -28,7 +32,9 @@ export function Card({
   const base: ViewStyle = {
     backgroundColor: theme.colors[tone],
     borderColor: theme.colors[borderTone],
-    borderWidth: theme.borders.thick,
+    borderWidth: theme.borders.thin,
+    borderBottomWidth: theme.sizes.cardLip,
+    borderBottomColor: theme.colors[lipTone],
     borderRadius: theme.radii.lg,
     padding: theme.spacing.md,
   };
@@ -46,7 +52,11 @@ export function Card({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [base, pressed ? { opacity: 0.85 } : null, style]}
+      style={({ pressed }) => [
+        base,
+        pressed ? { borderBottomWidth: 2, marginTop: theme.sizes.cardLip - 2 } : null,
+        style,
+      ]}
     >
       {children}
     </Pressable>

@@ -4,10 +4,11 @@ import { type ColorTokens, darkColors, lightColors } from "./colors";
 
 /** Familias de fuente. Se cargan en `src/components/app-providers.tsx`. */
 export const fonts = {
-  heading: "SpaceGrotesk_700Bold",
-  headingMedium: "SpaceGrotesk_600SemiBold",
-  // El cuerpo usa la fuente del sistema: es la más legible en cada plataforma.
-  body: undefined,
+  /** Títulos grandes y números de gamificación. */
+  display: "Nunito_900Black",
+  heading: "Nunito_800ExtraBold",
+  headingMedium: "Nunito_700Bold",
+  body: "Nunito_600SemiBold",
 } as const;
 
 /** Duraciones de las animaciones (ms). Cortas: acompañan, no hacen esperar. */
@@ -31,7 +32,7 @@ export const spacing = {
 export const radii = {
   sm: 8,
   md: 14,
-  lg: 20,
+  lg: 24,
   pill: 999,
 } as const;
 
@@ -43,6 +44,9 @@ export const borders = {
 export const sizes = {
   /** Área táctil mínima (accesibilidad). */
   touchTarget: 48,
+  /** Alto del "labio" 3D de botones (presionado baja a 1) y de tarjetas. */
+  lip: 5,
+  cardLip: 6,
   iconSm: 18,
   iconMd: 24,
   iconLg: 32,
@@ -57,15 +61,15 @@ type Typography = Record<
 >;
 
 export const typography: Typography = {
-  display: { fontFamily: fonts.heading, fontSize: 34, lineHeight: 40 },
-  title: { fontFamily: fonts.heading, fontSize: 26, lineHeight: 32 },
-  subtitle: { fontFamily: fonts.headingMedium, fontSize: 19, lineHeight: 25 },
-  body: { fontSize: 16, lineHeight: 23 },
-  bodyStrong: { fontSize: 16, lineHeight: 23, fontWeight: "700" },
-  caption: { fontSize: 13, lineHeight: 18 },
-  button: { fontFamily: fonts.heading, fontSize: 16, lineHeight: 20, letterSpacing: 0.4 },
-  /** Fórmulas: geométrica y un poco más grande que el cuerpo para que se lean los subíndices. */
-  math: { fontFamily: fonts.headingMedium, fontSize: 18, lineHeight: 24 },
+  display: { fontFamily: fonts.display, fontSize: 34, lineHeight: 42, letterSpacing: -0.5 },
+  title: { fontFamily: fonts.heading, fontSize: 24, lineHeight: 32, letterSpacing: -0.2 },
+  subtitle: { fontFamily: fonts.heading, fontSize: 19, lineHeight: 26 },
+  body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23 },
+  bodyStrong: { fontFamily: fonts.heading, fontSize: 16, lineHeight: 23 },
+  caption: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
+  button: { fontFamily: fonts.heading, fontSize: 15, lineHeight: 20, letterSpacing: 0.6 },
+  /** Fórmulas: un poco más grandes que el cuerpo para que se lean los subíndices. */
+  math: { fontFamily: fonts.heading, fontSize: 18, lineHeight: 24 },
 };
 
 export type Theme = {

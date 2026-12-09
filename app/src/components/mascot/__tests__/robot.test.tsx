@@ -6,7 +6,7 @@ import { type RobotMood, Robot } from "@/components/mascot/robot";
 import es from "@/i18n/es.json";
 import { characters, QUESTION_CHARACTERS } from "@/theme";
 
-const MOODS: RobotMood[] = ["happy", "thinking", "sad", "celebrating"];
+const MOODS: RobotMood[] = ["happy", "thinking", "sad", "celebrating", "love", "surprised"];
 
 describe("Robot", () => {
   it.each(MOODS)("se dibuja en el estado %s con su etiqueta", async (mood) => {

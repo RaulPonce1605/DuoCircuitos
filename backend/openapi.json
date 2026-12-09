@@ -81,6 +81,230 @@
         "title": "AchievementsRead",
         "type": "object"
       },
+      "AdvisorExchangeRead": {
+        "description": "La pregunta del alumno ya guardada y la respuesta del asesor.",
+        "properties": {
+          "advisor": {
+            "$ref": "#/components/schemas/AdvisorMessageRead"
+          },
+          "remaining_requests": {
+            "title": "Remaining Requests",
+            "type": "integer"
+          },
+          "student": {
+            "$ref": "#/components/schemas/AdvisorMessageRead"
+          }
+        },
+        "required": [
+          "student",
+          "advisor",
+          "remaining_requests"
+        ],
+        "title": "AdvisorExchangeRead",
+        "type": "object"
+      },
+      "AdvisorMessageCreate": {
+        "properties": {
+          "message": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "AdvisorMessageCreate",
+        "type": "object"
+      },
+      "AdvisorMessageRead": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "student",
+              "advisor"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "llm",
+                  "blocked"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "content",
+          "source",
+          "created_at"
+        ],
+        "title": "AdvisorMessageRead",
+        "type": "object"
+      },
+      "AdvisorOverviewRead": {
+        "description": "Lo que el asesor sabe del alumno (el diagnóstico) y la conversación guardada.",
+        "properties": {
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          },
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "current_section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Section"
+          },
+          "current_unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Unit"
+          },
+          "focus": {
+            "items": {
+              "$ref": "#/components/schemas/AdvisorTopicRead"
+            },
+            "title": "Focus",
+            "type": "array"
+          },
+          "lessons_completed": {
+            "title": "Lessons Completed",
+            "type": "integer"
+          },
+          "lessons_total": {
+            "title": "Lessons Total",
+            "type": "integer"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/AdvisorMessageRead"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "next_lesson": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdvisorTopicRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remaining_requests": {
+            "title": "Remaining Requests",
+            "type": "integer"
+          },
+          "streak_current": {
+            "title": "Streak Current",
+            "type": "integer"
+          },
+          "strengths": {
+            "items": {
+              "$ref": "#/components/schemas/AdvisorTopicRead"
+            },
+            "title": "Strengths",
+            "type": "array"
+          },
+          "xp_total": {
+            "title": "Xp Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "available",
+          "remaining_requests",
+          "xp_total",
+          "streak_current",
+          "accuracy",
+          "lessons_completed",
+          "lessons_total",
+          "current_section",
+          "current_unit",
+          "next_lesson",
+          "strengths",
+          "focus",
+          "messages"
+        ],
+        "title": "AdvisorOverviewRead",
+        "type": "object"
+      },
+      "AdvisorTopicRead": {
+        "description": "Una lección del temario que el asesor menciona en el diagnóstico.",
+        "properties": {
+          "concepts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Concepts",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "concepts"
+        ],
+        "title": "AdvisorTopicRead",
+        "type": "object"
+      },
       "AuthRead": {
         "properties": {
           "access_token": {
@@ -2413,6 +2637,173 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/advisor": {
+      "get": {
+        "operationId": "getAdvisor",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorOverviewRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Advisor",
+        "tags": [
+          "advisor"
+        ]
+      }
+    },
+    "/advisor/messages": {
+      "delete": {
+        "description": "Vacía la conversación y devuelve el diagnóstico ya sin mensajes.",
+        "operationId": "clearAdvisorMessages",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorOverviewRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clear Advisor Messages",
+        "tags": [
+          "advisor"
+        ]
+      },
+      "post": {
+        "operationId": "sendAdvisorMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvisorMessageCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorExchangeRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "invalid_token"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorRead"
+                }
+              }
+            },
+            "description": "validation_error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "advisor_rate_limited"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "advisor_unavailable, advisor_failed"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Send Advisor Message",
+        "tags": [
+          "advisor"
+        ]
+      }
+    },
     "/auth/login": {
       "post": {
         "operationId": "loginUser",

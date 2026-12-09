@@ -159,13 +159,24 @@ export function LessonView({ lessonSlug }: { lessonSlug: string }) {
           <Robot
             character={asker}
             mood={feedback ? (feedback.correct ? "celebrating" : "sad") : "thinking"}
-            size={48}
+            size={64}
             testID="lesson-asker"
             accessibilityLabel={t("lesson.askedBy", { name: askerName })}
           />
-          <AppText variant="caption" color="textMuted">
-            {t("lesson.askedBy", { name: askerName })}
-          </AppText>
+          <View
+            style={{
+              paddingHorizontal: theme.spacing.md,
+              paddingVertical: theme.spacing.xs,
+              borderRadius: theme.radii.pill,
+              borderWidth: theme.borders.thin,
+              borderColor: theme.colors.border,
+              backgroundColor: theme.colors.surface,
+            }}
+          >
+            <AppText variant="caption" color="textMuted">
+              {t("lesson.askedBy", { name: askerName })}
+            </AppText>
+          </View>
         </View>
         <ExerciseRenderer
           type={exercise.exercise.type}

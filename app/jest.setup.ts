@@ -1,10 +1,12 @@
 // Configuración común de Jest.
 
 // Las fuentes se dan por cargadas: Jest no descarga archivos de fuente.
-jest.mock("@expo-google-fonts/space-grotesk", () => ({
+jest.mock("@expo-google-fonts/nunito", () => ({
   useFonts: () => [true, null],
-  SpaceGrotesk_600SemiBold: "SpaceGrotesk_600SemiBold",
-  SpaceGrotesk_700Bold: "SpaceGrotesk_700Bold",
+  Nunito_600SemiBold: "Nunito_600SemiBold",
+  Nunito_700Bold: "Nunito_700Bold",
+  Nunito_800ExtraBold: "Nunito_800ExtraBold",
+  Nunito_900Black: "Nunito_900Black",
 }));
 
 // En Jest no hay pantalla que medir: el mock oficial da áreas seguras fijas.

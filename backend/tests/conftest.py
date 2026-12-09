@@ -133,11 +133,13 @@ def _no_real_llm(monkeypatch: pytest.MonkeyPatch) -> None:
     una llave configurada."""
     from app.services.tutor import TutorPrompt
     from app.services.tutor.anthropic_provider import AnthropicTutorProvider
+    from app.services.tutor.openai_provider import OpenAITutorProvider
 
-    async def _forbidden(self: AnthropicTutorProvider, prompt: TutorPrompt) -> str:
+    async def _forbidden(self: object, prompt: TutorPrompt) -> str:
         raise AssertionError("una prueba intentó llamar a un LLM real")
 
     monkeypatch.setattr(AnthropicTutorProvider, "complete", _forbidden)
+    monkeypatch.setattr(OpenAITutorProvider, "complete", _forbidden)
 
 
 @pytest.fixture
