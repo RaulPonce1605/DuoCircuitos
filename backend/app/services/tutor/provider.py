@@ -52,4 +52,13 @@ def get_tutor_provider() -> TutorProvider | None:
             timeout_seconds=settings.llm_timeout_seconds,
             server_fallbacks=settings.llm_server_fallbacks,
         )
+    if settings.llm_provider == "openai":
+        from app.services.tutor.openai_provider import OpenAITutorProvider
+
+        return OpenAITutorProvider(
+            model=settings.llm_model,
+            api_key=settings.llm_api_key.get_secret_value(),
+            effort=settings.llm_effort or None,
+            timeout_seconds=settings.llm_timeout_seconds,
+        )
     return None

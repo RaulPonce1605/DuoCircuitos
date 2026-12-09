@@ -55,14 +55,14 @@ async def _finish_lesson(
         current = result.json()["next_exercise"]
 
 
-async def _pending_numeric(
-    client: AsyncClient, db: AsyncSession, headers: dict[str, str], slug: str
+async def _pending(
+    client: AsyncClient, db: AsyncSession, headers: dict[str, str], slug: str, exercise_type: str
 ) -> ExerciseInstance:
-    """Avanza la lección hasta su primer ejercicio numérico y lo deja sin responder."""
+    """Avanza la lección hasta su primer ejercicio del tipo dado y lo deja sin responder."""
     current = (await client.post(f"/lessons/{slug}/attempts", headers=headers)).json()[
         "current_exercise"
     ]
-    while current["exercise"]["type"] != "numeric":
+    while current["exercise"]["type"] != exercise_type:
         answer = await answer_for(db, current["instance_id"], correct=True)
         result = await client.post(
             f"/exercise-instances/{current['instance_id']}/check",
@@ -176,7 +176,7 @@ async def test_a_reply_with_the_solution_of_a_pending_exercise_is_blocked(
     auth_headers: dict[str, str],
     use_tutor_provider: UseProvider,
 ) -> None:
-    instance = await _pending_numeric(client, db, auth_headers, "ohm-01")
+    instance = await _pending(client, db, auth_headers, "ohm-01", "numeric")
     exercise = await db.get(Exercise, instance.exercise_id)
     assert exercise is not None
     spec = get_validator(exercise.type).parse_spec(exercise.spec)
@@ -188,6 +188,25 @@ async def test_a_reply_with_the_solution_of_a_pending_exercise_is_blocked(
     assert exchange["advisor"] == {**exchange["advisor"], "content": "", "source": "blocked"}
     stored = list(await db.scalars(select(AdvisorMessage.content)))
     assert all(result not in content for content in stored)
+
+
+async def test_the_advisor_can_name_the_concept_of_a_pending_blank(
+    client: AsyncClient,
+    db: AsyncSession,
+    auth_headers: dict[str, str],
+    use_tutor_provider: UseProvider,
+) -> None:
+    instance = await _pending(client, db, auth_headers, "ohm-01", "fill_pattern")
+    exercise = await db.get(Exercise, instance.exercise_id)
+    assert exercise is not None
+    word = exercise.spec["respuestas_aceptadas"][0]
+    reply = f"Los elementos **{word}** entregan energía; los pasivos la absorben."
+    use_tutor_provider(FakeTutorProvider(lambda _: reply))
+
+    exchange = await _send(client, auth_headers, "¿qué es un elemento activo?")
+
+    assert exchange["advisor"]["source"] == "llm"
+    assert exchange["advisor"]["content"] == reply
 
 
 async def test_the_advisor_has_an_hourly_limit(

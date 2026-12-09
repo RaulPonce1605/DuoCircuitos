@@ -49,18 +49,27 @@ class FillPatternValidator(ExerciseValidator[FillPatternExercise]):
     ) -> list[tuple[int, int]]:
         """Una respuesta aceptada como palabra (si no es muy corta) o el patrón ya completado
         ("G = 1 / R", "63 %"), que atrapa también las respuestas de una o dos letras."""
+        spans: list[tuple[int, int]] = []
+        for answer in spec.accepted_answers:
+            if len(normalize(answer)) >= _MIN_WORD_LENGTH:
+                spans.extend(phrase_spans(text, answer))
+        return spans + self.answer_spans(spec, state, text)
+
+    def answer_spans(
+        self, spec: FillPatternExercise, state: dict[str, Any], text: str
+    ) -> list[tuple[int, int]]:
+        """Solo el patrón ya completado: la palabra suelta es el nombre del concepto."""
+        if BLANK not in spec.prompt:
+            return []
         before, _, after = spec.prompt.partition(BLANK)
         before_context = _context(reversed(before.split()), reverse=True)
         after_context = _context(after.split(), reverse=False).rstrip(".,;:")
         spans: list[tuple[int, int]] = []
         for answer in spec.accepted_answers:
-            if len(normalize(answer)) >= _MIN_WORD_LENGTH:
-                spans.extend(phrase_spans(text, answer))
-            if BLANK in spec.prompt:
-                if before_context:
-                    spans.extend(glued_spans(text, [before_context, answer]))
-                if after_context:
-                    spans.extend(glued_spans(text, [answer, after_context]))
+            if before_context:
+                spans.extend(glued_spans(text, [before_context, answer]))
+            if after_context:
+                spans.extend(glued_spans(text, [answer, after_context]))
         return spans
 
 

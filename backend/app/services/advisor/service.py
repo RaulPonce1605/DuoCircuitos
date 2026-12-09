@@ -29,7 +29,7 @@ from app.schemas.advisor import (
 from app.services.advisor.profile import LessonInfo, build_profile
 from app.services.advisor.prompt import AdvisorTurn, build_advisor_prompt
 from app.services.errors import AdvisorFailed, AdvisorRateLimited, AdvisorUnavailable
-from app.services.tutor.guard import reveals_solution
+from app.services.tutor.guard import gives_answer
 from app.services.tutor.provider import TutorProvider, TutorProviderError
 
 logger = logging.getLogger(__name__)
@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 # Mensajes de la conversación que se le muestran al alumno.
 _HISTORY_SHOWN = 60
 # Una respuesta más larga que esto se salió de las reglas (máximo ~120 palabras).
-MAX_REPLY_CHARS = 2000
+MAX_REPLY_CHARS = 3000
 # Ejercicios pendientes que revisa el filtro (los más recientes).
 _PENDING_CHECKED = 40
 
@@ -174,7 +174,7 @@ async def _context(db: AsyncSession, user_id: uuid.UUID, limit: int) -> list[Adv
 
 
 async def _reveals_pending_solution(db: AsyncSession, user_id: uuid.UUID, text: str) -> bool:
-    """¿El texto trae la solución de algún ejercicio que el alumno tiene sin responder?"""
+    """¿El texto da la respuesta de algún ejercicio que el alumno tiene sin responder?"""
     pending = await db.scalars(
         select(ExerciseInstance)
         .join(LessonAttempt, ExerciseInstance.attempt_id == LessonAttempt.id)
@@ -188,6 +188,6 @@ async def _reveals_pending_solution(db: AsyncSession, user_id: uuid.UUID, text: 
         .options(selectinload(ExerciseInstance.exercise))
     )
     return any(
-        reveals_solution(instance.exercise.type, instance.exercise.spec, instance.state, text)
+        gives_answer(instance.exercise.type, instance.exercise.spec, instance.state, text)
         for instance in pending
     )
