@@ -7,7 +7,7 @@
 
 param(
     [string]$ResourceGroup = "duocircuitos-rg",
-    [string]$Location = "eastus",        # backend, base y registro
+    [string]$Location = "eastus2",       # backend, base y registro (región permitida en Azure for Students)
     [string]$WebLocation = "eastus2"     # Static Web Apps solo existe en algunas regiones
 )
 
@@ -72,20 +72,39 @@ $webHost = Invoke-Az staticwebapp show -n $webName -g $ResourceGroup --query def
 $webUrl = "https://$webHost"
 
 Step "PostgreSQL Flexible Server B1ms (tarda 5 a 10 minutos)"
-# Algunas suscripciones tienen regiones bloqueadas para PostgreSQL: se prueban varias
+# Algunas suscripciones bloquean regiones o tamaños de PostgreSQL: se prueban varias combinaciones.
+# Cada intento usa un nombre distinto, porque un servidor fallido tarda en liberar su nombre.
+if ($state.PG_SERVER) { $pgServer = $state.PG_SERVER }
 if (-not (Test-Az postgres flexible-server show -n $pgServer -g $ResourceGroup)) {
-    $pgRegions = @($state.PG_LOCATION, $Location, "centralus", "westus3", "southcentralus", "eastus2", "westus2", "canadacentral", "mexicocentral") |
+    $pgRegions = @($state.PG_LOCATION, $Location, "centralus", "westus2", "westus3", "southcentralus") |
         Where-Object { $_ } | Select-Object -Unique
+    $pgSkus = @(
+        @{ tier = "Burstable"; sku = "Standard_B1ms" },
+        @{ tier = "Burstable"; sku = "Standard_B2s" },
+        @{ tier = "GeneralPurpose"; sku = "Standard_D2ds_v5" }
+    )
     $created = $false
+    $attempt = 0
     foreach ($region in $pgRegions) {
-        Write-Host "Probando región $region..."
-        & az postgres flexible-server create -n $pgServer -g $ResourceGroup -l $region `
-            --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 17 `
-            --admin-user $pgUser --admin-password $state.POSTGRES_PASSWORD `
-            --public-access 0.0.0.0 --yes --only-show-errors 2>&1 | Select-Object -Last 1 | Out-Host
-        if ($LASTEXITCODE -eq 0) { $created = $true; $state.PG_LOCATION = $region; break }
+        foreach ($size in $pgSkus) {
+            $attempt++
+            $name = "duocircuitos-db-$s-$attempt"
+            Write-Host "Probando $($size.sku) en $region ($name)..."
+            & az postgres flexible-server create -n $name -g $ResourceGroup -l $region `
+                --tier $size.tier --sku-name $size.sku --storage-size 32 --version 16 `
+                --admin-user $pgUser --admin-password $state.POSTGRES_PASSWORD `
+                --public-access 0.0.0.0 --yes --only-show-errors 2>&1 | Select-Object -Last 1 | Out-Host
+            if ($LASTEXITCODE -eq 0) { $created = $true; break }
+            if ((Test-Az resource show -g $ResourceGroup -n $name --resource-type Microsoft.DBforPostgreSQL/flexibleServers)) {
+                & az postgres flexible-server delete -n $name -g $ResourceGroup --yes --only-show-errors 2>$null | Out-Null
+            }
+        }
+        if ($created) { break }
     }
-    if (-not $created) { throw "Ninguna región permitió crear PostgreSQL" }
+    if (-not $created) { throw "Ninguna combinación de región y tamaño permitió crear PostgreSQL" }
+    $pgServer = $name
+    $state.PG_SERVER = $name
+    $state.PG_LOCATION = $region
     $state.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" } | Set-Content $stateFile
 }
 if (-not (Test-Az postgres flexible-server db show -s $pgServer -g $ResourceGroup -d $pgDb)) {
