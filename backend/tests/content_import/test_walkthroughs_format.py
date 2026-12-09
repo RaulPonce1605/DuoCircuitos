@@ -13,16 +13,19 @@ def _copy(tmp_path: Path) -> Path:
     return target
 
 
-def test_real_syllabus_has_two_walkthroughs_in_each_covered_unit() -> None:
+def test_every_unit_has_at_least_two_walkthroughs() -> None:
     report = validate_syllabus(DEFAULT_SYLLABUS_DIR)
     assert report.ok, report.errors
-    assert {unit: len(data.walkthroughs) for unit, data in report.walkthroughs.items()} == {
-        "u01-ley-de-ohm": 2,
-        "u02-serie-y-paralelo": 2,
-        "u03-kirchhoff": 2,
-        "u04-thevenin": 2,
-        "u13-estrella-delta": 2,
-    }
+    # Todas las unidades del camino tienen al menos dos ejemplos resueltos.
+    assert report.path is not None
+    units = [
+        unit.id
+        for stage in report.path.stages
+        for section in stage.sections
+        for unit in section.units
+    ]
+    assert sorted(report.walkthroughs) == sorted(units)
+    assert all(len(data.walkthroughs) >= 2 for data in report.walkthroughs.values())
 
 
 def test_highlight_must_exist_in_the_current_drawing(tmp_path: Path) -> None:

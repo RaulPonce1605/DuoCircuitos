@@ -13,6 +13,8 @@ class WalkthroughStateRead(BaseModel):
     voltage: str | None
     current: str | None
     power: str | None
+    # Otro dato (τ, carga, energía, FP...), ya con su unidad.
+    note: str | None
 
 
 class WalkthroughBarRead(BaseModel):

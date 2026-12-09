@@ -274,6 +274,8 @@ class WalkthroughState(SyllabusModel):
     voltage: NonEmptyStr | None = Field(default=None, alias="voltaje")
     current: NonEmptyStr | None = Field(default=None, alias="corriente")
     power: NonEmptyStr | None = Field(default=None, alias="potencia")
+    # Otro dato que no es R, V, I ni P: constante de tiempo, carga, energía, factor de potencia...
+    note: NonEmptyStr | None = Field(default=None, alias="nota")
 
 
 class WalkthroughBar(SyllabusModel):

@@ -2299,6 +2299,17 @@
             "title": "Name",
             "type": "string"
           },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
           "power": {
             "anyOf": [
               {
@@ -2338,7 +2349,8 @@
           "resistance",
           "voltage",
           "current",
-          "power"
+          "power",
+          "note"
         ],
         "title": "WalkthroughStateRead",
         "type": "object"

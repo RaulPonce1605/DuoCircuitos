@@ -44,6 +44,7 @@ def _merge(known: dict[str, WalkthroughState], new: WalkthroughState) -> Walkthr
             "voltage": new.voltage or old.voltage,
             "current": new.current or old.current,
             "power": new.power or old.power,
+            "note": new.note or old.note,
         }
     )
 
@@ -70,6 +71,7 @@ def _read(walkthrough: Walkthrough) -> WalkthroughRead:
                         voltage=entry.voltage,
                         current=entry.current,
                         power=entry.power,
+                        note=entry.note,
                     )
                     for entry in known.values()
                 ],

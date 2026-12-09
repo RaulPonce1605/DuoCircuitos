@@ -29,6 +29,7 @@ async def test_unit_walkthroughs_build_each_step(
         "voltage": "24 V",
         "current": "4 A",
         "power": None,
+        "note": None,
     }
     assert steps[4]["chart"]["unit"] == "V"
     assert [bar["value"] for bar in steps[4]["chart"]["bars"]] == [24, 8, 16]
@@ -43,12 +44,14 @@ async def test_reset_clears_the_state(client: AsyncClient, auth_headers: dict[st
     assert after == ["Ra", "Rb", "Rc"]
 
 
-async def test_unit_without_walkthroughs_returns_an_empty_list(
+async def test_notes_carry_values_that_are_not_r_v_i_or_p(
     client: AsyncClient, auth_headers: dict[str, str]
 ) -> None:
-    response = await client.get("/units/u16-potencia-ca/walkthroughs", headers=auth_headers)
+    response = await client.get("/units/u05-circuitos-rc/walkthroughs", headers=auth_headers)
     assert response.status_code == 200
-    assert response.json()["walkthroughs"] == []
+    first = response.json()["walkthroughs"][0]["steps"][0]
+    tau = next(row for row in first["state"] if row["name"] == "τ")
+    assert tau["note"] == "1 s" and tau["resistance"] is None
 
 
 async def test_walkthrough_errors(client: AsyncClient, auth_headers: dict[str, str]) -> None:
